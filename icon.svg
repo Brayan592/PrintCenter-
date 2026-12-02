@@ -1,15 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="pcpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0071e3"/>
-      <stop offset="100%" stop-color="#004494"/>
+    <linearGradient id="printixSlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="printixTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+    <linearGradient id="printixBrass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#pcpGrad)"/>
-  <rect x="148" y="96" width="216" height="96" rx="16" fill="#ffffff" opacity="0.92"/>
-  <rect x="96" y="176" width="320" height="176" rx="34" fill="#ffffff"/>
-  <rect x="144" y="276" width="224" height="140" rx="18" fill="#eaf3ff"/>
-  <rect x="176" y="316" width="160" height="18" rx="9" fill="#0071e3"/>
-  <rect x="176" y="352" width="112" height="18" rx="9" fill="#6aaef5"/>
-  <circle cx="356" cy="224" r="16" fill="#34c759"/>
+  <rect width="512" height="512" rx="112" fill="url(#printixSlate)"/>
+  <g stroke="#0f172a" stroke-opacity="0.24" stroke-width="4" stroke-linecap="round">
+    <line x1="58" y1="76" x2="94" y2="76"/>
+    <line x1="76" y1="58" x2="76" y2="94"/>
+    <line x1="418" y1="76" x2="454" y2="76"/>
+    <line x1="436" y1="58" x2="436" y2="94"/>
+    <line x1="58" y1="436" x2="94" y2="436"/>
+    <line x1="76" y1="418" x2="76" y2="454"/>
+    <line x1="418" y1="436" x2="454" y2="436"/>
+    <line x1="436" y1="418" x2="436" y2="454"/>
+  </g>
+  <path d="M168 112 H308 L384 188 V268 L308 328 H222 V400 H168 Z" fill="url(#printixTeal)"/>
+  <rect x="222" y="166" width="96" height="106" rx="10" fill="#f8fafc"/>
+  <polygon points="148,142 198,112 198,400 148,400" fill="url(#printixBrass)"/>
 </svg>

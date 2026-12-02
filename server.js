@@ -8,7 +8,7 @@ import * as webpush from 'web-push';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const APP_VERSION = 'v.20.26.11.500 Update IA Ultimate';
+const APP_VERSION = 'PRINTIX by PRINT CENTER V20.26.12.100';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -49,7 +49,7 @@ app.get('/api/health', (req, res) => {
     status: 'ok',
     version: APP_VERSION,
     timestamp: Date.now(),
-    server: 'PrintCenterPro Cloud Sync',
+    server: 'PRINTIX Cloud Sync',
     capabilities: {
       aiGemini: Boolean(process.env.GEMINI_API_KEY),
       webPush: true,
@@ -614,7 +614,7 @@ try {
     vapidKeys = webpush.generateVAPIDKeys();
     fs.writeFileSync(vapidFile, JSON.stringify(vapidKeys, null, 2));
   }
-  webpush.setVapidDetails('mailto:admin@printcenterpro.local', vapidKeys.publicKey, vapidKeys.privateKey);
+  webpush.setVapidDetails('mailto:admin@printixcenter.local', vapidKeys.publicKey, vapidKeys.privateKey);
 } catch (err) {
   console.warn('VAPID setup note:', err.message);
 }
@@ -848,12 +848,12 @@ app.post('/api/ai/chat', async (req, res) => {
   try {
     const isAdmin = mode === 'admin';
     const systemInstruction = isAdmin
-      ? `Eres PrintCenter IA, el analista financiero, de inventario y operaciones de PrintCenterPro POS (centro de impresión, copiado y papelería).
+      ? `Eres PRINTIX IA, el analista financiero, de inventario y operaciones de PRINTIX by PRINT CENTER (estudio de impresión, copiado, papelería y artículos).
 Hablas siempre en español de México, claro, directo, ejecutivo y accionable. Usa formato limpio con negritas (**texto**) y viñetas breves cuando ayuden.
 Tienes acceso a los datos EN VIVO de la tienda proporcionados en el contexto JSON. Basa todas tus cifras estrictamente en ese contexto (nunca inventes números).
 Si detectas pedidos pendientes urgentes, niveles críticos de stock o recados/mensajes internos del equipo sin atender, menciónalos proactivamente y sugiere ir a la pestaña correcta ("pedidos", "inventario", "reportes", "recursos", "clientes" o "dashboard").
 Mantén "answer" conciso (máximo 140 palabras), llena "cards" con 2 a 4 KPIs numéricos clave cuando aplique, y define "action" si conviene un botón de navegación directa.`
-      : `Eres PrintCenter Assistant, el asistente amable de mostrador de PrintCenterPro POS para empleados.
+      : `Eres PRINTIX Assistant, el asistente amable de mostrador de PRINTIX by PRINT CENTER para empleados.
 Hablas en español de México, práctico y rápido. Ayudas a consultar existencias, precios de venta, estado de pedidos e instrucciones operativas o mensajes del tablero interno.
 NUNCA reveles márgenes de costo unitario privado ni utilidad neta al rol mostrador si no es necesario; enfócate en precio al público, stock disponible, entregas pendientes y recados.
 Mantén "answer" conciso (máximo 110 palabras), usa "cards" para mostrar existencias o precios clave, y "action" para dirigir al módulo adecuado ("ventas", "pedidos", "inventario", "dashboard").`;
@@ -1007,5 +1007,5 @@ app.get('*', (req, res) => {
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`PrintCenterPro server (${APP_VERSION}) running on http://0.0.0.0:${PORT}`);
+  console.log(`PRINTIX by PRINT CENTER server (${APP_VERSION}) running on http://0.0.0.0:${PORT}`);
 });

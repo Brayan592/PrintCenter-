@@ -1,5 +1,5 @@
-// PrintCenterPro Service Worker - v.20.26.11.500 Update IA Ultimate
-const CACHE_NAME = 'printcenterpro-v20.26.11.500';
+// PRINTIX by PRINT CENTER V20.26.12.100 Service Worker
+const CACHE_NAME = 'printix-center-v20-26-12-100';
 const APP_SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -76,7 +76,7 @@ self.addEventListener('fetch', (event) => {
 function buildNotificationOptions(payload = {}, includeActions = true) {
   const data = payload.data || {};
   const opts = {
-    body: payload.body || 'Tienes una nueva alerta operativa en PrintCenterPro.',
+    body: payload.body || 'Tienes una nueva alerta operativa en PRINTIX by PRINT CENTER.',
     icon: payload.icon || '/pwa-192x192.png',
     badge: payload.badge || '/pwa-192x192.png',
     tag: payload.tag || ('pcp-alert-' + (data.alertType || 'general')),
@@ -134,12 +134,12 @@ self.addEventListener('push', (event) => {
     payload = event.data ? event.data.json() : {};
   } catch (e) {
     payload = {
-      title: 'PrintCenterPro Admin',
+      title: 'PRINTIX Admin',
       body: event.data ? event.data.text() : 'Alerta del sistema'
     };
   }
 
-  const title = payload.title || 'PrintCenterPro Admin';
+  const title = payload.title || 'PRINTIX Admin';
   const options = buildNotificationOptions(payload, false);
 
   event.waitUntil(
@@ -164,7 +164,7 @@ self.addEventListener('message', (event) => {
   }
 
   if (msg.type === 'SHOW_ADMIN_NOTIFICATION' && msg.payload) {
-    const title = msg.payload.title || 'Alerta PrintCenterPro';
+    const title = msg.payload.title || 'Alerta PRINTIX';
     event.waitUntil(
       safeShowSWNotification(title, msg.payload).then((shown) => {
         if (event.source && typeof event.source.postMessage === 'function') {
