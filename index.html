@@ -13,11 +13,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="PRINTIX">
     <link rel="manifest" href="/manifest.json">
-    <link rel="icon" type="image/svg+xml" href="/icon.svg">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230071e3'/%3E%3Cpath d='M15 34V14h11c5 0 8 3 8 7.5S31 29 26 29h-5v5h-6zm6-10h4.5c2 0 3.2-1 3.2-2.5S27.5 19 25.5 19H21v5z' fill='%23fff'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Bibliotecas externas -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -64,19 +63,19 @@
             --yellow-color: #eab308;
             --yellow-glow: rgba(234, 179, 8, 0.22);
 
-            --info-color: #475569;
+            --info-color: #334155;
             --text-primary: #0f172a;
-            --text-secondary: #475569;
+            --text-secondary: #334155;
 
-            --border-color: rgba(15, 23, 42, 0.08);
-            --glass-bg: rgba(255, 255, 255, 0.80);
+            --border-color: rgba(15, 23, 42, 0.10);
+            --glass-bg: rgba(255, 255, 255, 0.84);
             --glass-bg-strong: rgba(255, 255, 255, 0.96);
-            --glass-border: rgba(15, 23, 42, 0.08);
+            --glass-border: rgba(15, 23, 42, 0.10);
             --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
             --blur-surface: blur(22px) saturate(165%);
             --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
 
-            --font-display: "Outfit", "Plus Jakarta Sans", -apple-system, sans-serif;
+            --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             --font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
             --shadow-sm: 0 2px 12px rgba(15, 23, 42, 0.045), var(--glass-highlight);
@@ -114,9 +113,9 @@
             --purple-color: #818cf8;
             --purple-glow: rgba(129, 140, 248, 0.24);
 
-            --info-color: #94a3b8;
+            --info-color: #cbd5e1;
             --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
+            --text-secondary: #cbd5e1;
 
             --border-color: rgba(148, 163, 184, 0.16);
             --glass-bg: rgba(15, 23, 42, 0.84);
@@ -160,6 +159,13 @@
                 linear-gradient(165deg, #0b1120 0%, #0f172a 55%, #111827 100%);
         }
         button, input, select, textarea { font-family: inherit; }
+        h1, h2, h3, h4, h5, h6,
+        .dash-hero-title, .login-access-title, .login-brand-wordmark,
+        .sidebar-brand-main, .header-brand-tabs-name, .elegant-title,
+        .section-title, .bento-title {
+            font-family: 'Plus Jakarta Sans', var(--font-display), sans-serif;
+            text-wrap: balance;
+        }
         .kpi-value, .bento-value, .product-price, .dash-meta-current-val, .dash-meta-goal-val, .excel-table td, .sync-code-display {
             font-variant-numeric: tabular-nums;
             font-family: var(--font-mono);
@@ -247,7 +253,10 @@
         .login-brand-showcase {
             position: relative;
             min-height: 460px;
-            background: linear-gradient(155deg, #0f172a 0%, #115e59 55%, #0f172a 100%);
+            background:
+                radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.28) 0%, transparent 48%),
+                radial-gradient(circle at 85% 78%, rgba(20, 184, 166, 0.26) 0%, transparent 46%),
+                linear-gradient(148deg, #0f172a 0%, #0d4b52 52%, #134e4a 100%);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
@@ -255,22 +264,22 @@
             color: #ffffff;
             overflow: hidden;
         }
-        .login-brand-photo {
+        .login-brand-pattern {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            opacity: 0.92;
+            opacity: 0.34;
+            pointer-events: none;
             transition: transform 0.8s var(--ease-fluid);
         }
-        .login-studio-shell:hover .login-brand-photo {
+        .login-studio-shell:hover .login-brand-pattern {
             transform: scale(1.03);
         }
         .login-brand-scrim {
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(17, 24, 39, 0.14) 0%, rgba(17, 24, 39, 0.56) 52%, rgba(15, 23, 42, 0.88) 100%);
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.38) 55%, rgba(15, 23, 42, 0.78) 100%);
         }
         .login-brand-content {
             position: relative;
@@ -284,17 +293,16 @@
             height: 56px;
             border-radius: 16px;
             overflow: hidden;
-            background: #f5f4f0;
-            border: 1px solid rgba(255, 255, 255, 0.65);
-            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.35);
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        .login-brand-emblem img {
+        .login-brand-emblem svg {
             width: 100%;
             height: 100%;
-            object-fit: cover;
             display: block;
         }
         .login-brand-wordmark {
@@ -458,7 +466,7 @@
             transform: translateX(-140%);
             animation: splashSheenSweep 0.95s var(--ease-fluid) 0.65s forwards;
         }
-        .elegant-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .elegant-logo svg { width: 100%; height: 100%; display: block; }
         @keyframes floatPremium { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1); box-shadow: 0 30px 60px rgba(15, 118, 110, 0.22), inset 0 0 0 1px rgba(15, 23, 42, 0.08); } }
         @keyframes splashGridReveal { to { opacity: 1; } }
         @keyframes splashLineDraw { to { stroke-dashoffset: 0; } }
@@ -488,7 +496,7 @@
         .elegant-title span.p2 { font-weight: 800; background: linear-gradient(135deg, #0f766e, #b45309); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .splash-byline {
             margin-top: 6px;
-            font-family: var(--font-sans);
+            font-family: var(--font-family);
             font-size: 12px;
             font-weight: 800;
             letter-spacing: 0.16em;
@@ -580,8 +588,8 @@
             transform: translateY(-1px);
         }
         .sidebar-brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-        .sidebar-icon-wrap { background: #f8fafc; border: 1px solid rgba(15, 23, 42, 0.08); width: 38px; height: 38px; border-radius: 11px; overflow: hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08); }
-        .sidebar-icon-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .sidebar-icon-wrap { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.10); width: 38px; height: 38px; border-radius: 11px; overflow: hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08); }
+        .sidebar-icon-wrap svg { width: 100%; height: 100%; display: block; }
         .sidebar-brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.05; }
         .sidebar-brand-main { font-family: var(--font-display); font-weight: 800; font-size: 19px; letter-spacing: -0.4px; color: var(--text-primary); white-space: nowrap; }
         .sidebar-brand-main span { color: var(--accent-color); }
@@ -643,13 +651,13 @@
             transform: translateY(-1px);
             box-shadow: 0 8px 20px rgba(15, 118, 110, 0.12);
         }
-        .header-brand-tabs-btn img {
+        .header-brand-tabs-btn svg.brand-svg-mark {
             width: 26px;
             height: 26px;
             border-radius: 8px;
-            object-fit: cover;
             flex-shrink: 0;
             border: 1px solid rgba(15, 23, 42, 0.08);
+            display: block;
         }
         .header-brand-tabs-name {
             font-family: var(--font-display);
@@ -5284,23 +5292,93 @@
             gap: 6px;
         }
 
-        /* 10-11. IDENTIDAD VISUAL DIFERENCIADA PARA PRINTIX IA VS PRINTIX ASSISTANT */
+        /* 10-11. IDENTIDAD VISUAL CLARA Y LUMINOSA PARA PRINTIX IA + PRINTIX ASSISTANT */
         #ai-tab > .ai-tab-layout {
+            background: linear-gradient(175deg, #ffffff 0%, #f8fbff 55%, #eff6ff 100%);
+            border-color: rgba(0, 113, 227, 0.16);
+            color: var(--text-primary);
+        }
+        #ai-tab .ai-header {
+            background: linear-gradient(135deg, #ffffff 0%, #eef5ff 100%);
+            color: var(--text-primary);
+            border-bottom: 1px solid rgba(0, 113, 227, 0.14);
+        }
+        #ai-tab .ai-icon-pulse {
+            background: linear-gradient(135deg, #0071e3, #0ea5e9);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 20px rgba(0, 113, 227, 0.22);
+        }
+        #ai-tab .ai-chat-area {
+            background: #f8fbff;
+        }
+        #ai-tab .ai-bubble {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: rgba(15, 23, 42, 0.09);
+            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.05);
+        }
+        #ai-tab .user-bubble {
+            background: linear-gradient(135deg, #0071e3, #0284c7);
+            color: #ffffff;
+            border-color: rgba(0, 113, 227, 0.24);
+            box-shadow: 0 8px 20px rgba(0, 113, 227, 0.22);
+        }
+        #ai-tab .ai-suggestions {
+            background: #ffffff;
+            border-top: 1px solid rgba(15, 23, 42, 0.09);
+        }
+        #ai-tab .ai-chip {
+            background: #f1f5f9;
+            color: #1e293b;
+            border-color: rgba(15, 23, 42, 0.10);
+            box-shadow: none;
+        }
+        #ai-tab .ai-chip:hover,
+        #ai-tab .ai-chip:active {
+            background: #0071e3;
+            color: #ffffff;
+            border-color: #0071e3;
+        }
+        #ai-tab .ai-input-wrap {
+            background: #ffffff;
+            border-top: 1px solid rgba(15, 23, 42, 0.09);
+        }
+        #ai-tab .ai-input-wrap input {
+            background: #f1f5f9;
+            color: #0f172a;
+            border-color: rgba(15, 23, 42, 0.10);
+        }
+        #ai-tab .ai-input-wrap input:focus {
+            background: #ffffff;
+            border-color: #0071e3;
+            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+        }
+        #ai-tab .ai-listen-now-btn {
+            background: linear-gradient(135deg, #0071e3, #0284c7);
+            color: #ffffff;
+        }
+        #ai-tab .ai-freshness-tag {
+            color: #334155;
+        }
+
+        body.theme-dark #ai-tab > .ai-tab-layout {
             background: linear-gradient(170deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.96));
             border-color: rgba(56, 189, 248, 0.28);
             color: #f8fafc;
         }
-        #ai-tab .ai-header {
-            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+        body.theme-dark #ai-tab .ai-header {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
             color: #ffffff;
             border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         }
-        #ai-tab .ai-chat-area { background: rgba(15, 23, 42, 0.45); }
-        #ai-tab .ai-bubble { background: rgba(30, 41, 59, 0.92); color: #f8fafc; border-color: rgba(148, 163, 184, 0.22); }
-        #ai-tab .ai-suggestions { background: rgba(15, 23, 42, 0.72); border-color: rgba(148, 163, 184, 0.16); }
-        #ai-tab .ai-chip { background: rgba(30, 41, 59, 0.92); color: #e2e8f0; border-color: rgba(148, 163, 184, 0.24); }
-        #ai-tab .ai-input-wrap { background: rgba(15, 23, 42, 0.88); border-top: 1px solid rgba(148, 163, 184, 0.18); }
-        #ai-tab .ai-input-wrap input { color: #f8fafc; }
+        body.theme-dark #ai-tab .ai-chat-area { background: rgba(15, 23, 42, 0.55); }
+        body.theme-dark #ai-tab .ai-bubble { background: rgba(30, 41, 59, 0.94); color: #f8fafc; border-color: rgba(148, 163, 184, 0.22); }
+        body.theme-dark #ai-tab .ai-suggestions { background: rgba(15, 23, 42, 0.78); border-top-color: rgba(148, 163, 184, 0.16); }
+        body.theme-dark #ai-tab .ai-chip { background: rgba(30, 41, 59, 0.94); color: #e2e8f0; border-color: rgba(148, 163, 184, 0.24); }
+        body.theme-dark #ai-tab .ai-input-wrap { background: rgba(15, 23, 42, 0.9); border-top: 1px solid rgba(148, 163, 184, 0.18); }
+        body.theme-dark #ai-tab .ai-input-wrap input { background: rgba(30, 41, 59, 0.9); color: #f8fafc; border-color: rgba(148, 163, 184, 0.22); }
+        body.theme-dark #ai-tab .ai-freshness-tag { color: #cbd5e1; }
 
         #ai-mostrador > .ai-tab-layout {
             border-color: rgba(15, 118, 110, 0.26);
@@ -5336,7 +5414,7 @@
         .ai-freshness-tag {
             font-size: 11px;
             font-weight: 700;
-            color: rgba(226, 232, 240, 0.85);
+            color: var(--text-secondary);
             font-variant-numeric: tabular-nums;
         }
         .ai-inline-add-cart-btn {
@@ -5481,11 +5559,25 @@
     <div id="login-screen" class="login-screen">
         <div class="login-studio-shell">
             <div class="login-brand-showcase">
-                <img class="login-brand-photo" src="/src/assets/images/vertice_studio_backdrop_1796238814131.jpg" alt="Mesa editorial de PRINTIX by PRINT CENTER" referrerPolicy="no-referrer" onerror="this.style.display='none'">
+                <svg class="login-brand-pattern" viewBox="0 0 420 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <pattern id="printixGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+                            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+                        </pattern>
+                    </defs>
+                    <rect width="420" height="520" fill="url(#printixGrid)"/>
+                    <circle cx="310" cy="115" r="88" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+                    <circle cx="310" cy="115" r="56" fill="none" stroke="rgba(56,189,248,0.48)" stroke-width="1.4" stroke-dasharray="6 6"/>
+                    <polygon points="90,260 210,70 330,260" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.3"/>
+                </svg>
                 <div class="login-brand-scrim"></div>
                 <div class="login-brand-content">
-                    <div class="login-brand-emblem">
-                        <img src="/src/assets/images/printix_emblem_1796239564015.jpg" alt="Emblema PRINTIX by PRINT CENTER" referrerPolicy="no-referrer" onerror="this.src='/icon.svg'">
+                    <div class="login-brand-emblem" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="48" height="48" rx="12" fill="#0071e3"/>
+                            <rect x="8" y="8" width="32" height="32" rx="8" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                            <path d="M16 33V15h10c4.4 0 7.2 2.6 7.2 6.6S30.4 28 26 28h-4.6v5H16zm5.4-9.2h4.2c1.8 0 2.9-.9 2.9-2.2s-1.1-2.2-2.9-2.2h-4.2v4.4z" fill="#ffffff"/>
+                        </svg>
                     </div>
                     <div class="login-brand-wordmark">PRINTIX <span>by PRINT CENTER</span></div>
                     <div class="login-brand-meta">
@@ -5541,8 +5633,18 @@
                 <circle class="splash-ring-circle" cx="100" cy="100" r="85"/>
                 <polygon class="splash-ring-tri" points="100,20 170,145 30,145"/>
             </svg>
-            <div class="elegant-logo">
-                <img src="/src/assets/images/printix_emblem_1796239564015.jpg" alt="PRINTIX by PRINT CENTER" referrerPolicy="no-referrer" onerror="this.src='/icon.svg'">
+            <div class="elegant-logo" aria-hidden="true">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="splashEmblemGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0071e3"/>
+                            <stop offset="100%" stop-color="#0f766e"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="18" fill="url(#splashEmblemGrad)"/>
+                    <rect x="9" y="9" width="46" height="46" rx="12" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
+                    <path d="M22 44V20h13c5.8 0 9.4 3.4 9.4 8.6S40.8 37 35 37h-6v7h-7zm7-12h5.4c2.4 0 3.8-1.2 3.8-3s-1.4-3-3.8-3H29v6z" fill="#ffffff"/>
+                </svg>
             </div>
         </div>
         <div class="elegant-title"><span class="p1">PRINT</span><span class="p2">IX</span></div>
@@ -5577,8 +5679,11 @@
             <div>
                 <button type="button" class="sidebar-brand-trigger" id="sidebar-brand-toggle" onclick="toggleSidebarTabsAccordion()" aria-expanded="true" aria-controls="sidebar-menu-collapse" title="Desplegar u ocultar pestañas">
                     <div class="sidebar-brand-left">
-                        <div class="sidebar-icon-wrap">
-                            <img src="/src/assets/images/printix_emblem_1796239564015.jpg" alt="PRINTIX by PRINT CENTER" referrerPolicy="no-referrer" onerror="this.src='/icon.svg'">
+                        <div class="sidebar-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="48" height="48" rx="12" fill="#0071e3"/>
+                                <path d="M16 33V15h10c4.4 0 7.2 2.6 7.2 6.6S30.4 28 26 28h-4.6v5H16zm5.4-9.2h4.2c1.8 0 2.9-.9 2.9-2.2s-1.1-2.2-2.9-2.2h-4.2v4.4z" fill="#ffffff"/>
+                            </svg>
                         </div>
                         <div class="sidebar-brand-text">
                             <span class="sidebar-brand-main">PRINT<span>IX</span></span>
@@ -5648,7 +5753,10 @@
                     <i data-lucide="menu" size="28" class="mobile-menu-btn" onclick="toggleSidebar()"></i>
                     <div class="header-brand-tabs-wrap" id="header-brand-tabs-wrap">
                         <button type="button" class="header-brand-tabs-btn" id="header-brand-tabs-btn" onclick="toggleBrandTabsPopover(event)" aria-expanded="false" aria-controls="brand-tabs-popover" title="Desplegar pestañas">
-                            <img src="/src/assets/images/printix_emblem_1796239564015.jpg" alt="PRINTIX" referrerPolicy="no-referrer" onerror="this.src='/icon.svg'">
+                            <svg class="brand-svg-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect width="48" height="48" rx="12" fill="#0071e3"/>
+                                <path d="M16 33V15h10c4.4 0 7.2 2.6 7.2 6.6S30.4 28 26 28h-4.6v5H16zm5.4-9.2h4.2c1.8 0 2.9-.9 2.9-2.2s-1.1-2.2-2.9-2.2h-4.2v4.4z" fill="#ffffff"/>
+                            </svg>
                             <span class="header-brand-tabs-name">PRINT<span>IX</span></span>
                             <span class="header-brand-tabs-sub">by PRINT CENTER</span>
                             <i data-lucide="chevron-down" size="15" class="header-brand-chevron"></i>
@@ -6279,7 +6387,7 @@
                     <div class="ai-tab-layout stagger-item">
                         <div class="ai-header" style="border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
                             <div class="ai-header-left">
-                                <div class="ai-icon-pulse"><img src="/src/assets/images/printix_ai_crest_1796239564930.jpg" alt="PRINTIX IA" referrerPolicy="no-referrer" onerror="this.style.display='none'"></div>
+                                <div class="ai-icon-pulse"><i data-lucide="sparkles" size="22"></i></div>
                                 <div>
                                     <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 24px; margin: 0; letter-spacing: -0.5px;">PRINTIX IA</h2>
                                     <span style="font-size: 12px; font-weight: 700; opacity: 0.9; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -6369,7 +6477,7 @@
                     <div class="ai-tab-layout stagger-item">
                         <div class="ai-header ai-header-mostrador" style="border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
                             <div class="ai-header-left">
-                                <div class="ai-icon-pulse mostrador-icon"><img src="/src/assets/images/printix_ai_crest_1796239564930.jpg" alt="PRINTIX Assistant" referrerPolicy="no-referrer" onerror="this.style.display='none'"></div>
+                                <div class="ai-icon-pulse mostrador-icon"><i data-lucide="bot" size="22"></i></div>
                                 <div>
                                     <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 24px; margin: 0; letter-spacing: -0.5px;">PRINTIX Assistant</h2>
                                     <span style="font-size: 12.5px; font-weight: 700; opacity: 0.88; display:flex; align-items:center; gap:6px;">
@@ -7097,7 +7205,7 @@
                                     <h4 style="font-size:17px; font-weight:900; margin:0 0 10px 0;"><i data-lucide="log-in" size="18" style="vertical-align:middle; color:var(--accent-color);"></i> Unirse a una Sala Existente</h4>
                                     <p style="color:var(--text-secondary); font-size:13px; font-weight:600; margin:0 0 16px 0;">Ingresa el código que aparece en el otro dispositivo para vincular esta aplicación.</p>
                                     <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-                                        <input type="text" id="cfg-enlace-input-code" placeholder="EJ. PRINT-7821" style="flex:2; min-width:200px; text-transform:uppercase; letter-spacing:2px; font-family:monospace; font-weight:900; font-size:18px; text-align:center; padding:14px; border-radius:12px; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary); outline:none;">
+                                        <input type="text" id="cfg-enlace-input-code" placeholder="EJ. PRINT-7821" style="flex:2; min-width:200px; text-transform:uppercase; letter-spacing:2px; font-family:monospace; font-weight:900; font-size:18px; text-align:center; padding:14px; border-radius:12px; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary); outline:none;" onkeydown="if(event.key==='Enter') joinWithConfigCode()">
                                         <button class="btn btn-primary" onclick="joinWithConfigCode()" style="flex:1; min-width:140px; padding:14px; font-size:15px; font-weight:800;"><i data-lucide="link-2" size="18"></i> Unirme a Sala</button>
                                     </div>
                                     <div style="display:flex; align-items:center; gap:12px; margin:20px 0; color:var(--text-secondary); font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:1px;">
@@ -7260,7 +7368,10 @@
                             <h3 style="margin-bottom: 18px; font-size:24px; font-weight:900;">Acerca de PRINTIX</h3>
                             <div style="background:var(--input-bg); padding:24px; border-radius:var(--radius-md); border:1px solid var(--border-color); margin-bottom:20px;">
                                 <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
-                                    <img src="/src/assets/images/printix_emblem_1796239564015.jpg" alt="PRINTIX" style="width:52px; height:52px; border-radius:14px; object-fit:cover;" onerror="this.src='/icon.svg'">
+                                    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style="width:52px; height:52px; border-radius:14px; flex-shrink:0;" aria-hidden="true">
+                                        <rect width="48" height="48" rx="14" fill="#0071e3"/>
+                                        <path d="M16 33V15h10c4.4 0 7.2 2.6 7.2 6.6S30.4 28 26 28h-4.6v5H16zm5.4-9.2h4.2c1.8 0 2.9-.9 2.9-2.2s-1.1-2.2-2.9-2.2h-4.2v4.4z" fill="#ffffff"/>
+                                    </svg>
                                     <div>
                                         <div style="font-family:var(--font-display); font-size:22px; font-weight:800;">PRINTIX <span style="font-weight:600; color:var(--text-secondary);">by PRINT CENTER</span></div>
                                         <div style="font-size:13px; font-weight:700; color:var(--accent-color);">Edición V20.26.12.100 · Sistema Integral de Punto de Venta</div>
@@ -7487,6 +7598,32 @@
         </div>
     </div>
 
+    <!-- MODAL DE CONFIRMACIÓN PARA REINICIO DE BASE DE DATOS -->
+    <div class="modal-overlay admin-only" id="reset-confirm-modal" onclick="closeResetConfirmModal()">
+        <div class="ios-modal" onclick="event.stopPropagation()" style="max-width: 460px;">
+            <div class="drag-handle"></div>
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                <div style="width:44px; height:44px; border-radius:14px; background:rgba(225,29,72,0.12); color:var(--danger-color); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <i data-lucide="alert-triangle" size="22"></i>
+                </div>
+                <div>
+                    <h2 style="font-weight:900; font-size:20px; margin:0; color:var(--text-primary);">Borrar Base de Datos</h2>
+                    <span style="font-size:12.5px; font-weight:700; color:var(--danger-color);">Acción irreversible en este dispositivo</span>
+                </div>
+            </div>
+            <p style="font-size:13.5px; font-weight:600; color:var(--text-secondary); line-height:1.5; margin:0 0 14px 0;">
+                Esta acción eliminará ventas, pedidos, inventario y ajustes locales. Escribe <b>BORRAR</b> en mayúsculas para confirmar.
+            </p>
+            <div class="form-group" style="margin-bottom:16px;">
+                <input type="text" id="reset-confirm-input" placeholder="Escribe BORRAR" autocomplete="off" style="text-transform:uppercase; text-align:center; font-weight:900; letter-spacing:2px;" onkeydown="if(event.key==='Enter') confirmResetSystem()">
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button type="button" class="btn btn-outline" style="flex:1; padding:13px;" onclick="closeResetConfirmModal()">Cancelar</button>
+                <button type="button" class="btn btn-danger" style="flex:1; padding:13px; font-weight:800;" onclick="confirmResetSystem()"><i data-lucide="trash-2" size="16"></i> Confirmar Borrado</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL DE ENLACE MULTI-DISPOSITIVO (SINCRONIZACIÓN EN TIEMPO REAL) -->
     <div class="modal-overlay" id="sync-devices-modal">
         <div class="ios-modal" onclick="event.stopPropagation()" style="max-width: 580px;">
@@ -7665,6 +7802,7 @@
         
         let desgloseFondosActual = { costo: [], gastos: [], costoJug: [], gastosJug: [] }, lastDeletedProduct = null, lastDeletedIndex = -1, quoteToConvertId = null, pressTimer, isLongPress = false, wakeLock = null;
         let carrito = [], currentCategoryFilter = 'Todas', currentHistoryFilter = 'todos', currentPedidosFilter = 'todos', currentPeriodMetrics = 'hoy', currentChart = null, currentPieChart = null, dashMainChartObj = null;
+        window.__chartExportData = window.__chartExportData || {};
 
         /* =======================================================
            VARIABLES DEL SISTEMA, ROLES Y PERFILES
@@ -7793,6 +7931,7 @@
                 if (typeof onDailyFechaChange === 'function') onDailyFechaChange();
                 if (typeof renderPeriodSummaryAndList === 'function') renderPeriodSummaryAndList();
             } else if (tabId === 'pedidos' && typeof renderPedidos === 'function') renderPedidos();
+            else if (tabId === 'pedidos-lista' && typeof renderPedidosLista === 'function') renderPedidosLista();
             else if (tabId === 'historial' && typeof renderHistory === 'function') renderHistory();
             else if (tabId === 'reportes') {
                 if (typeof renderReports === 'function') renderReports();
@@ -7805,6 +7944,7 @@
                 if (typeof renderConfigInputsJuguetes === 'function') renderConfigInputsJuguetes();
                 if (typeof updateMonthDeletePreview === 'function') updateMonthDeletePreview();
                 if (typeof updateSyncUI === 'function') updateSyncUI();
+                if (typeof updatePushStatusUI === 'function') updatePushStatusUI();
                 if (typeof validateMetaMensualUI === 'function') validateMetaMensualUI();
             }
             if (typeof renderSmartInsights === 'function' && tabId === 'dashboard') renderSmartInsights();
@@ -7826,7 +7966,7 @@
                 const activeTab = getActiveTabIdForSync();
 
                 if (onlyActive) {
-                    const syncableTabs = ['dashboard', 'ventas', 'pedidos', 'historial', 'reportes', 'recursos', 'inventario', 'clientes', 'configuracion'];
+                    const syncableTabs = ['dashboard', 'ventas', 'pedidos', 'pedidos-lista', 'historial', 'reportes', 'recursos', 'inventario', 'clientes', 'configuracion'];
                     syncableTabs.forEach(t => {
                         if (t === activeTab) dirtySyncTabs.delete(t);
                         else dirtySyncTabs.add(t);
@@ -8028,8 +8168,15 @@
                         }
 
                         if (data.type === 'EVENT' && data.event) {
+                            const hasSnapshot = Boolean(data.snapshot && typeof data.snapshot === 'object');
+                            let applied = false;
                             if (data.event.deviceId !== syncDeviceId) {
-                                applyRemoteSyncEvent(data.event);
+                                applied = applyRemoteSyncEvent(data.event, hasSnapshot);
+                            }
+                            if (hasSnapshot && data.event.deviceId !== syncDeviceId) {
+                                mergeFullSnapshot(data.snapshot, false, false);
+                            } else if (applied && hasSnapshot) {
+                                scheduleSyncViewRefresh({ silent: true, onlyActiveTab: true });
                             }
                             if (data.version) {
                                 syncVersion = Math.max(syncVersion, data.version);
@@ -8051,7 +8198,7 @@
                 };
 
                 sseSource.onerror = () => {
-                    // EventSource reintenta automáticamente
+                    updateSyncUI();
                 };
             } catch(err) {
                 console.warn('SSE init note:', err.message);
@@ -8291,8 +8438,12 @@
                 }
             }
             if (remoteSnapshot.ajustesSaldo && typeof remoteSnapshot.ajustesSaldo === 'object') {
-                if (JSON.stringify(ajustesSaldo) !== JSON.stringify(remoteSnapshot.ajustesSaldo)) {
-                    ajustesSaldo = JSON.parse(JSON.stringify(remoteSnapshot.ajustesSaldo));
+                const targetSyncMonth = localStorage.getItem('pos_current_month') || getLocalISO().slice(0, 7);
+                const normalizedRemoteAjustes = (typeof normalizeAjustesSaldoStructure === 'function')
+                    ? normalizeAjustesSaldoStructure(remoteSnapshot.ajustesSaldo, targetSyncMonth)
+                    : remoteSnapshot.ajustesSaldo;
+                if (JSON.stringify(ajustesSaldo) !== JSON.stringify(normalizedRemoteAjustes)) {
+                    ajustesSaldo = normalizedRemoteAjustes;
                     changes++;
                 }
             }
@@ -8318,14 +8469,9 @@
                 localStorage.setItem('pos_sync_is_creator', 'true');
             }
 
-            // 1. Iniciar conexión Server-Sent Events (SSE) inmediata para tiempo real
-            initSseSync(norm);
-
-            // 2. Iniciar conexión MQTT de respaldo (si se une, pide snapshot P2P automáticamente)
-            initMqttSync(norm, !isCreator);
-
-            // 3. Unirse al servidor Express local/nube y sincronizar catálogo + snapshot maestro
+            // 1. Unirse primero al servidor Express para garantizar sala inicializada antes de abrir SSE
             let copiedFromCreator = false;
+            let serverJoinOk = false;
             try {
                 const payload = {
                     code: norm,
@@ -8335,13 +8481,15 @@
                     initialData: buildFullSyncSnapshot()
                 };
                 const endpoint = getSyncApiUrl('/api/sync/join');
-                const res = await fetch(endpoint, {
+                const resp = await fetch(endpoint, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
-                }).then(r => r.json()).catch(() => null);
+                });
+                const res = resp.ok ? await resp.json().catch(() => null) : null;
 
                 if (res && res.success) {
+                    serverJoinOk = true;
                     syncVersion = res.version || 1;
                     syncIsConnected = true;
                     lastSyncTimestamp = Date.now();
@@ -8359,9 +8507,6 @@
                         mergeFullSnapshot(res.snapshot, true, shouldAdoptCreator);
                         copiedFromCreator = shouldAdoptCreator;
                     }
-
-                    startSyncPolling();
-                    refreshSyncStatus();
                 } else {
                     syncIsConnected = isMqttConnected;
                 }
@@ -8369,16 +8514,28 @@
                 syncIsConnected = isMqttConnected;
             }
 
+            // 2. Iniciar canal Server-Sent Events (SSE), Polling, Push SSE y respaldo MQTT
+            initSseSync(norm);
+            initMqttSync(norm, !isCreator);
+            startSyncPolling();
+            if (serverJoinOk) refreshSyncStatus();
+            if (typeof initGlobalPushSse === 'function') initGlobalPushSse();
+
             updateSyncUI();
 
             if (manual) {
-                playSynthSound('cash');
-                if (copiedFromCreator) {
-                    showToast(`🟢 Enlazado a ${syncRoomCode} — Copiados ${productos.length} productos y ${ventas.length} ventas`);
-                } else if (isSyncRoomCreator) {
-                    showToast(`🟢 Sala creada: ${syncRoomCode} (${productos.length} productos listos para compartir)`);
+                if (!serverJoinOk && !isMqttConnected) {
+                    playSynthSound('error');
+                    showToast(`🟡 Sala ${syncRoomCode} guardada; reconectando con el servidor...`);
                 } else {
-                    showToast(`🟢 Dispositivo enlazado con éxito: ${syncRoomCode}`);
+                    playSynthSound('cash');
+                    if (copiedFromCreator) {
+                        showToast(`🟢 Enlazado a ${syncRoomCode} — Sincronizados ${productos.length} productos y ${ventas.length} ventas`);
+                    } else if (isSyncRoomCreator) {
+                        showToast(`🟢 Sala creada: ${syncRoomCode} (${productos.length} productos listos para compartir)`);
+                    } else {
+                        showToast(`🟢 Dispositivo enlazado con éxito: ${syncRoomCode}`);
+                    }
                 }
             }
         }
@@ -8457,6 +8614,14 @@
 
         function unlinkDeviceSync() {
             if (confirm('¿Deseas desenlazar este dispositivo? Tus ventas locales permanecerán guardadas.')) {
+                const prevRoom = syncRoomCode;
+                if (prevRoom) {
+                    fetch(getSyncApiUrl('/api/sync/leave'), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ code: prevRoom, deviceId: syncDeviceId })
+                    }).catch(() => null);
+                }
                 stopSyncPolling();
                 if (sseSource) {
                     try { sseSource.close(); } catch(e){}
@@ -8476,20 +8641,52 @@
                 localStorage.removeItem('pos_sync_code');
                 localStorage.removeItem('pos_sync_version');
                 localStorage.removeItem('pos_sync_is_creator');
+                if (typeof initGlobalPushSse === 'function') initGlobalPushSse();
                 updateSyncUI();
                 playSynthSound('delete');
                 showToast('Dispositivo desenlazado');
             }
         }
 
+        function copyTextSafe(text, successMsg) {
+            const str = String(text || '');
+            if (!str) return;
+            const fallbackCopy = () => {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = str;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    ta.setSelectionRange(0, str.length);
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    if (ok) {
+                        playSynthSound('save');
+                        showToast(successMsg);
+                    } else {
+                        showToast(`Código: ${str}`);
+                    }
+                } catch (_) {
+                    showToast(`Código: ${str}`);
+                }
+            };
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(str).then(() => {
+                    playSynthSound('save');
+                    showToast(successMsg);
+                }).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        }
+
         function copySyncCode() {
             if (!syncRoomCode) return;
-            navigator.clipboard.writeText(syncRoomCode).then(() => {
-                playSynthSound('save');
-                showToast(`📋 Código copiado: ${syncRoomCode}`);
-            }).catch(() => {
-                prompt('Copia este código de enlace:', syncRoomCode);
-            });
+            copyTextSafe(syncRoomCode, `📋 Código copiado: ${syncRoomCode}`);
         }
 
         function getFullSyncInviteUrl() {
@@ -8503,12 +8700,7 @@
         function copySyncLink() {
             if (!syncRoomCode) return;
             const url = getFullSyncInviteUrl();
-            navigator.clipboard.writeText(url).then(() => {
-                playSynthSound('save');
-                showToast('🔗 Enlace de invitación copiado con servidor');
-            }).catch(() => {
-                prompt('Copia este enlace de invitación:', url);
-            });
+            copyTextSafe(url, '🔗 Enlace de invitación copiado con servidor');
         }
 
         function saveDeviceNameInput() {
@@ -8539,16 +8731,45 @@
             }
         }
 
+        function normalizeServerUrlInput(rawVal) {
+            let clean = String(rawVal || '').trim().replace(/\/+$/, '');
+            if (!clean) return '';
+            if (!/^https?:\/\//i.test(clean)) {
+                clean = (clean.startsWith('localhost') || /^127\.|^192\.168\.|^10\./.test(clean))
+                    ? `http://${clean}`
+                    : `https://${clean}`;
+            }
+            try {
+                const parsed = new URL(clean);
+                if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+                return parsed.origin + parsed.pathname.replace(/\/+$/, '');
+            } catch (_) {
+                return null;
+            }
+        }
+
         function saveCustomServerUrl() {
             const input = $('cfg-sync-server-input');
-            const val = (input ? input.value : '').trim().replace(/\/+$/, '');
-            if (val) {
-                localStorage.setItem('pos_sync_server_url', val);
+            const rawVal = input ? input.value.trim() : '';
+            if (rawVal) {
+                const normalized = normalizeServerUrlInput(rawVal);
+                if (!normalized) {
+                    showToast('⚠️ URL de servidor inválida (usa https://...)');
+                    return;
+                }
+                localStorage.setItem('pos_sync_server_url', normalized);
+                if (input) input.value = normalized;
                 showToast('Servidor guardado');
             } else {
                 localStorage.removeItem('pos_sync_server_url');
+                if (input) input.value = getSyncServerUrl();
                 showToast('Restablecido al servidor predeterminado');
             }
+            if (syncRoomCode) {
+                initSseSync(syncRoomCode);
+                startSyncPolling();
+            }
+            if (typeof initGlobalPushSse === 'function') initGlobalPushSse();
             updateSyncUI();
             testSyncServerConnection();
         }
@@ -8558,6 +8779,11 @@
             const input = $('cfg-sync-server-input');
             if (input) input.value = getSyncServerUrl();
             showToast('Servidor predeterminado restablecido');
+            if (syncRoomCode) {
+                initSseSync(syncRoomCode);
+                startSyncPolling();
+            }
+            if (typeof initGlobalPushSse === 'function') initGlobalPushSse();
             updateSyncUI();
             testSyncServerConnection();
         }
@@ -8571,33 +8797,44 @@
             const startTime = performance.now();
             let httpLatency = null;
             let httpOk = false;
+            let roomInfo = null;
 
             try {
                 const endpoint = getSyncApiUrl('/api/health');
-                const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' }).then(r => r.json());
+                const resp = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+                const res = resp.ok ? await resp.json().catch(() => null) : null;
                 httpLatency = Math.round(performance.now() - startTime);
                 if (res && res.status === 'ok') {
                     httpOk = true;
                 }
+                if (httpOk && syncRoomCode) {
+                    const stResp = await fetch(getSyncApiUrl(`/api/sync/status?code=${encodeURIComponent(syncRoomCode)}`), { cache: 'no-store' }).catch(() => null);
+                    if (stResp && stResp.ok) roomInfo = await stResp.json().catch(() => null);
+                }
             } catch (err) {}
 
+            const sseOk = Boolean(sseSource && sseSource.readyState === 1);
             const mqttOk = isMqttConnected;
             const latency = httpLatency || Math.round(performance.now() - startTime);
 
             if (mqttOk || httpOk) {
                 syncIsConnected = true;
                 const statusDetails = [];
-                if (httpOk) statusDetails.push('API Server (SSE + Polling Ultra Rápido)');
-                if (mqttOk) statusDetails.push('Red Universal P2P WebSocket');
+                if (httpOk) statusDetails.push(sseOk ? 'API + SSE en vivo' : 'API Polling');
+                if (mqttOk) statusDetails.push('P2P WebSocket');
+                const roomSummary = (roomInfo && roomInfo.exists)
+                    ? ` · Sala ${roomInfo.code} v${roomInfo.version} (${roomInfo.activeCount || 1} activo/s)`
+                    : '';
                 if (testEl) {
-                    testEl.innerHTML = `<span style="color:var(--success-color); font-weight:800;">🟢 Enlace 100% Operativo (${latency}ms) — Vías activas: ${statusDetails.join(' + ')}</span>`;
+                    testEl.innerHTML = `<span style="color:var(--success-color); font-weight:800;">🟢 Enlace operativo (${latency}ms) — ${statusDetails.join(' + ')}${roomSummary}</span>`;
                 }
-                showToast(`🟢 Conectividad 100% activa (${latency}ms)`);
+                showToast(`🟢 Conectividad activa (${latency}ms)`);
             } else {
+                syncIsConnected = false;
                 if (testEl) {
-                    testEl.innerHTML = `<span style="color:var(--warning-color); font-weight:800;">🟡 Conectando con los canales en la nube... Esperando respuesta.</span>`;
+                    testEl.innerHTML = `<span style="color:var(--danger-color); font-weight:800;">🔴 Sin respuesta del servidor (${getSyncServerUrl()}). Verifica la URL o red.</span>`;
                 }
-                showToast('🟡 Reconectando canales...');
+                showToast('🔴 No se pudo conectar con el servidor de sincronización');
             }
             updateSyncUI();
             renderIcons();
@@ -8608,7 +8845,8 @@
             refreshSyncStatusUI();
             try {
                 const endpoint = getSyncApiUrl(`/api/sync/status?code=${encodeURIComponent(syncRoomCode)}`);
-                const res = await fetch(endpoint).then(r => r.json()).catch(() => null);
+                const resp = await fetch(endpoint, { cache: 'no-store' }).catch(() => null);
+                const res = (resp && resp.ok) ? await resp.json().catch(() => null) : null;
                 if (res && res.exists && Array.isArray(res.devices)) {
                     updateDevicesFromServerList(res.devices);
                 }
@@ -8631,8 +8869,10 @@
         async function pollSyncUpdates() {
             if (!syncRoomCode || isSyncProcessing) return;
             try {
-                const endpoint = getSyncApiUrl(`/api/sync/poll?code=${encodeURIComponent(syncRoomCode)}&version=${syncVersion}&deviceId=${encodeURIComponent(syncDeviceId)}`);
-                const res = await fetch(endpoint).then(r => r.json()).catch(() => null);
+                const endpoint = getSyncApiUrl(`/api/sync/poll?code=${encodeURIComponent(syncRoomCode)}&version=${syncVersion}&deviceId=${encodeURIComponent(syncDeviceId)}&deviceName=${encodeURIComponent(syncDeviceName)}`);
+                const resp = await fetch(endpoint, { cache: 'no-store' }).catch(() => null);
+                if (!resp || !resp.ok) return;
+                const res = await resp.json().catch(() => null);
                 if (!res) return;
 
                 syncIsConnected = true;
@@ -8643,29 +8883,32 @@
 
                 if (res.hasUpdates) {
                     isSyncProcessing = true;
-                    let anyNewEvent = false;
-                    if (res.type === 'EVENTS' && Array.isArray(res.events)) {
-                        res.events.forEach(ev => {
-                            if (ev.deviceId !== syncDeviceId) {
-                                const applied = applyRemoteSyncEvent(ev, true);
-                                if (applied) anyNewEvent = true;
+                    try {
+                        let anyNewEvent = false;
+                        if (res.type === 'EVENTS' && Array.isArray(res.events)) {
+                            res.events.forEach(ev => {
+                                if (ev.deviceId !== syncDeviceId) {
+                                    const applied = applyRemoteSyncEvent(ev, true);
+                                    if (applied) anyNewEvent = true;
+                                }
+                            });
+                            syncVersion = res.version;
+                            localStorage.setItem('pos_sync_version', syncVersion);
+                            
+                            if (res.snapshot) {
+                                mergeFullSnapshot(res.snapshot, anyNewEvent, false);
+                            } else if (anyNewEvent) {
+                                saveToStorage();
+                                scheduleSyncViewRefresh({ silent: true, onlyActiveTab: true });
                             }
-                        });
-                        syncVersion = res.version;
-                        localStorage.setItem('pos_sync_version', syncVersion);
-                        
-                        if (res.snapshot) {
-                            mergeFullSnapshot(res.snapshot, anyNewEvent, false);
-                        } else if (anyNewEvent) {
-                            saveToStorage();
-                            scheduleSyncViewRefresh({ silent: true, onlyActiveTab: true });
+                        } else if (res.type === 'SNAPSHOT' && res.snapshot) {
+                            mergeFullSnapshot(res.snapshot, true, true);
+                            syncVersion = res.version;
+                            localStorage.setItem('pos_sync_version', syncVersion);
                         }
-                    } else if (res.type === 'SNAPSHOT' && res.snapshot) {
-                        mergeFullSnapshot(res.snapshot, true, true);
-                        syncVersion = res.version;
-                        localStorage.setItem('pos_sync_version', syncVersion);
+                    } finally {
+                        isSyncProcessing = false;
                     }
-                    isSyncProcessing = false;
                 }
             } catch(e) {
                 isSyncProcessing = false;
@@ -8912,7 +9155,8 @@
                         distribucionesJuguetes = JSON.parse(JSON.stringify(event.distribucionesJuguetes));
                     }
                     if (event.ajustesSaldo && typeof event.ajustesSaldo === 'object') {
-                        ajustesSaldo = JSON.parse(JSON.stringify(event.ajustesSaldo));
+                        const targetSyncMonth = localStorage.getItem('pos_current_month') || getLocalISO().slice(0, 7);
+                        ajustesSaldo = normalizeAjustesSaldoStructure(event.ajustesSaldo, targetSyncMonth);
                     }
                     if (Array.isArray(event.gastos)) {
                         gastos = JSON.parse(JSON.stringify(event.gastos));
@@ -9000,6 +9244,11 @@
                         name: event.name || event.deviceName || 'Dispositivo',
                         lastSeen: Date.now()
                     });
+                    refreshSyncStatusUI();
+                    return true;
+                }
+                case 'DEVICE_LEFT': {
+                    if (event.deviceId) activeLiveDevices.delete(event.deviceId);
                     refreshSyncStatusUI();
                     return true;
                 }
@@ -9153,9 +9402,18 @@
 
         let productos = getSafeStorage('pos_p_pro', defProducts);
         let ventas = getSafeStorage('pos_v_pro', []);
-        if (!Array.isArray(ventas) || ventas.length === 0) {
+        const hasSeedFlag = localStorage.getItem('pos_seed_initialized') === 'true';
+        const hasStoredVentasKey = localStorage.getItem('pos_v_pro') !== null;
+        if (!hasSeedFlag && !hasStoredVentasKey && (!Array.isArray(ventas) || ventas.length === 0)) {
             ventas = generateSeedWeeklySales();
             localStorage.setItem('pos_v_pro', JSON.stringify(ventas));
+            localStorage.setItem('pos_seed_initialized', 'true');
+            localStorage.setItem('pos_is_seed_only', 'true');
+        } else if (!Array.isArray(ventas)) {
+            ventas = [];
+        }
+        if (!hasSeedFlag) {
+            localStorage.setItem('pos_seed_initialized', 'true');
         }
         let pedidos = getSafeStorage('pos_pe_pro', []), gastos = getSafeStorage('pos_g_pro', []);
         const defDistribucionesDiarias = [
@@ -9173,7 +9431,119 @@
         let distribuciones = distribucionesDiarias;
         localStorage.setItem('pos_distrib', JSON.stringify(distribuciones));
         let distribucionesJuguetes = getSafeStorage('pos_distrib_jug', [ { id: 1, label: "Mi Ganancia", pct: 50 }, { id: 2, label: "Nuevas Compras", pct: 50 } ]);
-        let ajustesSaldo = getSafeStorage('pos_ajustes_saldo', { costo: 0, gastos: 0, costoJug: 0, gastosJug: 0 });
+        let ajustesSaldo = getSafeStorage('pos_ajustes_saldo', { costo: 0, gastos: 0, costoJug: 0, gastosJug: 0, porMes: {} });
+        let lastAutoMonthTracker = localStorage.getItem('pos_current_month') || '';
+
+        function getLocalMonthKey(fechaStr) {
+            if (!fechaStr) return '';
+            if (typeof parseSaleLocalDate === 'function') {
+                const d = parseSaleLocalDate(fechaStr);
+                if (d) return getLocalISO(d).slice(0, 7);
+            }
+            return String(fechaStr).slice(0, 7);
+        }
+
+        function getLocalDayKey(fechaStr) {
+            if (!fechaStr) return '';
+            if (typeof parseSaleLocalDate === 'function') {
+                const d = parseSaleLocalDate(fechaStr);
+                if (d) return getLocalISO(d).slice(0, 10);
+            }
+            return String(fechaStr).slice(0, 10);
+        }
+
+        function normalizeAjustesSaldoStructure(raw, targetLegacyMonth = '') {
+            const fallbackMonth = (targetLegacyMonth && /^\d{4}-\d{2}$/.test(targetLegacyMonth))
+                ? targetLegacyMonth
+                : (localStorage.getItem('pos_current_month') || getLocalISO().slice(0, 7));
+            const base = { costo: 0, gastos: 0, costoJug: 0, gastosJug: 0, porMes: {} };
+            if (!raw || typeof raw !== 'object') return base;
+
+            const hasPorMes = raw.porMes && typeof raw.porMes === 'object' && !Array.isArray(raw.porMes);
+            if (hasPorMes) {
+                Object.keys(raw.porMes).forEach(mKey => {
+                    if (!/^\d{4}-\d{2}$/.test(mKey) || !raw.porMes[mKey] || typeof raw.porMes[mKey] !== 'object') return;
+                    const cleaned = {};
+                    Object.keys(raw.porMes[mKey]).forEach(k => {
+                        const num = Number(raw.porMes[mKey][k]);
+                        if (Number.isFinite(num) && Math.abs(num) >= 0.005) cleaned[k] = num;
+                    });
+                    if (Object.keys(cleaned).length > 0) base.porMes[mKey] = cleaned;
+                });
+            } else {
+                const legacyBucket = {};
+                Object.keys(raw).forEach(k => {
+                    if (k === 'porMes') return;
+                    const num = Number(raw[k]);
+                    if (Number.isFinite(num) && Math.abs(num) >= 0.005) legacyBucket[k] = num;
+                });
+                if (Object.keys(legacyBucket).length > 0) {
+                    base.porMes[fallbackMonth] = legacyBucket;
+                }
+            }
+            return base;
+        }
+
+        function getAjustesForMonth(mesStr) {
+            ajustesSaldo = normalizeAjustesSaldoStructure(ajustesSaldo, mesStr);
+            const bucket = (mesStr && ajustesSaldo.porMes && ajustesSaldo.porMes[mesStr]) ? ajustesSaldo.porMes[mesStr] : {};
+            const res = { costo: 0, gastos: 0, costoJug: 0, gastosJug: 0 };
+            distribuciones.forEach(d => { res['dist_' + d.id] = 0; });
+            distribucionesJuguetes.forEach(d => { res['distJug_' + d.id] = 0; });
+            Object.keys(bucket).forEach(k => {
+                const num = Number(bucket[k]);
+                if (Number.isFinite(num)) res[k] = num;
+            });
+            return res;
+        }
+
+        function ensureAutoMonthRollover(forceSyncSelector = false) {
+            const nowMonth = getLocalISO().slice(0, 7);
+            const storedMonth = localStorage.getItem('pos_current_month');
+            const prevMonth = lastAutoMonthTracker || storedMonth || nowMonth;
+            const monthChanged = prevMonth !== nowMonth;
+
+            ajustesSaldo = normalizeAjustesSaldoStructure(ajustesSaldo, prevMonth);
+
+            if (monthChanged || !storedMonth) {
+                lastAutoMonthTracker = nowMonth;
+                localStorage.setItem('pos_current_month', nowMonth);
+                if (!ajustesSaldo.porMes) ajustesSaldo.porMes = {};
+                // El mes nuevo inicia automáticamente con ajustes en cero
+                if (monthChanged && ajustesSaldo.porMes[nowMonth] === undefined) {
+                    ajustesSaldo.porMes[nowMonth] = {};
+                }
+                localStorage.setItem('pos_ajustes_saldo', JSON.stringify(ajustesSaldo));
+
+                const finSel = $('finanzas-mes-selector');
+                if (finSel && (monthChanged || forceSyncSelector || !finSel.value)) {
+                    finSel.value = nowMonth;
+                }
+                const repApartadosInput = $('rep-apartados-month-input');
+                if (repApartadosInput && (monthChanged || forceSyncSelector || !repApartadosInput.value)) {
+                    repApartadosInput.value = nowMonth;
+                }
+                if (typeof repApartadosSelectedMonth !== 'undefined' && monthChanged) {
+                    repApartadosSelectedMonth = nowMonth;
+                }
+                const delMonthInput = $('cfg-delete-month-input');
+                if (delMonthInput && (monthChanged || !delMonthInput.value)) {
+                    delMonthInput.value = nowMonth;
+                }
+                if (monthChanged && typeof renderFinanzas === 'function') {
+                    renderFinanzas();
+                    if (typeof renderDashboard === 'function') renderDashboard();
+                    if (typeof renderReports === 'function') renderReports();
+                }
+            } else {
+                lastAutoMonthTracker = nowMonth;
+                const finSel = $('finanzas-mes-selector');
+                if (finSel && !finSel.value) finSel.value = nowMonth;
+            }
+            return nowMonth;
+        }
+
+        ajustesSaldo = normalizeAjustesSaldoStructure(ajustesSaldo, lastAutoMonthTracker || getLocalISO().slice(0, 7));
         try { localStorage.removeItem('pos_wa_templates'); } catch(e) {}
         let clientesDirectorio = getSafeStorage('pos_clientes_dir', []).map((c, i) => ({ id: c.id || Date.now() + i, nombre: c.nombre, telefono: c.telefono }));
         
@@ -9494,15 +9864,18 @@
                     cartPill.oncontextmenu = (e) => { e.preventDefault(); if(carrito.length > 0) { vaciarCarrito(null); if(navigator.vibrate) navigator.vibrate([100, 50, 100]); } return false; };
                 }
 
-                const currentMonthTracker = getLocalISO().slice(0, 7);
-                if(localStorage.getItem('pos_current_month') && localStorage.getItem('pos_current_month') !== currentMonthTracker) { 
-                    ajustesSaldo = { costo: 0, gastos: 0, costoJug: 0, gastosJug: 0 }; 
-                    distribuciones.forEach(d => ajustesSaldo['dist_' + d.id] = 0); 
-                    distribucionesJuguetes.forEach(d => ajustesSaldo['distJug_' + d.id] = 0); 
-                    localStorage.setItem('pos_ajustes_saldo', JSON.stringify(ajustesSaldo)); 
+                const currentMonthTracker = ensureAutoMonthRollover(true);
+                if (document.getElementById('finanzas-mes-selector') && !document.getElementById('finanzas-mes-selector').value) {
+                    document.getElementById('finanzas-mes-selector').value = currentMonthTracker;
                 }
-                localStorage.setItem('pos_current_month', currentMonthTracker);
-                if(document.getElementById('finanzas-mes-selector') && !document.getElementById('finanzas-mes-selector').value) { document.getElementById('finanzas-mes-selector').value = currentMonthTracker; }
+                if (!window.__autoMonthRolloverBound) {
+                    window.__autoMonthRolloverBound = true;
+                    setInterval(() => ensureAutoMonthRollover(false), 60000);
+                    window.addEventListener('focus', () => ensureAutoMonthRollover(false));
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.visibilityState === 'visible') ensureAutoMonthRollover(false);
+                    });
+                }
                 
                 updateGastosDropdown(); updateAjustesDropdown(); renderAll(); renderConfigInputs(); renderConfigInputsJuguetes(); initKanbanSortable(); 
                 
@@ -10524,11 +10897,19 @@
             if(tabId === 'reportes') {
                 dirtySyncTabs.delete('reportes');
                 renderReports();
-                setTimeout(() => {
+                requestAnimationFrame(() => setTimeout(() => {
                     resizeActiveCharts();
-                    if (typeof renderRechartsWeeklyComparison === 'function') renderRechartsWeeklyComparison();
-                    if (typeof renderApartadosProfitSection === 'function') renderApartadosProfitSection();
-                }, 60);
+                    const activePane = document.querySelector('#reportes .reportes-subpane.active');
+                    if (!activePane || activePane.id === 'rep-pane-comercial') {
+                        if (typeof renderRechartsWeeklyComparison === 'function') renderRechartsWeeklyComparison();
+                    }
+                    if (!activePane || activePane.id === 'rep-pane-financiero') {
+                        if (typeof renderApartadosProfitSection === 'function') renderApartadosProfitSection();
+                    }
+                }, 70));
+            }
+            if(tabId === 'dashboard' || tabId === 'reportes' || tabId === 'recursos' || tabId === 'configuracion') {
+                if (typeof ensureAutoMonthRollover === 'function') ensureAutoMonthRollover(false);
             }
             if(tabId === 'pedidos') { dirtySyncTabs.delete('pedidos'); renderPedidos(); }
             if(tabId === 'pedidos-lista') { dirtySyncTabs.delete('pedidos-lista'); if (typeof renderPedidosLista === 'function') renderPedidosLista(); }
@@ -10690,17 +11071,19 @@
                 b.classList.toggle('active', b === btn || b.dataset.repPane === pane);
             });
             playSynthSound('click_tab');
-            setTimeout(() => {
+            requestAnimationFrame(() => setTimeout(() => {
+                renderReports();
                 resizeActiveCharts();
                 if (pane === 'comercial' && typeof renderRechartsWeeklyComparison === 'function') renderRechartsWeeklyComparison();
                 if (pane === 'financiero' && typeof renderApartadosProfitSection === 'function') renderApartadosProfitSection();
-            }, 60);
+                renderIcons();
+            }, 50));
         }
 
         function openChartDataModal(chartKey) {
             const chartMap = {
                 category: { title: 'Ingresos por Categoría', inst: window.currentPieChart, money: true },
-                sales: { title: 'Tendencia de Ventas', inst: currentChart, money: true },
+                sales: { title: 'Tendencia de Ventas', inst: window.currentChart || currentChart, money: true },
                 hourly: { title: 'Ventas por Hora', inst: window.hourlyChart, money: true },
                 topProducts: { title: 'Top Productos Vendidos', inst: window.topProdChart, money: false },
                 profit: { title: 'Utilidad del Período', inst: window.profitBarChart, money: true },
@@ -10713,15 +11096,26 @@
             if (!modal || !table || !cfg) return;
 
             if (titleEl) titleEl.innerText = `Datos: ${cfg.title}`;
-            const inst = cfg.inst;
-            if (!inst || !inst.data || !inst.data.labels || inst.data.labels.length === 0) {
+            const cached = window.__chartExportData && window.__chartExportData[chartKey];
+            let labels = cached && Array.isArray(cached.labels) ? cached.labels : null;
+            let values = cached && Array.isArray(cached.values) ? cached.values : null;
+            let colLabel = (cached && cached.colLabel) || (cfg.money ? 'Monto ($)' : 'Cantidad');
+
+            if (!labels || labels.length === 0) {
+                const inst = cfg.inst;
+                if (inst && inst.data && Array.isArray(inst.data.labels) && inst.data.labels.length > 0) {
+                    const ds = inst.data.datasets[0] || { label: colLabel, data: [] };
+                    labels = inst.data.labels;
+                    values = ds.data || [];
+                    colLabel = ds.label || colLabel;
+                }
+            }
+
+            if (!labels || labels.length === 0) {
                 table.innerHTML = '<tbody><tr><td style="padding:20px; text-align:center; color:var(--text-secondary);">No hay datos disponibles en el período seleccionado.</td></tr></tbody>';
             } else {
-                const labels = inst.data.labels;
-                const ds = inst.data.datasets[0] || { label: 'Valor', data: [] };
-                const colLabel = ds.label || (cfg.money ? 'Monto ($)' : 'Cantidad');
                 const rows = labels.map((lbl, idx) => {
-                    const val = Number((ds.data || [])[idx] || 0);
+                    const val = Number((values || [])[idx] || 0);
                     const formatted = cfg.money ? `$${val.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : `${val} uds`;
                     return `<tr><td style="font-weight:700;">${lbl}</td><td style="text-align:right; font-weight:800; font-variant-numeric:tabular-nums;">${formatted}</td></tr>`;
                 }).join('');
@@ -10925,10 +11319,57 @@
             });
         }
 
+        let chartResizeObserver = null;
+        function observeChartContainers() {
+            if (typeof ResizeObserver === 'undefined' || chartResizeObserver) return;
+            const prevWidths = new WeakMap();
+            let debounceTimer = null;
+            const pendingMounts = new Set();
+
+            chartResizeObserver = new ResizeObserver((entries) => {
+                let needsChartResize = false;
+                entries.forEach(entry => {
+                    const el = entry.target;
+                    const w = Math.round(entry.contentRect.width || 0);
+                    const h = Math.round(entry.contentRect.height || 0);
+                    const prev = prevWidths.get(el) || 0;
+                    if (w > 20 && h > 20 && (prev === 0 || Math.abs(w - prev) > 10)) {
+                        prevWidths.set(el, w);
+                        needsChartResize = true;
+                        if (el.id) pendingMounts.add(el.id);
+                    } else if (w === 0) {
+                        prevWidths.set(el, 0);
+                    }
+                });
+                if (!needsChartResize) return;
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    resizeActiveCharts();
+                    if (pendingMounts.has('recharts-weekly-mount') && $('reportes')?.classList.contains('active') && typeof renderRechartsWeeklyComparison === 'function') {
+                        renderRechartsWeeklyComparison();
+                    }
+                    if (pendingMounts.has('rep-apartados-trend-mount') && $('reportes')?.classList.contains('active') && typeof renderApartadosProfitSection === 'function') {
+                        renderApartadosProfitSection();
+                    }
+                    if ($('dashboard')?.classList.contains('active') && $('dash-forecasts-collapsible')?.classList.contains('is-open')) {
+                        if (pendingMounts.has('dash-goal-forecast-mount') && typeof renderGoalPaceForecast === 'function') renderGoalPaceForecast();
+                        if (pendingMounts.has('dash-sales-regression-mount') && typeof renderSalesLinearForecast === 'function') renderSalesLinearForecast();
+                        if (pendingMounts.has('dash-cat-weekly-mount') && typeof renderDashboardCategoryWeeklyChart === 'function') renderDashboardCategoryWeeklyChart();
+                    }
+                    pendingMounts.clear();
+                }, 90);
+            });
+
+            document.querySelectorAll('.chart-canvas-wrapper, #recharts-weekly-mount, #rep-apartados-trend-mount, #dash-goal-forecast-mount, #dash-sales-regression-mount, #dash-cat-weekly-mount').forEach(el => {
+                chartResizeObserver.observe(el);
+            });
+        }
+
         let crossDeviceInitialized = false;
         function initCrossDeviceInteractivity() {
             applyResponsiveDeviceProfile();
             enableMouseDragScroll('.categories-chips, .smart-insights-wrapper, .kanban-container, .ai-suggestions, .settings-menu, .table-responsive-wrapper');
+            observeChartContainers();
 
             if (crossDeviceInitialized) return;
             crossDeviceInitialized = true;
@@ -10939,6 +11380,7 @@
                 resizeTimer = setTimeout(() => {
                     applyResponsiveDeviceProfile();
                     enableMouseDragScroll('.categories-chips, .smart-insights-wrapper, .kanban-container, .ai-suggestions, .settings-menu, .table-responsive-wrapper');
+                    resizeActiveCharts();
                 }, 110);
             };
             window.addEventListener('resize', handleViewportChange, { passive: true });
@@ -13548,14 +13990,14 @@
         function renderSmartInsights() {
             const container = $('smart-insights-container'); if (!container) return; container.innerHTML = '';
             const todayStr = getLocalISO().slice(0, 10); const yesterdayDate = new Date(); yesterdayDate.setDate(yesterdayDate.getDate() - 1); const yesterdayStr = getLocalISO(yesterdayDate).slice(0, 10); const weekAgoDate = new Date(); weekAgoDate.setDate(weekAgoDate.getDate() - 7); const weekAgoStr = getLocalISO(weekAgoDate).slice(0, 10); const monthStr = todayStr.slice(0, 7);
-            const vHoy = ventas.filter(v => v.fecha.startsWith(todayStr)); const vAyer = ventas.filter(v => v.fecha.startsWith(yesterdayStr));
-            const sumVentasHoy = vHoy.reduce((sum, v) => sum + v.total, 0); const sumVentasAyer = vAyer.reduce((sum, v) => sum + v.total, 0);
+            const vHoy = ventas.filter(v => (v.fecha || '').startsWith(todayStr)); const vAyer = ventas.filter(v => (v.fecha || '').startsWith(yesterdayStr));
+            const sumVentasHoy = vHoy.reduce((sum, v) => sum + (v.total || 0), 0); const sumVentasAyer = vAyer.reduce((sum, v) => sum + (v.total || 0), 0);
             let html = '';
             if (sumVentasAyer > 0) { const diff = sumVentasHoy - sumVentasAyer; const pct = (diff / sumVentasAyer) * 100; if (pct > 0) html += `<div class="insight-card insight-trend-up"><div class="insight-header"><i data-lucide="trending-up" size="16" style="color:var(--success-color);"></i> Crecimiento</div><div class="insight-body">Vendiste <span class="highlight" style="color:var(--success-color);">+${pct.toFixed(0)}%</span> más que ayer.</div></div>`; else if (pct < 0) html += `<div class="insight-card insight-trend-down"><div class="insight-header"><i data-lucide="trending-down" size="16" style="color:var(--danger-color);"></i> Ritmo Lento</div><div class="insight-body">Las ventas van <span class="highlight" style="color:var(--danger-color);">${Math.abs(pct).toFixed(0)}%</span> por debajo de ayer.</div></div>`; }
-            const profitByProd = {}; ventas.filter(v => v.fecha.startsWith(monthStr)).forEach(v => { v.productos.forEach(p => { profitByProd[p.nombre] = (profitByProd[p.nombre] || 0) + ((p.precioVenta - p.precioCosto) * p.qty); }); }); let topProfitProd = '', maxProfit = 0; for (let p in profitByProd) { if (profitByProd[p] > maxProfit) { maxProfit = profitByProd[p]; topProfitProd = p; } } if (topProfitProd) html += `<div class="insight-card insight-trend-star"><div class="insight-header"><i data-lucide="award" size="16" style="color:var(--warning-color);"></i> Más Rentable</div><div class="insight-body">Tu producto estrella del mes es <span class="highlight" style="color:var(--warning-color);">${topProfitProd}</span></div></div>`;
-            const salesByClient = {}; ventas.filter(v => v.fecha.startsWith(monthStr) && v.cliente && v.cliente.toLowerCase() !== 'sin nombre').forEach(v => { salesByClient[v.cliente] = (salesByClient[v.cliente] || 0) + v.total; }); pedidos.filter(p => p.fecha.startsWith(monthStr) && p.cliente).forEach(p => { salesByClient[p.cliente] = (salesByClient[p.cliente] || 0) + p.total; }); let topClient = '', maxClientTotal = 0; for (let c in salesByClient) { if (salesByClient[c] > maxClientTotal) { maxClientTotal = salesByClient[c]; topClient = c; } } if (topClient) html += `<div class="insight-card insight-trend-up"><div class="insight-header"><i data-lucide="user-check" size="16" style="color:var(--purple-color);"></i> Mejor Cliente</div><div class="insight-body"><span class="highlight" style="color:var(--purple-color);">${topClient}</span> es tu cliente top este mes.</div></div>`;
-            const lastSold = {}; ventas.forEach(v => { v.productos.forEach(p => { if (!lastSold[p.id] || v.fecha > lastSold[p.id]) lastSold[p.id] = v.fecha; }); }); let stagnantProd = null, oldestDate = todayStr; productos.forEach(p => { if (p.stock > 0) { const soldDate = lastSold[p.id] || '2000-01-01'; if (soldDate < weekAgoStr && soldDate < oldestDate) { oldestDate = soldDate; stagnantProd = p; } } }); if (stagnantProd) { const daysSince = oldestDate === '2000-01-01' ? 'más de 7' : Math.floor((new Date() - new Date(oldestDate)) / (1000*60*60*24)); html += `<div class="insight-card insight-trend-down"><div class="insight-header"><i data-lucide="alert-circle" size="16" style="color:var(--danger-color);"></i> Estancamiento</div><div class="insight-body">Hace <span class="highlight" style="color:var(--danger-color);">${daysSince} días</span> que no vendes ${stagnantProd.nombre}.</div></div>`; }
-            const hoursCount = new Array(24).fill(0); ventas.slice(0, 500).forEach(v => { const h = new Date(v.fecha).getHours(); hoursCount[h]++; }); let peakHour = 12, maxSales = 0; hoursCount.forEach((count, h) => { if(count > maxSales) { maxSales = count; peakHour = h; } }); const ampm = peakHour >= 12 ? 'PM' : 'AM'; const h12 = peakHour > 12 ? peakHour - 12 : (peakHour === 0 ? 12 : peakHour); html += `<div class="insight-card insight-trend-neutral"><div class="insight-header"><i data-lucide="clock" size="16" style="color:var(--accent-color);"></i> Hora Pico</div><div class="insight-body">Las <span class="highlight" style="color:var(--accent-color);">${h12}:00 ${ampm}</span> es tu hora de mayor tráfico.</div></div>`;
+            const profitByProd = {}; ventas.filter(v => (v.fecha || '').startsWith(monthStr)).forEach(v => { (v.productos || []).forEach(p => { profitByProd[p.nombre] = (profitByProd[p.nombre] || 0) + (((p.precioVenta || 0) - (p.precioCosto || 0)) * (p.qty || 1)); }); }); let topProfitProd = '', maxProfit = 0; for (let p in profitByProd) { if (profitByProd[p] > maxProfit) { maxProfit = profitByProd[p]; topProfitProd = p; } } if (topProfitProd) html += `<div class="insight-card insight-trend-star"><div class="insight-header"><i data-lucide="award" size="16" style="color:var(--warning-color);"></i> Más Rentable</div><div class="insight-body">Tu producto estrella del mes es <span class="highlight" style="color:var(--warning-color);">${topProfitProd}</span></div></div>`;
+            const salesByClient = {}; ventas.filter(v => (v.fecha || '').startsWith(monthStr) && v.cliente && v.cliente.toLowerCase() !== 'sin nombre').forEach(v => { salesByClient[v.cliente] = (salesByClient[v.cliente] || 0) + (v.total || 0); }); pedidos.filter(p => (p.fecha || '').startsWith(monthStr) && p.cliente).forEach(p => { salesByClient[p.cliente] = (salesByClient[p.cliente] || 0) + (p.total || 0); }); let topClient = '', maxClientTotal = 0; for (let c in salesByClient) { if (salesByClient[c] > maxClientTotal) { maxClientTotal = salesByClient[c]; topClient = c; } } if (topClient) html += `<div class="insight-card insight-trend-up"><div class="insight-header"><i data-lucide="user-check" size="16" style="color:var(--purple-color);"></i> Mejor Cliente</div><div class="insight-body"><span class="highlight" style="color:var(--purple-color);">${topClient}</span> es tu cliente top este mes.</div></div>`;
+            const lastSold = {}; ventas.forEach(v => { (v.productos || []).forEach(p => { if (!lastSold[p.id] || (v.fecha || '') > lastSold[p.id]) lastSold[p.id] = v.fecha || ''; }); }); let stagnantProd = null, oldestDate = todayStr; productos.forEach(p => { if (p.stock > 0) { const soldDate = lastSold[p.id] || '2000-01-01'; if (soldDate < weekAgoStr && soldDate < oldestDate) { oldestDate = soldDate; stagnantProd = p; } } }); if (stagnantProd) { const parsedOld = parseSaleLocalDate(oldestDate); const daysSince = oldestDate === '2000-01-01' || !parsedOld ? 'más de 7' : Math.max(1, Math.floor((new Date() - parsedOld) / (1000*60*60*24))); html += `<div class="insight-card insight-trend-down"><div class="insight-header"><i data-lucide="alert-circle" size="16" style="color:var(--danger-color);"></i> Estancamiento</div><div class="insight-body">Hace <span class="highlight" style="color:var(--danger-color);">${daysSince} días</span> que no vendes ${stagnantProd.nombre}.</div></div>`; }
+            const hoursCount = new Array(24).fill(0); ventas.slice(0, 500).forEach(v => { const d = parseSaleLocalDate(v.fecha); if (d) hoursCount[d.getHours()]++; }); let peakHour = 12, maxSales = 0; hoursCount.forEach((count, h) => { if(count > maxSales) { maxSales = count; peakHour = h; } }); const ampm = peakHour >= 12 ? 'PM' : 'AM'; const h12 = peakHour > 12 ? peakHour - 12 : (peakHour === 0 ? 12 : peakHour); html += `<div class="insight-card insight-trend-neutral"><div class="insight-header"><i data-lucide="clock" size="16" style="color:var(--accent-color);"></i> Hora Pico</div><div class="insight-body">Las <span class="highlight" style="color:var(--accent-color);">${h12}:00 ${ampm}</span> es tu hora de mayor tráfico.</div></div>`;
             container.innerHTML = html || `<div class="insight-card"><div class="insight-body" style="text-align:center; padding-top:20px;">Vende un poco más para generar tus estadísticas...</div></div>`; renderIcons();
         }
 
@@ -13601,10 +14043,10 @@
         }
 
         function renderDashboard() {
-            const todayStr = getLocalISO().slice(0, 10); const ventasHoy = ventas.filter(v => v.fecha.startsWith(todayStr));
+            const todayStr = getLocalISO().slice(0, 10); const ventasHoy = ventas.filter(v => (v.fecha || '').startsWith(todayStr));
             let sumVentasHoy = 0, sumUtilidadHoy = 0, conteoProd = {};
-            ventasHoy.forEach(v => { sumVentasHoy += v.total; sumUtilidadHoy += v.ganancia; v.productos.forEach(p => { conteoProd[p.nombre] = (conteoProd[p.nombre] || 0) + p.qty; }); });
-            const yesterdayDate = new Date(); yesterdayDate.setDate(yesterdayDate.getDate() - 1); const yesterdayStr = getLocalISO(yesterdayDate).slice(0, 10); const ventasAyer = ventas.filter(v => v.fecha.startsWith(yesterdayStr)); const sumVentasAyer = ventasAyer.reduce((sum, v) => sum + v.total, 0);
+            ventasHoy.forEach(v => { sumVentasHoy += (v.total || 0); sumUtilidadHoy += (v.ganancia || 0); (v.productos || []).forEach(p => { conteoProd[p.nombre] = (conteoProd[p.nombre] || 0) + (p.qty || 1); }); });
+            const yesterdayDate = new Date(); yesterdayDate.setDate(yesterdayDate.getDate() - 1); const yesterdayStr = getLocalISO(yesterdayDate).slice(0, 10); const ventasAyer = ventas.filter(v => (v.fecha || '').startsWith(yesterdayStr)); const sumVentasAyer = ventasAyer.reduce((sum, v) => sum + (v.total || 0), 0);
             let trendPct = 0; if (sumVentasAyer > 0) trendPct = ((sumVentasHoy - sumVentasAyer) / sumVentasAyer) * 100; else if (sumVentasHoy > 0) trendPct = 100;
             const trendEl = $('dash-trend-ventas'); if (trendEl) { trendEl.innerHTML = `<i data-lucide="${trendPct >= 0 ? 'trending-up' : 'trending-down'}" size="14"></i> ${trendPct > 0 ? '+' : ''}${trendPct.toFixed(1)}%`; trendEl.className = `kpi-trend ${trendPct > 0 ? 'trend-up' : (trendPct < 0 ? 'trend-down' : 'trend-neutral')}`; }
             let topProdName = '--', maxQty = 0; for (let name in conteoProd) { if(conteoProd[name] > maxQty) { maxQty = conteoProd[name]; topProdName = name; } }
@@ -16905,17 +17347,22 @@
             showToast('¡Distribución financiera guardada con éxito (100%)!');
         }
         function renderConfigInputsJuguetes() { const container = $('distribucion-jug-inputs'); container.innerHTML = ''; distribucionesJuguetes.forEach(dist => { container.innerHTML += `<div style="display:flex; gap:15px; margin-bottom:12px; align-items:center;"><div style="flex: 2;"><input type="text" id="cfg-jug-label-${dist.id}" value="${dist.label}" placeholder="Nombre" style="background:var(--input-bg); border:none; padding:16px; border-radius:var(--radius-sm); width:100%; font-weight:700;"></div><div style="flex: 1;"><input type="number" id="cfg-jug-pct-${dist.id}" value="${dist.pct}" placeholder="%" style="background:var(--input-bg); border:none; padding:16px; border-radius:var(--radius-sm); width:100%; font-weight:700;"></div><button class="btn btn-secondary" style="padding:16px; color:var(--danger-color);" onclick="borrarDistribucionJuguetes(${dist.id})"><i data-lucide="trash" size="18"></i></button></div>`; }); renderIcons(); } function agregarDistribucionJuguetes() { distribucionesJuguetes.push({id: Date.now(), label: "Nueva División", pct: 0}); renderConfigInputsJuguetes(); playSynthSound('click_tab'); } function borrarDistribucionJuguetes(id) { if(confirm('¿Eliminar esta división?')) { distribucionesJuguetes = distribucionesJuguetes.filter(d => d.id !== id); renderConfigInputsJuguetes(); playSynthSound('delete'); } } function saveConfigDistribucionJuguetes() { let suma = 0; const tempDist = distribucionesJuguetes.map(dist => { const label = $(`cfg-jug-label-${dist.id}`).value, pct = parseFloat($(`cfg-jug-pct-${dist.id}`).value) || 0; suma += pct; return { id: dist.id, label, pct }; }); if(suma !== 100) { triggerError('configuracion'); showToast(`Suma Juguetes debe ser 100% (${suma}%)`); return; } distribucionesJuguetes = tempDist; localStorage.setItem('pos_distrib_jug', JSON.stringify(distribucionesJuguetes)); updateGastosDropdown(); updateAjustesDropdown(); saveToStorage(); broadcastSyncEvent({ type: 'FINANCE_SETTINGS_SYNC', distribucionesDiarias, distribucionesJuguetes, ajustesSaldo, gastos }); renderFinanzas(); playSynthSound('save'); showToast('¡Divisiones guardadas!'); }
-        function registrarGasto() { const t = $('gasto-tipo').value, d = $('gasto-desc').value, m = parseFloat($('gasto-monto').value); if (!d || isNaN(m) || m <= 0) { triggerError('recursos'); showToast('Faltan datos'); return; } gastos.push({ id: Date.now(), fecha: getLocalISO(), tipo: t, descripcion: d, monto: m }); $('gasto-desc').value = ''; $('gasto-monto').value = ''; saveToStorage(); broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos }); renderAll(); playSynthSound('delete'); showToast('Egreso listado'); } function borrarGasto(id) { if (confirm('¿Borrar este gasto?')) { gastos = gastos.filter(g => g.id !== id); saveToStorage(); broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos }); renderAll(); playSynthSound('delete'); showToast('Gasto eliminado'); } } let tempGastoId = null; function openEditGasto(id) { playSynthSound('modal'); const g = gastos.find(x => x.id === id); if(!g) return; tempGastoId = id; $('edit-gasto-fecha').value = g.fecha.slice(0, 16); $('edit-gasto-tipo').value = g.tipo; $('edit-gasto-desc').value = g.descripcion; $('edit-gasto-monto').value = g.monto; $('edit-gasto-modal').classList.add('active'); } function closeEditGasto() { $('edit-gasto-modal').classList.remove('active'); } function saveEditGasto() { const g = gastos.find(x => x.id === tempGastoId); if(!g) return; g.fecha = $('edit-gasto-fecha').value ? getLocalISO(new Date($('edit-gasto-fecha').value)) : getLocalISO(); g.tipo = $('edit-gasto-tipo').value; g.descripcion = $('edit-gasto-desc').value; g.monto = parseFloat($('edit-gasto-monto').value); if (!g.descripcion || isNaN(g.monto) || g.monto <= 0) { triggerError('edit-gasto-modal'); showToast('Datos inválidos'); return; } saveToStorage(); broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos }); renderAll(); closeEditGasto(); playSynthSound('save'); showToast('Gasto actualizado'); } function aplicarAjusteSaldo() {
+        function registrarGasto() { const t = $('gasto-tipo').value, d = $('gasto-desc').value, m = parseFloat($('gasto-monto').value); if (!d || isNaN(m) || m <= 0) { triggerError('recursos'); showToast('Faltan datos'); return; } gastos.push({ id: Date.now(), fecha: getLocalISO(), tipo: t, descripcion: d, monto: m }); $('gasto-desc').value = ''; $('gasto-monto').value = ''; saveToStorage(); broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos }); renderAll(); playSynthSound('delete'); showToast('Egreso listado'); } function borrarGasto(id) { if (confirm('¿Borrar este gasto?')) { gastos = gastos.filter(g => g.id !== id); saveToStorage(); broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos }); renderAll(); playSynthSound('delete'); showToast('Gasto eliminado'); } } let tempGastoId = null; function openEditGasto(id) { playSynthSound('modal'); const g = gastos.find(x => x.id === id); if(!g) return; tempGastoId = id; $('edit-gasto-fecha').value = g.fecha.slice(0, 16); $('edit-gasto-tipo').value = g.tipo; $('edit-gasto-desc').value = g.descripcion; $('edit-gasto-monto').value = g.monto; $('edit-gasto-modal').classList.add('active'); } function closeEditGasto() { $('edit-gasto-modal').classList.remove('active'); } function saveEditGasto() { const g = gastos.find(x => x.id === tempGastoId); if(!g) return; g.fecha = $('edit-gasto-fecha').value ? getLocalISO(new Date($('edit-gasto-fecha').value)) : getLocalISO(); g.tipo = $('edit-gasto-tipo').value; g.descripcion = $('edit-gasto-desc').value; g.monto = parseFloat($('edit-gasto-monto').value); if (!g.descripcion || isNaN(g.monto) || g.monto <= 0) { triggerError('edit-gasto-modal'); showToast('Datos inválidos'); return; } saveToStorage(); broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos }); renderAll(); closeEditGasto(); playSynthSound('save'); showToast('Gasto actualizado');        } function aplicarAjusteSaldo() {
     const cat = $('ajuste-categoria').value;
     const val = parseFloat($('monto-ajuste-saldo').value);
     if(isNaN(val)) { triggerError('recursos'); showToast('Ingresa un monto'); return; }
-    
-    ajustesSaldo[cat] = (ajustesSaldo[cat] || 0) + val;
+
+    const currentMonthNow = getLocalISO().slice(0, 7);
+    const mesActivo = ($('finanzas-mes-selector')?.value) || currentMonthNow;
+    ajustesSaldo = normalizeAjustesSaldoStructure(ajustesSaldo, mesActivo);
+    if (!ajustesSaldo.porMes[mesActivo]) ajustesSaldo.porMes[mesActivo] = {};
+    ajustesSaldo.porMes[mesActivo][cat] = (Number(ajustesSaldo.porMes[mesActivo][cat]) || 0) + val;
 
     const typeLabel = $('ajuste-categoria').options[$('ajuste-categoria').selectedIndex].text;
+    const fechaAjuste = (mesActivo === currentMonthNow) ? getLocalISO() : `${mesActivo}-01T12:00:00`;
     gastos.push({
         id: Date.now(),
-        fecha: getLocalISO(),
+        fecha: fechaAjuste,
         tipo: 'Ajuste',
         descripcion: `Ajuste manual: ${typeLabel}`,
         monto: -val
@@ -16927,31 +17374,38 @@
     renderFinanzas();
     renderAll();
     playSynthSound('save');
-    showToast(`Ajuste aplicado y registrado`);
+    showToast(`Ajuste aplicado al mes ${mesActivo}`);
 }
         function renderFinanzas() { 
             const selectorMes = $('finanzas-mes-selector'); 
-            const mesSeleccionado = selectorMes ? selectorMes.value : ''; 
+            const currentMonthNow = getLocalISO().slice(0, 7);
+            if (selectorMes && !selectorMes.value) selectorMes.value = currentMonthNow;
+            const mesSeleccionado = selectorMes ? selectorMes.value : currentMonthNow; 
             if(!mesSeleccionado) return; 
+            const cleanZero = (n) => Math.abs(Number(n) || 0) < 0.005 ? 0 : Number(n);
+            const fmtMoneySigned = (n) => {
+                const v = cleanZero(n);
+                return v < 0 ? `-$${Math.abs(v).toFixed(2)}` : `$${v.toFixed(2)}`;
+            };
+            const fmtExpenseCell = (n) => {
+                const v = cleanZero(n);
+                if (v === 0) return '$0.00';
+                return v > 0 ? `-$${v.toFixed(2)}` : `+$${Math.abs(v).toFixed(2)}`;
+            };
+
             const [yyyy, mm] = mesSeleccionado.split('-'); 
             const añoSeleccionado = parseInt(yyyy, 10); 
             const mesIndex = parseInt(mm, 10) - 1; 
-            const ventasMesActual = ventas.filter(v => { 
-                const d = new Date(v.fecha); 
-                return d.getMonth() === mesIndex && d.getFullYear() === añoSeleccionado; 
-            }).reduce((suma, v) => suma + v.total, 0);
+            const ventasMesActualList = ventas.filter(v => getLocalMonthKey(v?.fecha) === mesSeleccionado);
+            const ventasMesActual = ventasMesActualList.reduce((suma, v) => suma + (Number(v.total) || 0), 0);
 
             if ($('monto-ventas-netas-mes')) { 
-                $('monto-ventas-netas-mes').innerText = `$${ventasMesActual.toFixed(2)}`; 
+                $('monto-ventas-netas-mes').innerText = fmtMoneySigned(ventasMesActual); 
             }
 
             const prevDate = new Date(añoSeleccionado, mesIndex - 1, 1);
-            const prevMonth = prevDate.getMonth();
-            const prevYear = prevDate.getFullYear();
-            const ventasMesPrevio = ventas.filter(v => {
-                const d = new Date(v.fecha);
-                return d.getMonth() === prevMonth && d.getFullYear() === prevYear;
-            }).reduce((suma, v) => suma + v.total, 0);
+            const prevMonthStr = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+            const ventasMesPrevio = ventas.filter(v => getLocalMonthKey(v?.fecha) === prevMonthStr).reduce((suma, v) => suma + (Number(v.total) || 0), 0);
             const momEl = $('finanzas-mom-delta');
             if (momEl) {
                 if (ventasMesPrevio > 0) {
@@ -16960,9 +17414,11 @@
                     const color = deltaPct >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
                     momEl.innerHTML = `<span style="color:${color}; font-weight:800;">${sign}${deltaPct.toFixed(1)}%</span> vs mes anterior ($${ventasMesPrevio.toFixed(2)})`;
                 } else {
-                    momEl.innerHTML = `<span style="color:var(--text-secondary);">Sin registros del mes anterior · ${ventas.filter(v => v.fecha && v.fecha.startsWith(mesSeleccionado)).length} operaciones este mes</span>`;
+                    momEl.innerHTML = `<span style="color:var(--text-secondary);">Sin registros del mes anterior · ${ventasMesActualList.length} operaciones este mes</span>`;
                 }
             }
+
+            const mesAjustes = getAjustesForMonth(mesSeleccionado);
 
             desgloseFondosActual = { costo: [], gastos: [], costoJug: [], gastosJug: [] }; 
             distribuciones.forEach(d => desgloseFondosActual['dist_' + d.id] = []); 
@@ -16975,19 +17431,22 @@
             const daysInMonth = new Date(añoSeleccionado, mesIndex + 1, 0).getDate(); 
             for (let i = 1; i <= daysInMonth; i++) dailyData[`${mesSeleccionado}-${String(i).padStart(2, '0')}`] = { ventaNormal: 0, costoNormal: 0, ventaJuguetes: 0, costoJuguetes: 0, gastoDiario: 0 }; 
             
-            ventas.filter(v => v.fecha.startsWith(mesSeleccionado)).forEach(v => { 
-                const dStr = v.fecha.slice(0, 10); 
+            ventasMesActualList.forEach(v => { 
+                const dStr = getLocalDayKey(v.fecha); 
                 let vN = 0, cN = 0, vJ = 0, cJ = 0; 
                 if (v.tipoRegistro === 'diario' || !v.productos || v.productos.length === 0) {
-                    vN += v.total;
+                    vN += (Number(v.total) || 0);
                 } else {
                     v.productos.forEach(p => { 
+                        const pv = Number(p.precioVenta) || 0;
+                        const pc = Number(p.precioCosto) || 0;
+                        const qty = Number(p.qty) || 0;
                         if(p.categoria === 'Juguetes') { 
-                            vJ += p.precioVenta * p.qty; 
-                            cJ += p.precioCosto * p.qty; 
+                            vJ += pv * qty; 
+                            cJ += pc * qty; 
                         } else { 
-                            vN += p.precioVenta * p.qty; 
-                            cN += p.precioCosto * p.qty; 
+                            vN += pv * qty; 
+                            cN += pc * qty; 
                         } 
                     }); 
                 }
@@ -16999,10 +17458,11 @@
                 } 
             }); 
             
-            gastos.filter(g => g.fecha.startsWith(mesSeleccionado)).forEach(g => { 
-                const dStr = g.fecha.slice(0, 10); 
+            const gastosMesSeleccionado = gastos.filter(g => getLocalMonthKey(g?.fecha) === mesSeleccionado);
+            gastosMesSeleccionado.forEach(g => { 
+                const dStr = getLocalDayKey(g.fecha); 
                 if (g.tipo === 'Diario' && dailyData[dStr]) { 
-                    dailyData[dStr].gastoDiario += g.monto; 
+                    dailyData[dStr].gastoDiario += (Number(g.monto) || 0); 
                 } 
             }); 
             
@@ -17015,7 +17475,7 @@
                 totalV_juguetes += d.ventaJuguetes; 
                 totalC_juguetes += d.costoJuguetes; 
                 const tr = document.createElement('tr'); 
-                tr.innerHTML = `<td style="font-weight:800;">${k}</td> <td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${d.ventaNormal.toFixed(2)}</td> <td style="font-weight:700; color:${d.gastoDiario > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}">-$${d.gastoDiario.toFixed(2)}</td> ${distribuciones.map((dist, idx) => `<td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${montosDia[idx].toFixed(2)}</td>`).join('')} <td style="font-weight:900; color:${gananciaRealJuguetes > 0 ? 'var(--warning-color)' : 'var(--text-secondary)'}">$${gananciaRealJuguetes.toFixed(2)}</td>`; 
+                tr.innerHTML = `<td style="font-weight:800;">${k}</td> <td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(d.ventaNormal).toFixed(2)}</td> <td style="font-weight:700; color:${d.gastoDiario > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}">${fmtExpenseCell(d.gastoDiario)}</td> ${distribuciones.map((dist, idx) => `<td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(montosDia[idx]).toFixed(2)}</td>`).join('')} <td style="font-weight:900; color:${gananciaRealJuguetes > 0 ? 'var(--warning-color)' : 'var(--text-secondary)'}">$${cleanZero(gananciaRealJuguetes).toFixed(2)}</td>`; 
                 tbody.appendChild(tr); 
             }); 
             
@@ -17037,15 +17497,17 @@
             distribuciones.forEach(d => gDist[d.id] = 0); 
             distribucionesJuguetes.forEach(d => gDistJug[d.id] = 0); 
             
-            gastos.filter(g => g.fecha.startsWith(mesSeleccionado)).forEach(g => { 
-                if(g.tipo === 'Material') gMat += g.monto; 
-                else if(g.tipo === 'Juguetes') gJugMisc += g.monto; 
-                else if(g.tipo.startsWith('dist_')) { 
-                    const dId = parseInt(g.tipo.split('_')[1]); 
-                    if(gDist[dId] !== undefined) gDist[dId] += g.monto; 
-                } else if(g.tipo.startsWith('distJug_')) { 
-                    const dId = parseInt(g.tipo.split('_')[1]); 
-                    if(gDistJug[dId] !== undefined) gDistJug[dId] += g.monto; 
+            gastosMesSeleccionado.forEach(g => { 
+                const montoG = Number(g.monto) || 0;
+                const tipoG = String(g.tipo || '');
+                if(tipoG === 'Material') gMat += montoG; 
+                else if(tipoG === 'Juguetes') gJugMisc += montoG; 
+                else if(tipoG.startsWith('dist_')) { 
+                    const dId = parseInt(tipoG.split('_')[1], 10); 
+                    if(gDist[dId] !== undefined) gDist[dId] += montoG; 
+                } else if(tipoG.startsWith('distJug_')) { 
+                    const dId = parseInt(tipoG.split('_')[1], 10); 
+                    if(gDistJug[dId] !== undefined) gDistJug[dId] += montoG; 
                 } 
             }); 
             
@@ -17057,60 +17519,67 @@
             
             distribuciones.forEach((d, index) => { 
                 let currentCatTotal = montosMes[index] || 0; 
+                const adjApartado = (mesAjustes['dist_' + d.id] || 0) + (d.id === costoApartado.id ? (mesAjustes.costo || 0) : 0);
                 if (currentCatTotal > 0) desgloseFondosActual['dist_' + d.id].push({ desc: `Ingresos por % ${d.label}`, monto: currentCatTotal }); 
-                if (ajustesSaldo['dist_' + d.id] !== 0 && ajustesSaldo['dist_' + d.id] !== undefined) desgloseFondosActual['dist_' + d.id].push({ desc: 'Ajuste de Capital', monto: ajustesSaldo['dist_' + d.id] }); 
-                gastos.filter(g => g.fecha.startsWith(mesSeleccionado) && (g.tipo === ('dist_' + d.id) || (d.id === costoApartado.id && g.tipo === 'Material'))).forEach(g => desgloseFondosActual['dist_' + d.id].push({ desc: `Egreso: ${g.descripcion}`, monto: -g.monto })); 
+                if (cleanZero(adjApartado) !== 0) desgloseFondosActual['dist_' + d.id].push({ desc: 'Ajuste de Capital', monto: adjApartado }); 
+                gastosMesSeleccionado.filter(g => g.tipo === ('dist_' + d.id) || (d.id === costoApartado.id && g.tipo === 'Material')).forEach(g => desgloseFondosActual['dist_' + d.id].push({ desc: `Egreso: ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
                 const catGastos = gDist[d.id] + (d.id === costoApartado.id ? gMat : 0);
-                const calcFinalDist = currentCatTotal + (ajustesSaldo['dist_' + d.id] || 0) - catGastos; 
-                totalSumaPositiva += currentCatTotal + (ajustesSaldo['dist_' + d.id] || 0); 
-                apartadoSummaries.push({ id: d.id, key: d.key || '', label: d.label, pct: d.pct, bruto: currentCatTotal, gastos: catGastos, neto: calcFinalDist, color: resolveApartadoColorHex(d, index) });
+                const calcFinalDist = cleanZero(currentCatTotal + adjApartado - catGastos); 
+                totalSumaPositiva += currentCatTotal + adjApartado; 
+                apartadoSummaries.push({ id: d.id, key: d.key || '', label: d.label, pct: d.pct, bruto: cleanZero(currentCatTotal), gastos: cleanZero(catGastos), neto: calcFinalDist, color: resolveApartadoColorHex(d, index) });
                 const safeTitle = String(d.label || '').replace(/'/g, "\\'");
-                htmlRowDefinitivo += `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px;">$${calcFinalDist.toFixed(2)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--accent-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('dist_${d.id}', '${safeTitle}')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
+                htmlRowDefinitivo += `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px;">${fmtMoneySigned(calcFinalDist)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--accent-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('dist_${d.id}', '${safeTitle}')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
             }); 
             
-            gastos.filter(g => g.fecha.startsWith(mesSeleccionado) && (g.tipo === 'Material' || g.tipo.startsWith('dist_'))).forEach(g => desgloseFondosActual.gastos.push({ desc: `(${g.tipo.replace('dist_','Div ')}) ${g.descripcion}`, monto: -g.monto })); 
-            if (ajustesSaldo.gastos !== 0 && ajustesSaldo.gastos !== undefined) desgloseFondosActual.gastos.push({ desc: 'Ajuste Manual Egresos', monto: -Math.abs(ajustesSaldo.gastos) }); 
-            let egrTotalDin = gMat + Object.values(gDist).reduce((a,b)=>a+b, 0) + (ajustesSaldo.gastos || 0); 
-            htmlRowDefinitivo += `<td style="font-weight:800; font-size:16px; color:var(--danger-color); vertical-align: top; padding-bottom: 20px;">-$${egrTotalDin.toFixed(2)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--accent-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('gastos', 'Gastos Totales')"><i data-lucide="search" size="12"></i> Ver detalles</button></td> <td style="font-weight:900; font-size:20px; color:${(totalSumaPositiva - egrTotalDin)>=0?'var(--success-color)':'var(--danger-color)'}; vertical-align: middle;">$${(totalSumaPositiva - egrTotalDin).toFixed(2)}</td>`; 
+            gastosMesSeleccionado.filter(g => g.tipo === 'Material' || String(g.tipo || '').startsWith('dist_')).forEach(g => desgloseFondosActual.gastos.push({ desc: `(${String(g.tipo).replace('dist_','Div ')}) ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
+            if (cleanZero(mesAjustes.gastos) !== 0) desgloseFondosActual.gastos.push({ desc: 'Ajuste Manual Egresos', monto: -Math.abs(mesAjustes.gastos) }); 
+            let egrTotalDin = cleanZero(gMat + Object.values(gDist).reduce((a,b)=>a+b, 0) + (mesAjustes.gastos || 0)); 
+            const saldoDefinitivoNormal = cleanZero(totalSumaPositiva - egrTotalDin);
+            htmlRowDefinitivo += `<td style="font-weight:800; font-size:16px; color:${egrTotalDin > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; vertical-align: top; padding-bottom: 20px;">${fmtExpenseCell(egrTotalDin)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--accent-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('gastos', 'Gastos Totales')"><i data-lucide="search" size="12"></i> Ver detalles</button></td> <td style="font-weight:900; font-size:20px; color:${saldoDefinitivoNormal>=0?'var(--success-color)':'var(--danger-color)'}; vertical-align: middle;">${fmtMoneySigned(saldoDefinitivoNormal)}</td>`; 
             $('conteo-final-row').innerHTML = htmlRowDefinitivo; 
             
+            const adjCostoJug = cleanZero(mesAjustes.costoJug || 0);
             if (totalC_juguetes > 0) desgloseFondosActual.costoJug.push({desc: 'Recuperación Inversión (Costo)', monto: totalC_juguetes}); 
-            if (ajustesSaldo.costoJug !== 0 && ajustesSaldo.costoJug !== undefined) desgloseFondosActual.costoJug.push({desc: 'Ajuste de Capital Juguetes', monto: ajustesSaldo.costoJug}); 
-            let htmlRowJug = `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px; color:var(--warning-color);">$${(totalC_juguetes + (ajustesSaldo.costoJug || 0)).toFixed(2)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--warning-color); border:1px solid rgba(255,149,0,0.3); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('costoJug', 'Costos Juguetes')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
-            let totalSumaPositivaJug = totalC_juguetes + (ajustesSaldo.costoJug || 0); 
+            if (adjCostoJug !== 0) desgloseFondosActual.costoJug.push({desc: 'Ajuste de Capital Juguetes', monto: adjCostoJug}); 
+            const totalCostoJugFinal = cleanZero(totalC_juguetes + adjCostoJug);
+            let htmlRowJug = `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px; color:var(--warning-color);">${fmtMoneySigned(totalCostoJugFinal)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--warning-color); border:1px solid rgba(255,149,0,0.3); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('costoJug', 'Costos Juguetes')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
+            let totalSumaPositivaJug = totalCostoJugFinal; 
             const gananciaBrutaJuguetes = totalV_juguetes - totalC_juguetes; 
             distribucionesJuguetes.forEach((d, index) => { 
                 let currentCatTotalJug = gananciaBrutaJuguetes > 0 ? gananciaBrutaJuguetes * (d.pct / 100) : 0; 
+                const adjJug = cleanZero(mesAjustes['distJug_' + d.id] || 0);
                 if (currentCatTotalJug > 0) desgloseFondosActual['distJug_' + d.id].push({ desc: `Ingresos por % ${d.label}`, monto: currentCatTotalJug }); 
-                if (ajustesSaldo['distJug_' + d.id] !== 0 && ajustesSaldo['distJug_' + d.id] !== undefined) desgloseFondosActual['distJug_' + d.id].push({ desc: 'Ajuste de Capital', monto: ajustesSaldo['distJug_' + d.id] }); 
-                gastos.filter(g => g.fecha.startsWith(mesSeleccionado) && g.tipo === ('distJug_' + d.id)).forEach(g => desgloseFondosActual['distJug_' + d.id].push({ desc: `Egreso: ${g.descripcion}`, monto: -g.monto })); 
-                const calcFinalDistJug = currentCatTotalJug + (ajustesSaldo['distJug_' + d.id] || 0) - gDistJug[d.id]; 
-                totalSumaPositivaJug += currentCatTotalJug + (ajustesSaldo['distJug_' + d.id] || 0); 
+                if (adjJug !== 0) desgloseFondosActual['distJug_' + d.id].push({ desc: 'Ajuste de Capital', monto: adjJug }); 
+                gastosMesSeleccionado.filter(g => g.tipo === ('distJug_' + d.id)).forEach(g => desgloseFondosActual['distJug_' + d.id].push({ desc: `Egreso: ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
+                const calcFinalDistJug = cleanZero(currentCatTotalJug + adjJug - gDistJug[d.id]); 
+                totalSumaPositivaJug += currentCatTotalJug + adjJug; 
                 const safeJugTitle = String(d.label || '').replace(/'/g, "\\'");
-                htmlRowJug += `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px; color:var(--warning-color);">$${calcFinalDistJug.toFixed(2)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--warning-color); border:1px solid rgba(255,149,0,0.3); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('distJug_${d.id}', '${safeJugTitle}')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
+                htmlRowJug += `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px; color:var(--warning-color);">${fmtMoneySigned(calcFinalDistJug)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--warning-color); border:1px solid rgba(255,149,0,0.3); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('distJug_${d.id}', '${safeJugTitle}')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
             }); 
             
-            gastos.filter(g => g.fecha.startsWith(mesSeleccionado) && (g.tipo === 'Juguetes' || g.tipo.startsWith('distJug_'))).forEach(g => desgloseFondosActual.gastosJug.push({ desc: `(${g.tipo.replace('distJug_','Div Jug ')}) ${g.descripcion}`, monto: -g.monto })); 
-            if (ajustesSaldo.gastosJug !== 0 && ajustesSaldo.gastosJug !== undefined) desgloseFondosActual.gastosJug.push({ desc: 'Ajuste Manual Egresos', monto: -Math.abs(ajustesSaldo.gastosJug) }); 
-            let egrTotalDinJug = gJugMisc + Object.values(gDistJug).reduce((a,b)=>a+b, 0) + (ajustesSaldo.gastosJug || 0); 
-            htmlRowJug += `<td style="font-weight:800; font-size:16px; color:var(--danger-color); vertical-align: top; padding-bottom: 20px;">-$${egrTotalDinJug.toFixed(2)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--danger-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('gastosJug', 'Gastos Juguetes')"><i data-lucide="search" size="12"></i> Ver detalles</button></td> <td style="font-weight:900; font-size:20px; color:${(totalSumaPositivaJug - egrTotalDinJug)>=0?'var(--success-color)':'var(--danger-color)'}; vertical-align: middle;">$${(totalSumaPositivaJug - egrTotalDinJug).toFixed(2)}</td>`; 
+            gastosMesSeleccionado.filter(g => g.tipo === 'Juguetes' || String(g.tipo || '').startsWith('distJug_')).forEach(g => desgloseFondosActual.gastosJug.push({ desc: `(${String(g.tipo).replace('distJug_','Div Jug ')}) ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
+            if (cleanZero(mesAjustes.gastosJug) !== 0) desgloseFondosActual.gastosJug.push({ desc: 'Ajuste Manual Egresos', monto: -Math.abs(mesAjustes.gastosJug) }); 
+            let egrTotalDinJug = cleanZero(gJugMisc + Object.values(gDistJug).reduce((a,b)=>a+b, 0) + (mesAjustes.gastosJug || 0)); 
+            const saldoDefinitivoJug = cleanZero(totalSumaPositivaJug - egrTotalDinJug);
+            htmlRowJug += `<td style="font-weight:800; font-size:16px; color:${egrTotalDinJug > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; vertical-align: top; padding-bottom: 20px;">${fmtExpenseCell(egrTotalDinJug)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--danger-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('gastosJug', 'Gastos Juguetes')"><i data-lucide="search" size="12"></i> Ver detalles</button></td> <td style="font-weight:900; font-size:20px; color:${saldoDefinitivoJug>=0?'var(--success-color)':'var(--danger-color)'}; vertical-align: middle;">${fmtMoneySigned(saldoDefinitivoJug)}</td>`; 
             $('conteo-final-jug-row').innerHTML = htmlRowJug;
 
-            const disponibleNeto = totalSumaPositiva - egrTotalDin;
+            const disponibleNeto = saldoDefinitivoNormal;
             const capitalBox = apartadoSummaries.find(a => a.key === 'costo') || apartadoSummaries[0];
             const utilidadBox = apartadoSummaries.find(a => a.key === 'ganancia') || apartadoSummaries[apartadoSummaries.length - 1];
-            const capitalRecuperadoTotal = (capitalBox ? capitalBox.neto : 0) + totalC_juguetes;
-            const utilidadNetaTotal = (utilidadBox ? utilidadBox.neto : 0) + Math.max(0, totalSumaPositivaJug - totalC_juguetes - egrTotalDinJug);
+            const capitalRecuperadoTotal = cleanZero((capitalBox ? capitalBox.neto : 0) + totalCostoJugFinal);
+            const utilidadNetaTotal = cleanZero((utilidadBox ? utilidadBox.neto : 0) + Math.max(0, totalSumaPositivaJug - totalCostoJugFinal - egrTotalDinJug));
+            const totalGastosHero = cleanZero(egrTotalDin + egrTotalDinJug);
 
             if ($('finanzas-hero-disponible')) {
-                $('finanzas-hero-disponible').innerText = `$${disponibleNeto.toFixed(2)}`;
+                $('finanzas-hero-disponible').innerText = fmtMoneySigned(disponibleNeto);
                 $('finanzas-hero-disponible').style.color = disponibleNeto >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
             }
             if ($('finanzas-hero-capital')) {
-                $('finanzas-hero-capital').innerHTML = `$${capitalRecuperadoTotal.toFixed(2)} <span style="display:block; font-size:11px; font-weight:700; color:var(--danger-color); margin-top:2px;">Gastos del mes: -$${(egrTotalDin + egrTotalDinJug).toFixed(2)}</span>`;
+                $('finanzas-hero-capital').innerHTML = `${fmtMoneySigned(capitalRecuperadoTotal)} <span style="display:block; font-size:11px; font-weight:700; color:${totalGastosHero > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; margin-top:2px;">Gastos del mes: ${fmtExpenseCell(totalGastosHero)}</span>`;
             }
             if ($('finanzas-hero-utilidad')) {
-                $('finanzas-hero-utilidad').innerText = `$${utilidadNetaTotal.toFixed(2)}`;
+                $('finanzas-hero-utilidad').innerText = fmtMoneySigned(utilidadNetaTotal);
                 $('finanzas-hero-utilidad').style.color = utilidadNetaTotal >= 0 ? 'var(--accent-color)' : 'var(--danger-color)';
             }
 
@@ -17124,10 +17593,10 @@
                             <span style="font-size:12px; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.04em;">${escApartadoHtml(a.label)}</span>
                             <span style="font-size:11px; font-weight:900; padding:3px 9px; border-radius:100px; background:${a.color}18; color:${a.color};">${a.pct}%</span>
                         </div>
-                        <div style="font-family:var(--font-display); font-size:24px; font-weight:900; color:${a.neto < 0 ? 'var(--danger-color)' : 'var(--text-primary)'}; font-variant-numeric:tabular-nums;">$${a.neto.toFixed(2)}</div>
+                        <div style="font-family:var(--font-display); font-size:24px; font-weight:900; color:${a.neto < 0 ? 'var(--danger-color)' : 'var(--text-primary)'}; font-variant-numeric:tabular-nums;">${fmtMoneySigned(a.neto)}</div>
                         <div style="font-size:11.5px; font-weight:700; color:var(--text-secondary); display:flex; justify-content:space-between; gap:6px;">
-                            <span>Bruto: $${a.bruto.toFixed(2)}</span>
-                            <span style="color:${a.gastos > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'};">-$${a.gastos.toFixed(2)}</span>
+                            <span>Bruto: ${fmtMoneySigned(a.bruto)}</span>
+                            <span style="color:${a.gastos > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'};">${fmtExpenseCell(a.gastos)}</span>
                         </div>
                         <button type="button" class="btn btn-secondary" style="margin-top:4px; padding:8px 12px; font-size:12px; justify-content:center;" onclick="openDetalleFondos('dist_${a.id}', '${safeLabel}')"><i data-lucide="list" size="14"></i> Ver Movimientos</button>
                     </div>`;
@@ -17167,7 +17636,7 @@
                 });
             }
             
-            let gastosMesActual = gastos.filter(g => g.fecha.startsWith(mesSeleccionado)); 
+            let gastosMesActual = gastosMesSeleccionado; 
             const contenedorGastos = $('gastos-container-wrapper'); 
             contenedorGastos.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;"><h3 style="font-size:20px; font-weight:900;"><i data-lucide="folder-open" size="20" style="vertical-align:middle; color:var(--accent-color);"></i> Historial de Gastos</h3> <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('gastos-container-wrapper', 'Gastos')"><i data-lucide="image" size="16"></i> Descargar PNG</button></div>`; 
             if(gastosMesActual.length === 0) contenedorGastos.innerHTML += '<p style="text-align:center; color:var(--text-secondary); padding:20px; font-weight:700;">Sin gastos este mes.</p>'; 
@@ -17237,7 +17706,7 @@
         function changeMetricsPeriod(period, el) { playSynthSound('click_tab'); $$('#reportes .categories-chips .chip').forEach(c => c.classList.remove('active')); el.classList.add('active'); currentPeriodMetrics = period; renderReports(); }
         
         function upsertReportChart(instanceKey, canvasEl, config) {
-            if (!canvasEl) return null;
+            if (!canvasEl || typeof Chart === 'undefined') return null;
             const existing = window[instanceKey];
             if (existing && existing.canvas === canvasEl && existing.config && existing.config.type === config.type) {
                 existing.data.labels = config.data.labels;
@@ -17249,7 +17718,15 @@
                     }
                 });
                 existing.data.datasets.length = config.data.datasets.length;
+                if (config.options) {
+                    if (config.options.scales) existing.options.scales = config.options.scales;
+                    if (config.options.plugins) existing.options.plugins = config.options.plugins;
+                    if (config.options.indexAxis !== undefined) existing.options.indexAxis = config.options.indexAxis;
+                    if (config.options.cutout !== undefined) existing.options.cutout = config.options.cutout;
+                }
                 existing.update(window.__syncSilentMode ? 'none' : 'active');
+                if (instanceKey === 'currentChart') currentChart = existing;
+                if (instanceKey === 'currentPieChart') currentPieChart = existing;
                 return existing;
             }
             if (existing) existing.destroy();
@@ -17257,39 +17734,43 @@
                 config.options.animation = { duration: 0 };
             }
             window[instanceKey] = new Chart(canvasEl.getContext('2d'), config);
+            if (instanceKey === 'currentChart') currentChart = window[instanceKey];
+            if (instanceKey === 'currentPieChart') currentPieChart = window[instanceKey];
             return window[instanceKey];
         }
 
         function renderReports() {
+            window.__chartExportData = window.__chartExportData || {};
             let filteredSales = []; let prevSales = []; const now = new Date(), todayStr = getLocalISO(now).slice(0, 10);
-            let weekAgo = new Date(); weekAgo.setDate(now.getDate() - 7); let monthAgo = new Date(); monthAgo.setDate(now.getDate() - 30); let yearAgo = new Date(); yearAgo.setDate(now.getDate() - 365);
-            const getMonday = (d) => { const dt = new Date(d), day = dt.getDay(), diff = dt.getDate() - day + (day === 0 ? -6 : 1); return new Date(dt.setHours(0,0,0,0) && dt.setDate(diff)); };
+            let weekAgo = new Date(now); weekAgo.setDate(now.getDate() - 7); weekAgo.setHours(0, 0, 0, 0);
+            let monthAgo = new Date(now); monthAgo.setDate(now.getDate() - 30); monthAgo.setHours(0, 0, 0, 0);
+            let yearAgo = new Date(now); yearAgo.setDate(now.getDate() - 365); yearAgo.setHours(0, 0, 0, 0);
 
             if (currentPeriodMetrics === 'hoy') {
-                filteredSales = ventas.filter(v => v.fecha.startsWith(todayStr));
+                filteredSales = ventas.filter(v => (v.fecha || '').startsWith(todayStr));
                 const y = new Date(now); y.setDate(now.getDate() - 1);
-                prevSales = ventas.filter(v => v.fecha.startsWith(getLocalISO(y).slice(0, 10)));
+                prevSales = ventas.filter(v => (v.fecha || '').startsWith(getLocalISO(y).slice(0, 10)));
             } else if (currentPeriodMetrics === 'ayer') {
                 let y = new Date(now); y.setDate(now.getDate() - 1);
                 let y2 = new Date(now); y2.setDate(now.getDate() - 2);
-                filteredSales = ventas.filter(v => v.fecha.startsWith(getLocalISO(y).slice(0, 10)));
-                prevSales = ventas.filter(v => v.fecha.startsWith(getLocalISO(y2).slice(0, 10)));
+                filteredSales = ventas.filter(v => (v.fecha || '').startsWith(getLocalISO(y).slice(0, 10)));
+                prevSales = ventas.filter(v => (v.fecha || '').startsWith(getLocalISO(y2).slice(0, 10)));
             } else if (currentPeriodMetrics === 'semana') {
-                const twoWeeksAgo = new Date(now); twoWeeksAgo.setDate(now.getDate() - 14);
-                filteredSales = ventas.filter(v => new Date(v.fecha) >= weekAgo);
-                prevSales = ventas.filter(v => { const d = new Date(v.fecha); return d >= twoWeeksAgo && d < weekAgo; });
+                const twoWeeksAgo = new Date(weekAgo); twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 7);
+                filteredSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= weekAgo; });
+                prevSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= twoWeeksAgo && d < weekAgo; });
             } else if (currentPeriodMetrics === 'mes') {
-                const twoMonthsAgo = new Date(now); twoMonthsAgo.setDate(now.getDate() - 60);
-                filteredSales = ventas.filter(v => new Date(v.fecha) >= monthAgo);
-                prevSales = ventas.filter(v => { const d = new Date(v.fecha); return d >= twoMonthsAgo && d < monthAgo; });
+                const twoMonthsAgo = new Date(monthAgo); twoMonthsAgo.setDate(twoMonthsAgo.getDate() - 30);
+                filteredSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= monthAgo; });
+                prevSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= twoMonthsAgo && d < monthAgo; });
             } else if (currentPeriodMetrics === 'ano') {
-                const twoYearsAgo = new Date(now); twoYearsAgo.setDate(now.getDate() - 730);
-                filteredSales = ventas.filter(v => new Date(v.fecha) >= yearAgo);
-                prevSales = ventas.filter(v => { const d = new Date(v.fecha); return d >= twoYearsAgo && d < yearAgo; });
+                const twoYearsAgo = new Date(yearAgo); twoYearsAgo.setDate(twoYearsAgo.getDate() - 365);
+                filteredSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= yearAgo; });
+                prevSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= twoYearsAgo && d < yearAgo; });
             }
             
-            const totalVentasPeriodo = filteredSales.reduce((sum, v) => sum + v.total, 0);
-            const totalVentasPrev = prevSales.reduce((sum, v) => sum + v.total, 0);
+            const totalVentasPeriodo = filteredSales.reduce((sum, v) => sum + (v.total || 0), 0);
+            const totalVentasPrev = prevSales.reduce((sum, v) => sum + (v.total || 0), 0);
             const growthBanner = $('reportes-growth-banner');
             if (growthBanner) {
                 if (totalVentasPrev > 0) {
@@ -17307,9 +17788,11 @@
                 }
             }
 
-            $('rep-total').innerText = `$${totalVentasPeriodo.toFixed(2)}`; $('rep-utilidad').innerText = `$${filteredSales.reduce((sum, v) => sum + v.ganancia, 0).toFixed(2)}`;
-            $('pay-efectivo').innerText = `$${filteredSales.filter(v => v.pago === 'Efectivo').reduce((sum, v) => sum + v.total, 0).toFixed(2)}`; $('pay-tarjeta').innerText = `$${filteredSales.filter(v => v.pago === 'Tarjeta').reduce((sum, v) => sum + v.total, 0).toFixed(2)}`;
-            $('pay-transf').innerText = `$${filteredSales.filter(v => v.pago === 'Transferencia').reduce((sum, v) => sum + v.total, 0).toFixed(2)}`; 
+            if ($('rep-total')) $('rep-total').innerText = `$${totalVentasPeriodo.toFixed(2)}`;
+            if ($('rep-utilidad')) $('rep-utilidad').innerText = `$${filteredSales.reduce((sum, v) => sum + (v.ganancia || 0), 0).toFixed(2)}`;
+            if ($('pay-efectivo')) $('pay-efectivo').innerText = `$${filteredSales.filter(v => v.pago === 'Efectivo').reduce((sum, v) => sum + (v.total || 0), 0).toFixed(2)}`;
+            if ($('pay-tarjeta')) $('pay-tarjeta').innerText = `$${filteredSales.filter(v => v.pago === 'Tarjeta').reduce((sum, v) => sum + (v.total || 0), 0).toFixed(2)}`;
+            if ($('pay-transf')) $('pay-transf').innerText = `$${filteredSales.filter(v => v.pago === 'Transferencia').reduce((sum, v) => sum + (v.total || 0), 0).toFixed(2)}`; 
 
             const distPeriodo = calcularDistribucion(totalVentasPeriodo, distribucionesDiarias);
             const repCardsEl = $('rep-distrib-cards');
@@ -17334,8 +17817,8 @@
             const warningHex = getComputedStyle(document.documentElement).getPropertyValue('--warning-color').trim() || '#d97706';
 
             const currentMonthStr = todayStr.slice(0, 7);
-            const metaMensualGoal = metaMensual; 
-            const ventasMesActual = ventas.filter(v => v.fecha.startsWith(currentMonthStr)).reduce((sum, v) => sum + v.total, 0);
+            const metaMensualGoal = (typeof metaMensual === 'number' && metaMensual > 0) ? metaMensual : 15000; 
+            const ventasMesActual = ventas.filter(v => (v.fecha || '').startsWith(currentMonthStr)).reduce((sum, v) => sum + (v.total || 0), 0);
             let metaPct = (ventasMesActual / metaMensualGoal) * 100;
             if(metaPct > 100) metaPct = 100;
             if($('meta-pct-text')) {
@@ -17348,45 +17831,109 @@
             if(ctxPie) {
                 const catTotals = { 'Papelería': 0, 'Impresiones': 0, 'Servicios': 0, 'Juguetes': 0 };
                 const catMargins = { 'Papelería': 0, 'Impresiones': 0, 'Servicios': 0, 'Juguetes': 0 };
-                filteredSales.forEach(v => { (v.productos || []).forEach(p => { const cat = p.categoria || 'Otros'; if(catTotals[cat] !== undefined) { catTotals[cat] += (p.precioVenta * p.qty); catMargins[cat] += ((p.precioVenta - p.precioCosto) * p.qty); } }); });
+                filteredSales.forEach(v => {
+                    (v.productos || []).forEach(p => {
+                        const cat = catTotals[p.categoria] !== undefined ? p.categoria : 'Otros';
+                        if (catTotals[cat] === undefined) { catTotals[cat] = 0; catMargins[cat] = 0; }
+                        catTotals[cat] += ((p.precioVenta || 0) * (p.qty || 1));
+                        catMargins[cat] += (((p.precioVenta || 0) - (p.precioCosto || 0)) * (p.qty || 1));
+                    });
+                });
                 let bestCat = '--', bestMarginPct = 0, maxMarginVal = 0;
-                for(let c in catMargins) { if(catMargins[c] > maxMarginVal) { maxMarginVal = catMargins[c]; bestCat = c; bestMarginPct = catTotals[c] > 0 ? (catMargins[c] / catTotals[c]) * 100 : 0; } }
-                $('top-category-name').innerText = bestCat; $('top-category-margin').innerText = `Margen Neta: ${bestMarginPct.toFixed(1)}%`;
-                const catPalette = ['#0071e3', '#6366f1', '#15803d', '#d97706'];
-                upsertReportChart('currentPieChart', ctxPie, { type: 'doughnut', data: { labels: Object.keys(catTotals), datasets: [{ data: Object.values(catTotals), backgroundColor: catPalette, borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, animation: { duration: window.__syncSilentMode ? 0 : 750 }, plugins: { legend: { position: 'right', labels:{font:{size:11, weight:'bold', family:'Inter, system-ui'}} } }, cutout: '70%' } });
+                for(let c in catMargins) {
+                    if(catMargins[c] > maxMarginVal || (bestCat === '--' && catTotals[c] > 0)) {
+                        maxMarginVal = catMargins[c];
+                        bestCat = c;
+                        bestMarginPct = catTotals[c] > 0 ? (catMargins[c] / catTotals[c]) * 100 : 0;
+                    }
+                }
+                if ($('top-category-name')) $('top-category-name').innerText = bestCat;
+                if ($('top-category-margin')) $('top-category-margin').innerText = `Margen Neta: ${bestMarginPct.toFixed(1)}%`;
+                const catLabels = Object.keys(catTotals);
+                const catVals = Object.values(catTotals);
+                window.__chartExportData.category = { labels: catLabels, values: catVals, colLabel: 'Ingresos ($)' };
+                const catSum = catVals.reduce((a, b) => a + b, 0);
+                const catPalette = ['#0071e3', '#6366f1', '#15803d', '#d97706', '#64748b'];
+                upsertReportChart('currentPieChart', ctxPie, {
+                    type: 'doughnut',
+                    data: {
+                        labels: catSum > 0 ? catLabels : ['Sin ventas en el periodo'],
+                        datasets: [{
+                            label: 'Ingresos ($)',
+                            data: catSum > 0 ? catVals : [1],
+                            backgroundColor: catSum > 0 ? catLabels.map((_, idx) => catPalette[idx % catPalette.length]) : ['rgba(148,163,184,0.28)'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: { duration: window.__syncSilentMode ? 0 : 750 },
+                        plugins: { legend: { position: 'right', labels:{font:{size:11, weight:'bold', family:'Inter, system-ui'}} } },
+                        cutout: '70%'
+                    }
+                });
             }
 
             const salesCanvas = $('salesChart');
             const labels = [], salesData = [], profitData = [];
-            if (['hoy', 'ayer'].includes(currentPeriodMetrics)) { for (let i = 4; i >= 0; i--) { const d = new Date(); d.setDate(now.getDate() - i); labels.push(d.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric' })); const targetSales = ventas.filter(v => v.fecha.startsWith(getLocalISO(d).slice(0, 10))); salesData.push(targetSales.reduce((sum, v) => sum + v.total, 0)); profitData.push(targetSales.reduce((sum, v) => sum + v.ganancia, 0)); } } 
-            else if (currentPeriodMetrics === 'semana') { for (let i = 3; i >= 0; i--) { const currentMonday = getMonday(new Date()); currentMonday.setDate(currentMonday.getDate() - (i * 7)); const endOfWeek = new Date(currentMonday); endOfWeek.setDate(currentMonday.getDate() + 7); labels.push(`Sem ${currentMonday.getDate()}/${currentMonday.getMonth()+1}`); const targetSales = ventas.filter(v => { const vf = new Date(v.fecha); return vf >= currentMonday && vf < endOfWeek; }); salesData.push(targetSales.reduce((sum, v) => sum + v.total, 0)); profitData.push(targetSales.reduce((sum, v) => sum + v.ganancia, 0)); } } 
-            else if (currentPeriodMetrics === 'mes') { for (let i = 3; i >= 0; i--) { const d = new Date(); d.setMonth(now.getMonth() - i); labels.push(d.toLocaleDateString('es-MX', { month: 'short' }).toUpperCase()); const m = d.getMonth(), y = d.getFullYear(); const targetSales = ventas.filter(v => { const vf = new Date(v.fecha); return vf.getMonth() === m && vf.getFullYear() === y; }); salesData.push(targetSales.reduce((sum, v) => sum + v.total, 0)); profitData.push(targetSales.reduce((sum, v) => sum + v.ganancia, 0)); } } 
-            else if (currentPeriodMetrics === 'ano') { for (let m = 0; m <= now.getMonth(); m++) { const d = new Date(now.getFullYear(), m, 1); labels.push(d.toLocaleDateString('es-MX', { month: 'short' }).toUpperCase()); const targetSales = ventas.filter(v => { const vf = new Date(v.fecha); return vf.getMonth() === m && vf.getFullYear() === now.getFullYear(); }); salesData.push(targetSales.reduce((sum, v) => sum + v.total, 0)); profitData.push(targetSales.reduce((sum, v) => sum + v.ganancia, 0)); } }
-            if (salesCanvas) {
-                if (currentChart && currentChart.canvas === salesCanvas && currentChart.config.type === 'bar') {
-                    currentChart.data.labels = labels;
-                    currentChart.data.datasets[0].data = salesData;
-                    currentChart.data.datasets[0].backgroundColor = accentHex;
-                    currentChart.update(window.__syncSilentMode ? 'none' : 'active');
-                } else {
-                    if (currentChart) currentChart.destroy();
-                    currentChart = new Chart(salesCanvas.getContext('2d'), { 
-                        type: 'bar', 
-                        data: { labels: labels, datasets: [{ label: 'Ventas ($)', data: salesData, backgroundColor: accentHex, borderRadius: 8 }] }, 
-                        options: { responsive: true, maintainAspectRatio: false, animation: { duration: window.__syncSilentMode ? 0 : 800, easing: 'easeOutQuart' }, scales: { y: { beginAtZero: true, grid: { display: false } }, x: { grid: { display: false } } }, plugins:{ legend: {display: false} } } 
-                    });
+            if (['hoy', 'ayer'].includes(currentPeriodMetrics)) {
+                for (let i = 4; i >= 0; i--) {
+                    const d = new Date(now); d.setDate(now.getDate() - i);
+                    labels.push(d.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric' }));
+                    const dayPrefix = getLocalISO(d).slice(0, 10);
+                    const targetSales = ventas.filter(v => (v.fecha || '').startsWith(dayPrefix));
+                    salesData.push(targetSales.reduce((sum, v) => sum + (v.total || 0), 0));
+                    profitData.push(targetSales.reduce((sum, v) => sum + (v.ganancia || 0), 0));
                 }
+            } else if (currentPeriodMetrics === 'semana') {
+                for (let i = 3; i >= 0; i--) {
+                    const currentMonday = getLocalMondayStart(new Date(now));
+                    currentMonday.setDate(currentMonday.getDate() - (i * 7));
+                    const endOfWeek = new Date(currentMonday); endOfWeek.setDate(currentMonday.getDate() + 7);
+                    labels.push(`Sem ${currentMonday.getDate()}/${currentMonday.getMonth()+1}`);
+                    const targetSales = ventas.filter(v => { const vf = parseSaleLocalDate(v.fecha); return vf && vf >= currentMonday && vf < endOfWeek; });
+                    salesData.push(targetSales.reduce((sum, v) => sum + (v.total || 0), 0));
+                    profitData.push(targetSales.reduce((sum, v) => sum + (v.ganancia || 0), 0));
+                }
+            } else if (currentPeriodMetrics === 'mes') {
+                for (let i = 3; i >= 0; i--) {
+                    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                    labels.push(d.toLocaleDateString('es-MX', { month: 'short' }).toUpperCase());
+                    const m = d.getMonth(), y = d.getFullYear();
+                    const targetSales = ventas.filter(v => { const vf = parseSaleLocalDate(v.fecha); return vf && vf.getMonth() === m && vf.getFullYear() === y; });
+                    salesData.push(targetSales.reduce((sum, v) => sum + (v.total || 0), 0));
+                    profitData.push(targetSales.reduce((sum, v) => sum + (v.ganancia || 0), 0));
+                }
+            } else if (currentPeriodMetrics === 'ano') {
+                for (let m = 0; m <= now.getMonth(); m++) {
+                    const d = new Date(now.getFullYear(), m, 1);
+                    labels.push(d.toLocaleDateString('es-MX', { month: 'short' }).toUpperCase());
+                    const targetSales = ventas.filter(v => { const vf = parseSaleLocalDate(v.fecha); return vf && vf.getMonth() === m && vf.getFullYear() === now.getFullYear(); });
+                    salesData.push(targetSales.reduce((sum, v) => sum + (v.total || 0), 0));
+                    profitData.push(targetSales.reduce((sum, v) => sum + (v.ganancia || 0), 0));
+                }
+            }
+            window.__chartExportData.sales = { labels: [...labels], values: [...salesData], colLabel: 'Ventas ($)' };
+            window.__chartExportData.profit = { labels: [...labels], values: [...profitData], colLabel: 'Utilidad ($)' };
+            if (salesCanvas) {
+                upsertReportChart('currentChart', salesCanvas, {
+                    type: 'bar',
+                    data: { labels: labels, datasets: [{ label: 'Ventas ($)', data: salesData, backgroundColor: accentHex, borderRadius: 8 }] },
+                    options: { responsive: true, maintainAspectRatio: false, animation: { duration: window.__syncSilentMode ? 0 : 800, easing: 'easeOutQuart' }, scales: { y: { beginAtZero: true, grid: { display: false } }, x: { grid: { display: false } } }, plugins:{ legend: {display: false} } }
+                });
             }
 
             const hoursData = new Array(24).fill(0);
-            filteredSales.forEach(v => { const h = new Date(v.fecha).getHours(); hoursData[h] += v.total; });
+            filteredSales.forEach(v => { const d = parseSaleLocalDate(v.fecha); if (d) hoursData[d.getHours()] += (v.total || 0); });
             const hLabels = [], hVals = [];
             for(let i=7; i<=22; i++) { hLabels.push(`${i}:00`); hVals.push(hoursData[i]); }
+            window.__chartExportData.hourly = { labels: hLabels, values: hVals, colLabel: 'Ventas ($)' };
             const ctxHourly = $('hourlySalesChart');
             if(ctxHourly) {
                 upsertReportChart('hourlyChart', ctxHourly, {
                     type: 'line', data: { labels: hLabels, datasets: [{ label: 'Ventas ($)', data: hVals, borderColor: accentHex, tension: 0.4, fill: true, backgroundColor: 'rgba(0,113,227,0.1)', pointRadius: 3 }] },
-                    options: { responsive: true, maintainAspectRatio: false, animation: { duration: window.__syncSilentMode ? 0 : 800, easing: 'easeOutQuart' }, plugins:{legend:{display:false}}, scales:{y:{display:false}, x:{grid:{display:false}}} }
+                    options: { responsive: true, maintainAspectRatio: false, animation: { duration: window.__syncSilentMode ? 0 : 800, easing: 'easeOutQuart' }, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, display:false}, x:{grid:{display:false}}} }
                 });
             }
 
@@ -17394,44 +17941,66 @@
             if(ctxProfit) {
                 upsertReportChart('profitBarChart', ctxProfit, {
                     type: 'bar', data: { labels: labels, datasets: [{ label: 'Utilidad ($)', data: profitData, backgroundColor: successHex, borderRadius: 6 }] },
-                    options: { responsive: true, maintainAspectRatio: false, animation: { duration: window.__syncSilentMode ? 0 : 800, easing: 'easeOutQuart' }, plugins:{legend:{display:false}}, scales:{y:{display:false}, x:{grid:{display:false}}} }
+                    options: { responsive: true, maintainAspectRatio: false, animation: { duration: window.__syncSilentMode ? 0 : 800, easing: 'easeOutQuart' }, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, display:false}, x:{grid:{display:false}}} }
                 });
             }
 
             const prodCounts = {};
-            filteredSales.forEach(v => v.productos.forEach(p => prodCounts[p.nombre] = (prodCounts[p.nombre]||0) + p.qty));
+            filteredSales.forEach(v => (v.productos || []).forEach(p => { prodCounts[p.nombre] = (prodCounts[p.nombre]||0) + (p.qty || 1); }));
             const sortedProds = Object.entries(prodCounts).sort((a,b)=>b[1]-a[1]).slice(0, 5);
+            const topProdLabels = sortedProds.length ? sortedProds.map(x=>x[0].substring(0, 15)) : ['Sin ventas'];
+            const topProdVals = sortedProds.length ? sortedProds.map(x=>x[1]) : [0];
+            window.__chartExportData.topProducts = { labels: sortedProds.map(x=>x[0]), values: sortedProds.map(x=>x[1]), colLabel: 'Vendidos' };
             const ctxTopProd = $('topProductsChart');
             if(ctxTopProd) {
                 upsertReportChart('topProdChart', ctxTopProd, {
-                    type: 'bar', data: { labels: sortedProds.map(x=>x[0].substring(0, 15)), datasets: [{ label: 'Vendidos', data: sortedProds.map(x=>x[1]), backgroundColor: warningHex, borderRadius: 4 }] },
-                    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: window.__syncSilentMode ? 0 : 800, easing: 'easeOutQuart' }, plugins:{legend:{display:false}}, scales:{x:{display:false}, y:{grid:{display:false}}} }
+                    type: 'bar', data: { labels: topProdLabels, datasets: [{ label: 'Vendidos', data: topProdVals, backgroundColor: sortedProds.length ? warningHex : 'rgba(148,163,184,0.35)', borderRadius: 4 }] },
+                    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: window.__syncSilentMode ? 0 : 800, easing: 'easeOutQuart' }, plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true, display:false}, y:{grid:{display:false}}} }
                 });
             }
 
-            const payCounts = { Efectivo: 0, Tarjeta: 0, Fiar: 0 };
+            const payCounts = { Efectivo: 0, Tarjeta: 0, Transferencia: 0, Fiar: 0 };
             filteredSales.forEach(v => {
-                if(v.pago === 'Efectivo') payCounts.Efectivo += v.total;
-                else if(['Tarjeta', 'Transferencia'].includes(v.pago)) payCounts.Tarjeta += v.total;
+                if (v.pago === 'Efectivo') payCounts.Efectivo += (v.total || 0);
+                else if (v.pago === 'Tarjeta') payCounts.Tarjeta += (v.total || 0);
+                else if (v.pago === 'Transferencia') payCounts.Transferencia += (v.total || 0);
+                else if (v.pago === 'Fiar') payCounts.Fiar += (v.total || 0);
             });
             pedidos.forEach(p => { 
                 if(p.estado !== 'Entregado') { 
                     let isWithinPeriod = false;
-                    if(currentPeriodMetrics === 'hoy') isWithinPeriod = p.fecha.startsWith(todayStr);
-                    else isWithinPeriod = true;
-                    if(isWithinPeriod) payCounts.Fiar += p.total;
+                    const pd = parseSaleLocalDate(p.fecha);
+                    if (currentPeriodMetrics === 'hoy') isWithinPeriod = (p.fecha || '').startsWith(todayStr);
+                    else if (currentPeriodMetrics === 'ayer') { const y = new Date(now); y.setDate(now.getDate() - 1); isWithinPeriod = (p.fecha || '').startsWith(getLocalISO(y).slice(0, 10)); }
+                    else if (currentPeriodMetrics === 'semana') isWithinPeriod = !!(pd && pd >= weekAgo);
+                    else if (currentPeriodMetrics === 'mes') isWithinPeriod = !!(pd && pd >= monthAgo);
+                    else if (currentPeriodMetrics === 'ano') isWithinPeriod = !!(pd && pd >= yearAgo);
+                    if(isWithinPeriod) payCounts.Fiar += (p.total || 0);
                 }
             });
+            const payLabels = ['Efectivo', 'Tarjeta', 'Transferencia', 'Fiar'];
+            const payVals = [payCounts.Efectivo, payCounts.Tarjeta, payCounts.Transferencia, payCounts.Fiar];
+            window.__chartExportData.payments = { labels: payLabels, values: payVals, colLabel: 'Monto ($)' };
+            const paySum = payVals.reduce((a, b) => a + b, 0);
             const ctxPay = $('paymentMethodsChart');
             if(ctxPay) {
                 upsertReportChart('payPieChart', ctxPay, {
-                    type: 'doughnut', data: { labels: ['Efectivo', 'Tarj/Transf', 'Fiar'], datasets: [{ data: [payCounts.Efectivo, payCounts.Tarjeta, payCounts.Fiar], backgroundColor: [successHex, accentHex, warningHex], borderWidth: 0 }] },
+                    type: 'doughnut',
+                    data: {
+                        labels: paySum > 0 ? payLabels : ['Sin movimientos'],
+                        datasets: [{
+                            label: 'Monto ($)',
+                            data: paySum > 0 ? payVals : [1],
+                            backgroundColor: paySum > 0 ? [successHex, accentHex, '#6366f1', warningHex] : ['rgba(148,163,184,0.28)'],
+                            borderWidth: 0
+                        }]
+                    },
                     options: { responsive: true, maintainAspectRatio: false, animation: { duration: window.__syncSilentMode ? 0 : 800, easing: 'easeOutQuart' }, cutout: '65%', plugins:{legend:{position:'right', labels:{font:{size:11, weight:'bold', family:'system-ui'}}}} }
                 });
             }
 
             const clientTotals = {};
-            filteredSales.forEach(v => { if(v.cliente && v.cliente.toLowerCase() !== 'sin nombre') clientTotals[v.cliente] = (clientTotals[v.cliente]||0) + v.total; });
+            filteredSales.forEach(v => { if(v.cliente && v.cliente.toLowerCase() !== 'sin nombre') clientTotals[v.cliente] = (clientTotals[v.cliente]||0) + (v.total || 0); });
             const sortedClients = Object.entries(clientTotals).sort((a,b)=>b[1]-a[1]).slice(0, 10);
             const clientsListEl = $('top-clients-list');
             if(clientsListEl) {
@@ -18049,38 +18618,30 @@
             const currentMonthStr = getLocalISO(now).slice(0, 7);
             const prevYearMonthStr = `${prevYear}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 
-            if (ventas.length === 0) {
-                ventas = generateSeedWeeklySales();
-                saveToStorage();
-            }
-
-            let filteredSales = [];
-            let prevYearSales = [];
-
             if (rechartsWeeklyRange === '4w') {
                 const fourWeeksAgo = new Date(now.getTime() - (28 * 24 * 60 * 60 * 1000));
-                filteredSales = ventas.filter(v => { const d = new Date(v.fecha); return d >= fourWeeksAgo && d <= now; });
+                filteredSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= fourWeeksAgo && d <= now; });
                 const prevEnd = new Date(now);
                 prevEnd.setFullYear(prevYear);
                 const prevStart = new Date(fourWeeksAgo);
                 prevStart.setFullYear(prevYear);
-                prevYearSales = ventas.filter(v => { const d = new Date(v.fecha); return d >= prevStart && d <= prevEnd; });
+                prevYearSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= prevStart && d <= prevEnd; });
             } else if (rechartsWeeklyRange === '8w') {
                 const eightWeeksAgo = new Date(now.getTime() - (56 * 24 * 60 * 60 * 1000));
-                filteredSales = ventas.filter(v => { const d = new Date(v.fecha); return d >= eightWeeksAgo && d <= now; });
+                filteredSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= eightWeeksAgo && d <= now; });
                 const prevEnd = new Date(now);
                 prevEnd.setFullYear(prevYear);
                 const prevStart = new Date(eightWeeksAgo);
                 prevStart.setFullYear(prevYear);
-                prevYearSales = ventas.filter(v => { const d = new Date(v.fecha); return d >= prevStart && d <= prevEnd; });
+                prevYearSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= prevStart && d <= prevEnd; });
             } else if (rechartsWeeklyRange === 'mes') {
                 filteredSales = ventas.filter(v => v.fecha && v.fecha.startsWith(currentMonthStr));
                 prevYearSales = ventas.filter(v => v.fecha && v.fecha.startsWith(prevYearMonthStr));
             } else {
                 // Histórico: en comparativa anual compara año en curso vs año anterior; sin comparativa anual muestra todo
                 if (rechartsCompareYoY) {
-                    filteredSales = ventas.filter(v => new Date(v.fecha).getFullYear() === currentYear);
-                    prevYearSales = ventas.filter(v => new Date(v.fecha).getFullYear() === prevYear);
+                    filteredSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d.getFullYear() === currentYear; });
+                    prevYearSales = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d.getFullYear() === prevYear; });
                 } else {
                     filteredSales = [...ventas];
                 }
@@ -18098,13 +18659,13 @@
             ];
 
             const dayStats = daysMeta.map(dm => {
-                const daySales = filteredSales.filter(v => new Date(v.fecha).getDay() === dm.dayNum);
+                const daySales = filteredSales.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d.getDay() === dm.dayNum; });
                 const totalSales = daySales.reduce((sum, v) => sum + (v.total || 0), 0);
                 const totalProfit = daySales.reduce((sum, v) => sum + (v.ganancia || (v.total * 0.45)), 0);
                 const orderCount = daySales.length;
                 const avgTicket = orderCount > 0 ? (totalSales / orderCount) : 0;
 
-                const prevDaySales = prevYearSales.filter(v => new Date(v.fecha).getDay() === dm.dayNum);
+                const prevDaySales = prevYearSales.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d.getDay() === dm.dayNum; });
                 const prevSales = prevDaySales.reduce((sum, v) => sum + (v.total || 0), 0);
                 const prevProfit = prevDaySales.reduce((sum, v) => sum + (v.ganancia || (v.total * 0.45)), 0);
                 const prevOrders = prevDaySales.length;
@@ -18703,7 +19264,7 @@
             const diffDays = Math.ceil(Math.abs(dEnd - dStart) / (1000 * 60 * 60 * 24)); 
             if(diffDays > 31) { showToast('El rango máximo permitido es de 31 días (1 mes)'); return; }
             const ventasDelRango = ventas.filter(v => {
-                const vf = v.fecha.slice(0, 10);
+                const vf = (v.fecha || '').slice(0, 10);
                 return vf >= startDate && vf <= endDate;
             });
             let totalBruto = 0, totalCosto = 0, totalUtilidad = 0; 
@@ -18711,16 +19272,16 @@
             const conteoProductos = {}; 
             const catData = { 'Papelería': 0, 'Impresiones': 0, 'Servicios': 0, 'Juguetes': 0 }; 
             ventasDelRango.forEach(v => { 
-                totalBruto += v.total; 
+                totalBruto += (v.total || 0); 
                 totalCosto += (v.costoMaterial || 0); 
-                totalUtilidad += v.ganancia; 
-                if(v.pago === 'Efectivo') pagoEfectivo += v.total; else pagoTarjeta += v.total; 
-                v.productos.forEach(p => { 
+                totalUtilidad += (v.ganancia || 0); 
+                if(v.pago === 'Efectivo') pagoEfectivo += (v.total || 0); else pagoTarjeta += (v.total || 0); 
+                (v.productos || []).forEach(p => { 
                     if(!conteoProductos[p.nombre]) { conteoProductos[p.nombre] = { qty: 0, totalVenta: 0 }; } 
-                    conteoProductos[p.nombre].qty += p.qty; 
-                    conteoProductos[p.nombre].totalVenta += (p.qty * p.precioVenta); 
+                    conteoProductos[p.nombre].qty += (p.qty || 1); 
+                    conteoProductos[p.nombre].totalVenta += ((p.qty || 1) * (p.precioVenta || 0)); 
                     const cat = p.categoria || 'Otros'; 
-                    if(catData[cat] !== undefined) catData[cat] += ((p.precioVenta - p.precioCosto) * p.qty); 
+                    if(catData[cat] !== undefined) catData[cat] += (((p.precioVenta || 0) - (p.precioCosto || 0)) * (p.qty || 1)); 
                 }); 
             }); 
             const distSummary = calcularDistribucion(totalBruto, distribucionesDiarias);
@@ -20297,7 +20858,9 @@
                     if (Array.isArray(data.pedidos)) pedidos = data.pedidos;
                     if (Array.isArray(data.gastos)) gastos = data.gastos;
                     if (Array.isArray(data.clientesDirectorio)) clientesDirectorio = data.clientesDirectorio;
-                    if (data.ajustesSaldo && typeof data.ajustesSaldo === 'object') ajustesSaldo = data.ajustesSaldo;
+                    if (data.ajustesSaldo && typeof data.ajustesSaldo === 'object') {
+                        ajustesSaldo = normalizeAjustesSaldoStructure(data.ajustesSaldo, localStorage.getItem('pos_current_month') || getLocalISO().slice(0, 7));
+                    }
                     if (Array.isArray(data.distribucionesDiarias)) { distribucionesDiarias = data.distribucionesDiarias; distribuciones = distribucionesDiarias; }
                     else if (Array.isArray(data.distribuciones)) { distribuciones = data.distribuciones; distribucionesDiarias = data.distribuciones; }
                     if (Array.isArray(data.distribucionesJuguetes)) distribucionesJuguetes = data.distribucionesJuguetes;
@@ -20410,7 +20973,34 @@
             showToast(`Se eliminaron las ventas del mes de ${mesNombre}`);
         }
 
-        function resetSystem() { if(prompt('Escribe "BORRAR" en mayúsculas para formatear la base de datos') === 'BORRAR') { localStorage.clear(); showToast('Sistema borrado. Reiniciando...'); setTimeout(() => location.reload(), 1500); } else { showToast('Cancelado'); } }
+        function resetSystem() {
+            const modal = $('reset-confirm-modal');
+            const input = $('reset-confirm-input');
+            if (!modal) return;
+            if (input) input.value = '';
+            modal.classList.add('active');
+            playSynthSound('modal');
+            renderIcons();
+            setTimeout(() => { if (input) input.focus(); }, 120);
+        }
+        function closeResetConfirmModal() {
+            const modal = $('reset-confirm-modal');
+            if (modal) modal.classList.remove('active');
+        }
+        function confirmResetSystem() {
+            const val = ($('reset-confirm-input')?.value || '').trim().toUpperCase();
+            if (val !== 'BORRAR') {
+                triggerError('configuracion');
+                showToast('Escribe "BORRAR" en mayúsculas para confirmar');
+                $('reset-confirm-input')?.focus();
+                return;
+            }
+            closeResetConfirmModal();
+            localStorage.clear();
+            playSynthSound('delete');
+            showToast('Sistema borrado. Reiniciando...');
+            setTimeout(() => location.reload(), 1200);
+        }
 
         function openSpotlight() { playSynthSound('modal'); $('spotlight-overlay').classList.add('active'); $('spotlight-input').value = ''; $('spotlight-results').innerHTML = '<div style="padding:20px; text-align:center; color:var(--text-secondary); font-weight:700;">Escribe para buscar...</div>'; setTimeout(() => $('spotlight-input').focus(), 100); }
         function closeSpotlight(e) { if (e && e.target !== $('spotlight-overlay')) return; $('spotlight-overlay').classList.remove('active'); }
@@ -20482,15 +21072,15 @@
                 yesterday.setDate(yesterday.getDate() - 1);
                 const yesterdayStr = getLocalISO(yesterday).slice(0, 10);
                 
-                const vAyer = ventas.filter(v => v.fecha.startsWith(yesterdayStr));
-                const totalAyer = vAyer.reduce((sum, v) => sum + v.total, 0);
-                const utilAyer = vAyer.reduce((sum, v) => sum + v.ganancia, 0);
+                const vAyer = ventas.filter(v => (v.fecha || '').startsWith(yesterdayStr));
+                const totalAyer = vAyer.reduce((sum, v) => sum + (v.total || 0), 0);
+                const utilAyer = vAyer.reduce((sum, v) => sum + (v.ganancia || 0), 0);
                 
                 let topProd = 'Sin ventas registradas';
                 let maxQty = 0;
                 const conteo = {};
-                vAyer.forEach(v => v.productos.forEach(p => {
-                    conteo[p.nombre] = (conteo[p.nombre] || 0) + p.qty;
+                vAyer.forEach(v => (v.productos || []).forEach(p => {
+                    conteo[p.nombre] = (conteo[p.nombre] || 0) + (p.qty || 1);
                     if(conteo[p.nombre] > maxQty) { 
                         maxQty = conteo[p.nombre]; 
                         topProd = p.nombre; 

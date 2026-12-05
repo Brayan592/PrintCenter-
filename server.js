@@ -190,7 +190,7 @@ function broadcastToSseClients(normCode, data) {
 
 // 1. Unirse o inicializar un código de tienda
 app.post('/api/sync/join', (req, res) => {
-  const { code, deviceId, deviceName, isCreator, initialData } = req.body;
+  const { code, deviceId, deviceName, isCreator, forceOverwrite, initialData } = req.body || {};
   if (!code) return res.status(400).json({ error: 'Código de enlace requerido' });
 
   const normCode = String(code).trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
@@ -202,6 +202,8 @@ app.post('/api/sync/join', (req, res) => {
       existingBefore.creatorDeviceId ||
       (existingBefore.snapshot?.productos?.length > 0) ||
       (existingBefore.snapshot?.ventas?.length > 0) ||
+      (existingBefore.snapshot?.pedidos?.length > 0) ||
+      (existingBefore.snapshot?.gastos?.length > 0) ||
       existingBefore.version > 1
     )
   );
@@ -216,21 +218,27 @@ app.post('/api/sync/join', (req, res) => {
     lastSeen: now
   };
 
-  const shouldSeedCreator = Boolean(isCreator) || !roomAlreadyPopulated;
+  const shouldOverwrite = (!roomAlreadyPopulated && Boolean(initialData)) || Boolean(forceOverwrite);
 
-  if (shouldSeedCreator) {
-    if (!room.creatorDeviceId || isCreator) {
-      room.creatorDeviceId = devId;
-    }
-    if (initialData && typeof initialData === 'object') {
-      applyInitialDataToSnapshot(room, initialData, Boolean(isCreator));
+  if (!room.creatorDeviceId && (isCreator || !roomAlreadyPopulated)) {
+    room.creatorDeviceId = devId;
+  }
+
+  if (initialData && typeof initialData === 'object') {
+    if (shouldOverwrite) {
+      applyInitialDataToSnapshot(room, initialData, true);
       room.version += 1;
       persistRooms();
+    } else if (!roomAlreadyPopulated) {
+      applyInitialDataToSnapshot(room, initialData, true);
+      room.version += 1;
+      persistRooms();
+    } else {
+      // Sala ya poblada en servidor: no sobrescribir datos más recientes; solo rellenar colecciones vacías
+      applyInitialDataToSnapshot(room, initialData, false);
+      persistRooms();
     }
-  } else if (initialData && typeof initialData === 'object') {
-    // El usuario que se une NO debe sobrescribir los productos/datos del creador
-    // Solo rellenamos si algún arreglo del servidor estuviera completamente vacío
-    applyInitialDataToSnapshot(room, initialData, false);
+  } else {
     persistRooms();
   }
 
@@ -257,7 +265,7 @@ app.post('/api/sync/join', (req, res) => {
     code: room.code,
     version: room.version,
     isRoomCreator: room.creatorDeviceId === devId,
-    isExistingRoom: roomAlreadyPopulated && !isCreator,
+    isExistingRoom: roomAlreadyPopulated,
     creatorDeviceId: room.creatorDeviceId,
     activeDevices: activeList.length,
     devices: activeList,
@@ -266,9 +274,45 @@ app.post('/api/sync/join', (req, res) => {
   });
 });
 
+// 1.5 Salir explícitamente de una sala para actualizar presencia al instante
+app.post('/api/sync/leave', (req, res) => {
+  const { code, deviceId } = req.body || {};
+  if (!code) return res.status(400).json({ error: 'Código requerido' });
+
+  const normCode = String(code).trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+  const room = syncRooms[normCode];
+  if (!room) return res.json({ success: true, activeDevices: 0, devices: [] });
+
+  const now = Date.now();
+  if (deviceId && room.devices && room.devices[deviceId]) {
+    delete room.devices[deviceId];
+    persistRooms();
+  }
+
+  const activeList = getActiveDevicesList(room, now);
+  broadcastToSseClients(room.code, {
+    type: 'EVENT',
+    version: room.version,
+    event: {
+      type: 'DEVICE_LEFT',
+      eventId: 'leave_' + (deviceId || 'unknown') + '_' + now,
+      deviceId: deviceId || '',
+      timestamp: now
+    },
+    activeDevices: activeList.length,
+    devices: activeList
+  });
+
+  res.json({
+    success: true,
+    activeDevices: activeList.length,
+    devices: activeList
+  });
+});
+
 // 2. Consulta de cambios en tiempo real (Polling eficiente + snapshot garantizado)
 app.get('/api/sync/poll', (req, res) => {
-  const { code, deviceId, version } = req.query;
+  const { code, deviceId, deviceName, version } = req.query;
   if (!code) return res.status(400).json({ error: 'Código requerido' });
 
   const normCode = String(code).trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
@@ -278,8 +322,12 @@ app.get('/api/sync/poll', (req, res) => {
   }
 
   const now = Date.now();
-  if (deviceId && room.devices[deviceId]) {
-    room.devices[deviceId].lastSeen = now;
+  if (deviceId) {
+    const prevName = room.devices?.[deviceId]?.name;
+    room.devices[deviceId] = {
+      name: deviceName || prevName || ('Dispositivo ' + String(deviceId).slice(-4)),
+      lastSeen: now
+    };
   }
 
   const clientVer = parseInt(version, 10) || 0;
