@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>PRINTIX by PRINT CENTER V20.26.12.100</title>
-    <meta name="description" content="Plataforma punto de venta y gestión integral PRINTIX by PRINT CENTER V20.26.12.100: impresión, papelería, pedidos e inteligencia operativa.">
-    <meta property="og:title" content="PRINTIX by PRINT CENTER V20.26.12.100">
-    <meta property="og:description" content="Plataforma punto de venta y gestión integral PRINTIX by PRINT CENTER V20.26.12.100: impresión, papelería, pedidos e inteligencia operativa.">
+    <title>PRINTIX by PRINT CENTER V20.26.12.200</title>
+    <meta name="description" content="Plataforma punto de venta y gestión integral PRINTIX by PRINT CENTER V20.26.12.200: impresión, papelería, pedidos e inteligencia operativa.">
+    <meta property="og:title" content="PRINTIX by PRINT CENTER V20.26.12.200">
+    <meta property="og:description" content="Plataforma punto de venta y gestión integral PRINTIX by PRINT CENTER V20.26.12.200: impresión, papelería, pedidos e inteligencia operativa.">
     <meta name="theme-color" content="#0f766e">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5658,7 +5658,7 @@
         <div class="splash-progress-track" aria-hidden="true">
             <div class="splash-progress-fill"></div>
         </div>
-        <div class="splash-skip-hint">V20.26.12.100 · Toca para entrar</div>
+        <div class="splash-skip-hint">V20.26.12.200 · Toca para entrar</div>
     </div>
 
     <!-- BOTÓN FLOTANTE DEL CARRITO -->
@@ -5742,7 +5742,7 @@
                 <button class="btn btn-outline" style="width:100%; margin-bottom:16px; padding:14px; font-size:14px;" onclick="logout()">
                     <i data-lucide="log-out" size="18"></i> Cerrar Sesión
                 </button>
-                <div id="app-version-label" style="font-size: 11.5px; color: var(--text-secondary); text-align:center; font-weight:700; letter-spacing: 0.2px;">PRINTIX by PRINT CENTER V20.26.12.100</div>
+                <div id="app-version-label" style="font-size: 11.5px; color: var(--text-secondary); text-align:center; font-weight:700; letter-spacing: 0.2px;">PRINTIX by PRINT CENTER V20.26.12.200</div>
             </div>
         </div>
 
@@ -6679,7 +6679,7 @@
                     <div class="finanzas-bank-hero stagger-item" id="export-finanzas-completo">
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
                             <div>
-                                <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-color);">Finanzas · Estado de Cuenta</div>
+                                <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-color);">Finanzas · Estado de Cuenta (Fondos Definitivos)</div>
                                 <h2 id="monto-ventas-netas-mes" style="color:var(--text-primary); font-family:var(--font-display); font-size:clamp(30px, 4.2vw, 40px); margin:6px 0 4px; font-weight:800; letter-spacing:-1px; font-variant-numeric:tabular-nums;">$0.00</h2>
                                 <div id="finanzas-mom-delta" style="font-size:13px; font-weight:700; color:var(--text-secondary);">Comparando contra mes anterior...</div>
                             </div>
@@ -6687,13 +6687,17 @@
                                 <input type="month" id="finanzas-mes-selector" class="kanban-filter-select" onchange="renderFinanzas()" aria-label="Seleccionar mes de finanzas">
                                 <button type="button" class="btn btn-danger" style="padding:10px 14px; font-size:13px;" onclick="openFinanzasOpsModal('gasto')"><i data-lucide="minus-circle" size="15"></i> Registrar Gasto</button>
                                 <button type="button" class="btn btn-secondary" style="padding:10px 14px; font-size:13px;" onclick="openFinanzasOpsModal('ajuste')"><i data-lucide="sliders-horizontal" size="15"></i> Ajustar Saldo</button>
-                                <button type="button" class="btn btn-secondary" style="padding:10px 12px; font-size:13px;" onclick="downloadTableAsPNG('export-finanzas-completo', 'Ventas_Netas')"><i data-lucide="image" size="15"></i> PNG</button>
+                                <button type="button" class="btn btn-secondary" style="padding:10px 12px; font-size:13px;" onclick="downloadTableAsPNG('export-finanzas-completo', 'Estado_De_Cuenta')"><i data-lucide="image" size="15"></i> PNG</button>
                             </div>
                         </div>
 
                         <div class="finanzas-bank-metrics">
                             <div class="finanzas-bank-metric-box">
-                                <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Dinero Disponible (Neto)</div>
+                                <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Ventas Totales del Mes</div>
+                                <div id="finanzas-hero-ventas-totales" style="font-size:24px; font-weight:900; color:var(--text-primary); margin-top:4px; font-variant-numeric:tabular-nums;">$0.00</div>
+                            </div>
+                            <div class="finanzas-bank-metric-box">
+                                <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Fondos Definitivos (Neto)</div>
                                 <div id="finanzas-hero-disponible" style="font-size:24px; font-weight:900; color:var(--success-color); margin-top:4px; font-variant-numeric:tabular-nums;">$0.00</div>
                             </div>
                             <div class="finanzas-bank-metric-box">
@@ -7374,7 +7378,7 @@
                                     </svg>
                                     <div>
                                         <div style="font-family:var(--font-display); font-size:22px; font-weight:800;">PRINTIX <span style="font-weight:600; color:var(--text-secondary);">by PRINT CENTER</span></div>
-                                        <div style="font-size:13px; font-weight:700; color:var(--accent-color);">Edición V20.26.12.100 · Sistema Integral de Punto de Venta</div>
+                                        <div style="font-size:13px; font-weight:700; color:var(--accent-color);">Edición V20.26.12.200 · Sistema Integral de Punto de Venta</div>
                                     </div>
                                 </div>
                                 <p style="font-size:13.5px; color:var(--text-secondary); font-weight:600; line-height:1.55; margin:0;">
@@ -15599,7 +15603,7 @@
         function toggleClear(input, clearId) { $(clearId).style.display = input.value.length > 0 ? 'block' : 'none'; }
         function clearSearch(inputId, clearId, callback) { $(inputId).value = ''; $(clearId).style.display = 'none'; $(inputId).focus(); if(callback) callback(); }
         
-        function updateGastosDropdown() { let ops = `<option value="Diario">Gasto del Día</option><option value="Material">Gasto por Material (Normal)</option>`; distribuciones.forEach(d => ops += `<option value="dist_${d.id}">Gasto Normal de ${d.label}</option>`); ops += `<option value="Juguetes">Gasto General Juguetes</option>`; distribucionesJuguetes.forEach(d => ops += `<option value="distJug_${d.id}">Gasto Juguetes de ${d.label}</option>`); if($('gasto-tipo')) $('gasto-tipo').innerHTML = ops; if($('edit-gasto-tipo')) $('edit-gasto-tipo').innerHTML = ops; }
+        function updateGastosDropdown() { let ops = `<option value="Diario">Gasto del Día</option><option value="Material">Gasto por Material (Normal)</option>`; distribuciones.forEach(d => ops += `<option value="dist_${d.id}">Gasto Normal de ${d.label}</option>`); ops += `<option value="Juguetes">Gasto General Juguetes</option>`; distribucionesJuguetes.forEach(d => ops += `<option value="distJug_${d.id}">Gasto Juguetes de ${d.label}</option>`); if($('gasto-tipo')) $('gasto-tipo').innerHTML = ops; if($('edit-gasto-tipo')) $('edit-gasto-tipo').innerHTML = ops + `<option value="Ajuste">Ajuste de Fondo</option>`; }
         function updateAjustesDropdown() { let ops = `<option value="costo">Costo de Materiales (Normal)</option>`; distribuciones.forEach(d => ops += `<option value="dist_${d.id}">Normal: ${d.label}</option>`); ops += `<option value="gastos">Gastos / Egresos (Normal)</option>`; ops += `<option value="costoJug">Costos Resurtido (Juguetes)</option>`; distribucionesJuguetes.forEach(d => ops += `<option value="distJug_${d.id}">Juguetes: ${d.label}</option>`); ops += `<option value="gastosJug">Gastos / Egresos (Juguetes)</option>`; if($('ajuste-categoria')) $('ajuste-categoria').innerHTML = ops; }
         
         function showToast(message) { 
@@ -17347,35 +17351,155 @@
             showToast('¡Distribución financiera guardada con éxito (100%)!');
         }
         function renderConfigInputsJuguetes() { const container = $('distribucion-jug-inputs'); container.innerHTML = ''; distribucionesJuguetes.forEach(dist => { container.innerHTML += `<div style="display:flex; gap:15px; margin-bottom:12px; align-items:center;"><div style="flex: 2;"><input type="text" id="cfg-jug-label-${dist.id}" value="${dist.label}" placeholder="Nombre" style="background:var(--input-bg); border:none; padding:16px; border-radius:var(--radius-sm); width:100%; font-weight:700;"></div><div style="flex: 1;"><input type="number" id="cfg-jug-pct-${dist.id}" value="${dist.pct}" placeholder="%" style="background:var(--input-bg); border:none; padding:16px; border-radius:var(--radius-sm); width:100%; font-weight:700;"></div><button class="btn btn-secondary" style="padding:16px; color:var(--danger-color);" onclick="borrarDistribucionJuguetes(${dist.id})"><i data-lucide="trash" size="18"></i></button></div>`; }); renderIcons(); } function agregarDistribucionJuguetes() { distribucionesJuguetes.push({id: Date.now(), label: "Nueva División", pct: 0}); renderConfigInputsJuguetes(); playSynthSound('click_tab'); } function borrarDistribucionJuguetes(id) { if(confirm('¿Eliminar esta división?')) { distribucionesJuguetes = distribucionesJuguetes.filter(d => d.id !== id); renderConfigInputsJuguetes(); playSynthSound('delete'); } } function saveConfigDistribucionJuguetes() { let suma = 0; const tempDist = distribucionesJuguetes.map(dist => { const label = $(`cfg-jug-label-${dist.id}`).value, pct = parseFloat($(`cfg-jug-pct-${dist.id}`).value) || 0; suma += pct; return { id: dist.id, label, pct }; }); if(suma !== 100) { triggerError('configuracion'); showToast(`Suma Juguetes debe ser 100% (${suma}%)`); return; } distribucionesJuguetes = tempDist; localStorage.setItem('pos_distrib_jug', JSON.stringify(distribucionesJuguetes)); updateGastosDropdown(); updateAjustesDropdown(); saveToStorage(); broadcastSyncEvent({ type: 'FINANCE_SETTINGS_SYNC', distribucionesDiarias, distribucionesJuguetes, ajustesSaldo, gastos }); renderFinanzas(); playSynthSound('save'); showToast('¡Divisiones guardadas!'); }
-        function registrarGasto() { const t = $('gasto-tipo').value, d = $('gasto-desc').value, m = parseFloat($('gasto-monto').value); if (!d || isNaN(m) || m <= 0) { triggerError('recursos'); showToast('Faltan datos'); return; } gastos.push({ id: Date.now(), fecha: getLocalISO(), tipo: t, descripcion: d, monto: m }); $('gasto-desc').value = ''; $('gasto-monto').value = ''; saveToStorage(); broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos }); renderAll(); playSynthSound('delete'); showToast('Egreso listado'); } function borrarGasto(id) { if (confirm('¿Borrar este gasto?')) { gastos = gastos.filter(g => g.id !== id); saveToStorage(); broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos }); renderAll(); playSynthSound('delete'); showToast('Gasto eliminado'); } } let tempGastoId = null; function openEditGasto(id) { playSynthSound('modal'); const g = gastos.find(x => x.id === id); if(!g) return; tempGastoId = id; $('edit-gasto-fecha').value = g.fecha.slice(0, 16); $('edit-gasto-tipo').value = g.tipo; $('edit-gasto-desc').value = g.descripcion; $('edit-gasto-monto').value = g.monto; $('edit-gasto-modal').classList.add('active'); } function closeEditGasto() { $('edit-gasto-modal').classList.remove('active'); } function saveEditGasto() { const g = gastos.find(x => x.id === tempGastoId); if(!g) return; g.fecha = $('edit-gasto-fecha').value ? getLocalISO(new Date($('edit-gasto-fecha').value)) : getLocalISO(); g.tipo = $('edit-gasto-tipo').value; g.descripcion = $('edit-gasto-desc').value; g.monto = parseFloat($('edit-gasto-monto').value); if (!g.descripcion || isNaN(g.monto) || g.monto <= 0) { triggerError('edit-gasto-modal'); showToast('Datos inválidos'); return; } saveToStorage(); broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos }); renderAll(); closeEditGasto(); playSynthSound('save'); showToast('Gasto actualizado');        } function aplicarAjusteSaldo() {
-    const cat = $('ajuste-categoria').value;
-    const val = parseFloat($('monto-ajuste-saldo').value);
-    if(isNaN(val)) { triggerError('recursos'); showToast('Ingresa un monto'); return; }
+        function registrarGasto() {
+            const t = $('gasto-tipo').value;
+            const d = $('gasto-desc').value;
+            const m = parseFloat($('gasto-monto').value);
+            if (!d || isNaN(m) || m <= 0) { triggerError('recursos'); showToast('Faltan datos'); return; }
+            const currentMonthNow = getLocalISO().slice(0, 7);
+            const mesActivo = ($('finanzas-mes-selector')?.value) || currentMonthNow;
+            const fechaGasto = (mesActivo === currentMonthNow) ? getLocalISO() : `${mesActivo}-01T12:00:00`;
+            gastos.push({ id: Date.now(), fecha: fechaGasto, tipo: t, descripcion: d, monto: m });
+            $('gasto-desc').value = '';
+            $('gasto-monto').value = '';
+            saveToStorage();
+            broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos });
+            renderAll();
+            playSynthSound('delete');
+            showToast('Egreso listado');
+        }
+        function borrarGasto(id) {
+            if (!confirm('¿Borrar este registro financiero?')) return;
+            const target = gastos.find(g => g.id === id);
+            let touchedAjustes = false;
+            if (target && target.tipo === 'Ajuste') {
+                const mesTarget = target.ajusteMes || getLocalMonthKey(target.fecha) || getLocalISO().slice(0, 7);
+                const catTarget = target.ajusteCat;
+                const valTarget = (typeof target.ajusteVal === 'number' && !isNaN(target.ajusteVal)) ? target.ajusteVal : -(Number(target.monto) || 0);
+                if (catTarget && mesTarget) {
+                    ajustesSaldo = normalizeAjustesSaldoStructure(ajustesSaldo, mesTarget);
+                    if (ajustesSaldo.porMes[mesTarget] && ajustesSaldo.porMes[mesTarget][catTarget] !== undefined) {
+                        const nextVal = (Number(ajustesSaldo.porMes[mesTarget][catTarget]) || 0) - valTarget;
+                        if (Math.abs(nextVal) < 0.005) delete ajustesSaldo.porMes[mesTarget][catTarget];
+                        else ajustesSaldo.porMes[mesTarget][catTarget] = nextVal;
+                        touchedAjustes = true;
+                    }
+                }
+            }
+            gastos = gastos.filter(g => g.id !== id);
+            saveToStorage();
+            if (touchedAjustes) {
+                broadcastSyncEvent({ type: 'FINANCE_SETTINGS_SYNC', distribucionesDiarias, distribucionesJuguetes, ajustesSaldo, gastos });
+            } else {
+                broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos });
+            }
+            renderAll();
+            playSynthSound('delete');
+            showToast(touchedAjustes ? 'Ajuste revertido y eliminado' : 'Gasto eliminado');
+        }
+        let tempGastoId = null;
+        function openEditGasto(id) {
+            playSynthSound('modal');
+            const g = gastos.find(x => x.id === id);
+            if(!g) return;
+            tempGastoId = id;
+            $('edit-gasto-fecha').value = g.fecha ? g.fecha.slice(0, 16) : getLocalISO().slice(0, 16);
+            $('edit-gasto-tipo').value = g.tipo;
+            $('edit-gasto-tipo').disabled = (g.tipo === 'Ajuste');
+            $('edit-gasto-desc').value = g.descripcion;
+            $('edit-gasto-monto').value = g.tipo === 'Ajuste'
+                ? ((typeof g.ajusteVal === 'number' && !isNaN(g.ajusteVal)) ? g.ajusteVal : -(Number(g.monto) || 0))
+                : g.monto;
+            $('edit-gasto-modal').classList.add('active');
+        }
+        function closeEditGasto() {
+            if ($('edit-gasto-tipo')) $('edit-gasto-tipo').disabled = false;
+            $('edit-gasto-modal').classList.remove('active');
+        }
+        function saveEditGasto() {
+            const g = gastos.find(x => x.id === tempGastoId);
+            if(!g) return;
+            const prevMonth = g.ajusteMes || getLocalMonthKey(g.fecha) || getLocalISO().slice(0, 7);
+            const newFecha = $('edit-gasto-fecha').value ? getLocalISO(new Date($('edit-gasto-fecha').value)) : getLocalISO();
+            const newMonth = getLocalMonthKey(newFecha) || prevMonth;
+            const newDesc = $('edit-gasto-desc').value;
+            const rawMonto = parseFloat($('edit-gasto-monto').value);
 
-    const currentMonthNow = getLocalISO().slice(0, 7);
-    const mesActivo = ($('finanzas-mes-selector')?.value) || currentMonthNow;
-    ajustesSaldo = normalizeAjustesSaldoStructure(ajustesSaldo, mesActivo);
-    if (!ajustesSaldo.porMes[mesActivo]) ajustesSaldo.porMes[mesActivo] = {};
-    ajustesSaldo.porMes[mesActivo][cat] = (Number(ajustesSaldo.porMes[mesActivo][cat]) || 0) + val;
+            if (g.tipo === 'Ajuste') {
+                if (!newDesc || isNaN(rawMonto)) { triggerError('edit-gasto-modal'); showToast('Datos inválidos'); return; }
+                const oldVal = (typeof g.ajusteVal === 'number' && !isNaN(g.ajusteVal)) ? g.ajusteVal : -(Number(g.monto) || 0);
+                if (g.ajusteCat) {
+                    ajustesSaldo = normalizeAjustesSaldoStructure(ajustesSaldo, prevMonth);
+                    if (!ajustesSaldo.porMes[prevMonth]) ajustesSaldo.porMes[prevMonth] = {};
+                    const reverted = (Number(ajustesSaldo.porMes[prevMonth][g.ajusteCat]) || 0) - oldVal;
+                    if (Math.abs(reverted) < 0.005) delete ajustesSaldo.porMes[prevMonth][g.ajusteCat];
+                    else ajustesSaldo.porMes[prevMonth][g.ajusteCat] = reverted;
 
-    const typeLabel = $('ajuste-categoria').options[$('ajuste-categoria').selectedIndex].text;
-    const fechaAjuste = (mesActivo === currentMonthNow) ? getLocalISO() : `${mesActivo}-01T12:00:00`;
-    gastos.push({
-        id: Date.now(),
-        fecha: fechaAjuste,
-        tipo: 'Ajuste',
-        descripcion: `Ajuste manual: ${typeLabel}`,
-        monto: -val
-    });
+                    if (!ajustesSaldo.porMes[newMonth]) ajustesSaldo.porMes[newMonth] = {};
+                    const updated = (Number(ajustesSaldo.porMes[newMonth][g.ajusteCat]) || 0) + rawMonto;
+                    if (Math.abs(updated) < 0.005) delete ajustesSaldo.porMes[newMonth][g.ajusteCat];
+                    else ajustesSaldo.porMes[newMonth][g.ajusteCat] = updated;
+                    g.ajusteMes = newMonth;
+                }
+                g.fecha = newFecha;
+                g.descripcion = newDesc;
+                g.ajusteVal = rawMonto;
+                g.monto = -rawMonto;
+                saveToStorage();
+                broadcastSyncEvent({ type: 'FINANCE_SETTINGS_SYNC', distribucionesDiarias, distribucionesJuguetes, ajustesSaldo, gastos });
+                renderAll();
+                closeEditGasto();
+                playSynthSound('save');
+                showToast('Ajuste actualizado');
+                return;
+            }
 
-    saveToStorage();
-    broadcastSyncEvent({ type: 'FINANCE_SETTINGS_SYNC', distribucionesDiarias, distribucionesJuguetes, ajustesSaldo, gastos });
-    $('monto-ajuste-saldo').value = '';
-    renderFinanzas();
-    renderAll();
-    playSynthSound('save');
-    showToast(`Ajuste aplicado al mes ${mesActivo}`);
-}
+            const newTipo = $('edit-gasto-tipo').value;
+            if (!newDesc || isNaN(rawMonto) || rawMonto <= 0) { triggerError('edit-gasto-modal'); showToast('Datos inválidos'); return; }
+            g.fecha = newFecha;
+            g.tipo = newTipo;
+            g.descripcion = newDesc;
+            g.monto = rawMonto;
+            saveToStorage();
+            broadcastSyncEvent({ type: 'EXPENSES_SYNC', gastos: gastos });
+            renderAll();
+            closeEditGasto();
+            playSynthSound('save');
+            showToast('Gasto actualizado');
+        }
+        function aplicarAjusteSaldo() {
+            const cat = $('ajuste-categoria').value;
+            const val = parseFloat($('monto-ajuste-saldo').value);
+            if(isNaN(val) || Math.abs(val) < 0.005) { triggerError('recursos'); showToast('Ingresa un monto válido'); return; }
+
+            const currentMonthNow = getLocalISO().slice(0, 7);
+            const mesActivo = ($('finanzas-mes-selector')?.value) || currentMonthNow;
+            ajustesSaldo = normalizeAjustesSaldoStructure(ajustesSaldo, mesActivo);
+            if (!ajustesSaldo.porMes[mesActivo]) ajustesSaldo.porMes[mesActivo] = {};
+            const nextCatTotal = (Number(ajustesSaldo.porMes[mesActivo][cat]) || 0) + val;
+            if (Math.abs(nextCatTotal) < 0.005) delete ajustesSaldo.porMes[mesActivo][cat];
+            else ajustesSaldo.porMes[mesActivo][cat] = nextCatTotal;
+
+            const typeLabel = $('ajuste-categoria').options[$('ajuste-categoria').selectedIndex].text;
+            const fechaAjuste = (mesActivo === currentMonthNow) ? getLocalISO() : `${mesActivo}-01T12:00:00`;
+            gastos.push({
+                id: Date.now(),
+                fecha: fechaAjuste,
+                tipo: 'Ajuste',
+                ajusteCat: cat,
+                ajusteMes: mesActivo,
+                ajusteVal: val,
+                descripcion: `Ajuste manual: ${typeLabel}`,
+                monto: -val
+            });
+
+            saveToStorage();
+            broadcastSyncEvent({ type: 'FINANCE_SETTINGS_SYNC', distribucionesDiarias, distribucionesJuguetes, ajustesSaldo, gastos });
+            $('monto-ajuste-saldo').value = '';
+            renderAll();
+            playSynthSound('save');
+            showToast(`Ajuste aplicado al mes ${mesActivo}`);
+        }
         function renderFinanzas() { 
             const selectorMes = $('finanzas-mes-selector'); 
             const currentMonthNow = getLocalISO().slice(0, 7);
@@ -17387,6 +17511,11 @@
                 const v = cleanZero(n);
                 return v < 0 ? `-$${Math.abs(v).toFixed(2)}` : `$${v.toFixed(2)}`;
             };
+            const fmtSignedDelta = (n) => {
+                const v = cleanZero(n);
+                if (v === 0) return '$0.00';
+                return v > 0 ? `+$${v.toFixed(2)}` : `-$${Math.abs(v).toFixed(2)}`;
+            };
             const fmtExpenseCell = (n) => {
                 const v = cleanZero(n);
                 if (v === 0) return '$0.00';
@@ -17397,26 +17526,11 @@
             const añoSeleccionado = parseInt(yyyy, 10); 
             const mesIndex = parseInt(mm, 10) - 1; 
             const ventasMesActualList = ventas.filter(v => getLocalMonthKey(v?.fecha) === mesSeleccionado);
-            const ventasMesActual = ventasMesActualList.reduce((suma, v) => suma + (Number(v.total) || 0), 0);
-
-            if ($('monto-ventas-netas-mes')) { 
-                $('monto-ventas-netas-mes').innerText = fmtMoneySigned(ventasMesActual); 
-            }
+            const ventasMesActual = cleanZero(ventasMesActualList.reduce((suma, v) => suma + (Number(v.total) || 0), 0));
 
             const prevDate = new Date(añoSeleccionado, mesIndex - 1, 1);
             const prevMonthStr = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
-            const ventasMesPrevio = ventas.filter(v => getLocalMonthKey(v?.fecha) === prevMonthStr).reduce((suma, v) => suma + (Number(v.total) || 0), 0);
-            const momEl = $('finanzas-mom-delta');
-            if (momEl) {
-                if (ventasMesPrevio > 0) {
-                    const deltaPct = ((ventasMesActual - ventasMesPrevio) / ventasMesPrevio) * 100;
-                    const sign = deltaPct >= 0 ? '+' : '';
-                    const color = deltaPct >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
-                    momEl.innerHTML = `<span style="color:${color}; font-weight:800;">${sign}${deltaPct.toFixed(1)}%</span> vs mes anterior ($${ventasMesPrevio.toFixed(2)})`;
-                } else {
-                    momEl.innerHTML = `<span style="color:var(--text-secondary);">Sin registros del mes anterior · ${ventasMesActualList.length} operaciones este mes</span>`;
-                }
-            }
+            const ventasMesPrevio = cleanZero(ventas.filter(v => getLocalMonthKey(v?.fecha) === prevMonthStr).reduce((suma, v) => suma + (Number(v.total) || 0), 0));
 
             const mesAjustes = getAjustesForMonth(mesSeleccionado);
 
@@ -17433,22 +17547,33 @@
             
             ventasMesActualList.forEach(v => { 
                 const dStr = getLocalDayKey(v.fecha); 
+                const totalVenta = Number(v.total) || 0;
                 let vN = 0, cN = 0, vJ = 0, cJ = 0; 
-                if (v.tipoRegistro === 'diario' || !v.productos || v.productos.length === 0) {
-                    vN += (Number(v.total) || 0);
+                if (v.tipoRegistro === 'diario' || !Array.isArray(v.productos) || v.productos.length === 0) {
+                    vN = totalVenta;
                 } else {
+                    let rawN = 0, rawJ = 0;
                     v.productos.forEach(p => { 
                         const pv = Number(p.precioVenta) || 0;
                         const pc = Number(p.precioCosto) || 0;
                         const qty = Number(p.qty) || 0;
                         if(p.categoria === 'Juguetes') { 
-                            vJ += pv * qty; 
+                            rawJ += pv * qty; 
                             cJ += pc * qty; 
                         } else { 
-                            vN += pv * qty; 
+                            rawN += pv * qty; 
                             cN += pc * qty; 
                         } 
-                    }); 
+                    });
+                    if (rawJ === 0) {
+                        vN = totalVenta;
+                    } else if (rawN === 0) {
+                        vJ = totalVenta;
+                    } else {
+                        const diff = totalVenta - (rawN + rawJ);
+                        vN = Math.max(0, rawN + diff);
+                        vJ = totalVenta - vN;
+                    }
                 }
                 if (dailyData[dStr]) { 
                     dailyData[dStr].ventaNormal += vN; 
@@ -17459,10 +17584,13 @@
             }); 
             
             const gastosMesSeleccionado = gastos.filter(g => getLocalMonthKey(g?.fecha) === mesSeleccionado);
+            let gDiarioTotal = 0;
             gastosMesSeleccionado.forEach(g => { 
                 const dStr = getLocalDayKey(g.fecha); 
-                if (g.tipo === 'Diario' && dailyData[dStr]) { 
-                    dailyData[dStr].gastoDiario += (Number(g.monto) || 0); 
+                if (g.tipo === 'Diario') {
+                    const montoDia = Number(g.monto) || 0;
+                    gDiarioTotal += montoDia;
+                    if (dailyData[dStr]) dailyData[dStr].gastoDiario += montoDia; 
                 } 
             }); 
             
@@ -17475,9 +17603,11 @@
                 totalV_juguetes += d.ventaJuguetes; 
                 totalC_juguetes += d.costoJuguetes; 
                 const tr = document.createElement('tr'); 
-                tr.innerHTML = `<td style="font-weight:800;">${k}</td> <td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(d.ventaNormal).toFixed(2)}</td> <td style="font-weight:700; color:${d.gastoDiario > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}">${fmtExpenseCell(d.gastoDiario)}</td> ${distribuciones.map((dist, idx) => `<td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(montosDia[idx]).toFixed(2)}</td>`).join('')} <td style="font-weight:900; color:${gananciaRealJuguetes > 0 ? 'var(--warning-color)' : 'var(--text-secondary)'}">$${cleanZero(gananciaRealJuguetes).toFixed(2)}</td>`; 
+                tr.innerHTML = `<td style="font-weight:800;">${k}</td> <td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(d.ventaNormal).toFixed(2)}</td> <td style="font-weight:700; color:${d.gastoDiario > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}">${fmtExpenseCell(d.gastoDiario)}</td> ${distribuciones.map((dist, idx) => `<td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(montosDia[idx]).toFixed(2)}</td>`).join('')} <td style="font-weight:900; color:${gananciaRealJuguetes > 0 ? 'var(--warning-color)' : 'var(--text-secondary)'}">${fmtMoneySigned(gananciaRealJuguetes)}</td>`; 
                 tbody.appendChild(tr); 
             }); 
+            totalV_normal = cleanZero(totalV_normal);
+            totalV_juguetes = cleanZero(totalV_juguetes);
             
             let theadHtmlDefinitivo = ``; 
             distribuciones.forEach(d => { 
@@ -17512,6 +17642,17 @@
             }); 
             
             const montosMes = calcularDistribucion(totalV_normal, distribuciones);
+            const gDiarioProrated = cleanZero(gDiarioTotal) !== 0
+                ? (gDiarioTotal >= 0
+                    ? calcularDistribucion(gDiarioTotal, distribuciones)
+                    : calcularDistribucion(Math.abs(gDiarioTotal), distribuciones).map(x => -x))
+                : distribuciones.map(() => 0);
+            const gAjusteNormalProrated = cleanZero(mesAjustes.gastos) !== 0
+                ? (mesAjustes.gastos >= 0
+                    ? calcularDistribucion(mesAjustes.gastos, distribuciones)
+                    : calcularDistribucion(Math.abs(mesAjustes.gastos), distribuciones).map(x => -x))
+                : distribuciones.map(() => 0);
+
             const costoApartado = distribuciones.find(d => d.key === 'costo') || distribuciones[0];
             let htmlRowDefinitivo = ``; 
             let totalSumaPositiva = 0; 
@@ -17523,7 +17664,9 @@
                 if (currentCatTotal > 0) desgloseFondosActual['dist_' + d.id].push({ desc: `Ingresos por % ${d.label}`, monto: currentCatTotal }); 
                 if (cleanZero(adjApartado) !== 0) desgloseFondosActual['dist_' + d.id].push({ desc: 'Ajuste de Capital', monto: adjApartado }); 
                 gastosMesSeleccionado.filter(g => g.tipo === ('dist_' + d.id) || (d.id === costoApartado.id && g.tipo === 'Material')).forEach(g => desgloseFondosActual['dist_' + d.id].push({ desc: `Egreso: ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
-                const catGastos = gDist[d.id] + (d.id === costoApartado.id ? gMat : 0);
+                if (cleanZero(gDiarioProrated[index]) !== 0) desgloseFondosActual['dist_' + d.id].push({ desc: `Gasto del Día prorrateado (${d.pct}%)`, monto: -gDiarioProrated[index] });
+                if (cleanZero(gAjusteNormalProrated[index]) !== 0) desgloseFondosActual['dist_' + d.id].push({ desc: `Ajuste Manual Egresos (${d.pct}%)`, monto: -gAjusteNormalProrated[index] });
+                const catGastos = gDist[d.id] + (d.id === costoApartado.id ? gMat : 0) + (gDiarioProrated[index] || 0) + (gAjusteNormalProrated[index] || 0);
                 const calcFinalDist = cleanZero(currentCatTotal + adjApartado - catGastos); 
                 totalSumaPositiva += currentCatTotal + adjApartado; 
                 apartadoSummaries.push({ id: d.id, key: d.key || '', label: d.label, pct: d.pct, bruto: cleanZero(currentCatTotal), gastos: cleanZero(catGastos), neto: calcFinalDist, color: resolveApartadoColorHex(d, index) });
@@ -17531,55 +17674,99 @@
                 htmlRowDefinitivo += `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px;">${fmtMoneySigned(calcFinalDist)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--accent-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('dist_${d.id}', '${safeTitle}')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
             }); 
             
-            gastosMesSeleccionado.filter(g => g.tipo === 'Material' || String(g.tipo || '').startsWith('dist_')).forEach(g => desgloseFondosActual.gastos.push({ desc: `(${String(g.tipo).replace('dist_','Div ')}) ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
-            if (cleanZero(mesAjustes.gastos) !== 0) desgloseFondosActual.gastos.push({ desc: 'Ajuste Manual Egresos', monto: -Math.abs(mesAjustes.gastos) }); 
-            let egrTotalDin = cleanZero(gMat + Object.values(gDist).reduce((a,b)=>a+b, 0) + (mesAjustes.gastos || 0)); 
+            gastosMesSeleccionado.filter(g => g.tipo === 'Material' || g.tipo === 'Diario' || String(g.tipo || '').startsWith('dist_')).forEach(g => desgloseFondosActual.gastos.push({ desc: `(${String(g.tipo).replace('dist_','Div ')}) ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
+            if (cleanZero(mesAjustes.gastos) !== 0) desgloseFondosActual.gastos.push({ desc: 'Ajuste Manual Egresos', monto: -(Number(mesAjustes.gastos) || 0) }); 
+            let egrTotalDin = cleanZero(gMat + Object.values(gDist).reduce((a,b)=>a+b, 0) + gDiarioTotal + (mesAjustes.gastos || 0)); 
             const saldoDefinitivoNormal = cleanZero(totalSumaPositiva - egrTotalDin);
             htmlRowDefinitivo += `<td style="font-weight:800; font-size:16px; color:${egrTotalDin > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; vertical-align: top; padding-bottom: 20px;">${fmtExpenseCell(egrTotalDin)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--accent-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('gastos', 'Gastos Totales')"><i data-lucide="search" size="12"></i> Ver detalles</button></td> <td style="font-weight:900; font-size:20px; color:${saldoDefinitivoNormal>=0?'var(--success-color)':'var(--danger-color)'}; vertical-align: middle;">${fmtMoneySigned(saldoDefinitivoNormal)}</td>`; 
             $('conteo-final-row').innerHTML = htmlRowDefinitivo; 
             
             const adjCostoJug = cleanZero(mesAjustes.costoJug || 0);
-            if (totalC_juguetes > 0) desgloseFondosActual.costoJug.push({desc: 'Recuperación Inversión (Costo)', monto: totalC_juguetes}); 
+            const recoveredCostoJug = totalV_juguetes >= totalC_juguetes ? totalC_juguetes : Math.max(0, totalV_juguetes);
+            if (recoveredCostoJug > 0) desgloseFondosActual.costoJug.push({desc: 'Recuperación Inversión (Costo)', monto: recoveredCostoJug}); 
             if (adjCostoJug !== 0) desgloseFondosActual.costoJug.push({desc: 'Ajuste de Capital Juguetes', monto: adjCostoJug}); 
-            const totalCostoJugFinal = cleanZero(totalC_juguetes + adjCostoJug);
+            const totalCostoJugFinal = cleanZero(recoveredCostoJug + adjCostoJug);
             let htmlRowJug = `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px; color:var(--warning-color);">${fmtMoneySigned(totalCostoJugFinal)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--warning-color); border:1px solid rgba(255,149,0,0.3); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('costoJug', 'Costos Juguetes')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
             let totalSumaPositivaJug = totalCostoJugFinal; 
-            const gananciaBrutaJuguetes = totalV_juguetes - totalC_juguetes; 
+            const gananciaBrutaJuguetes = Math.max(0, totalV_juguetes - recoveredCostoJug);
+            const montosJugMes = calcularDistribucion(gananciaBrutaJuguetes, distribucionesJuguetes);
+            const gJugSharedTotal = cleanZero(gJugMisc + (mesAjustes.gastosJug || 0));
+            const gJugSharedProrated = gJugSharedTotal !== 0
+                ? (gJugSharedTotal >= 0
+                    ? calcularDistribucion(gJugSharedTotal, distribucionesJuguetes)
+                    : calcularDistribucion(Math.abs(gJugSharedTotal), distribucionesJuguetes).map(x => -x))
+                : distribucionesJuguetes.map(() => 0);
+            const jugSummaries = [];
             distribucionesJuguetes.forEach((d, index) => { 
-                let currentCatTotalJug = gananciaBrutaJuguetes > 0 ? gananciaBrutaJuguetes * (d.pct / 100) : 0; 
+                let currentCatTotalJug = montosJugMes[index] || 0; 
                 const adjJug = cleanZero(mesAjustes['distJug_' + d.id] || 0);
                 if (currentCatTotalJug > 0) desgloseFondosActual['distJug_' + d.id].push({ desc: `Ingresos por % ${d.label}`, monto: currentCatTotalJug }); 
                 if (adjJug !== 0) desgloseFondosActual['distJug_' + d.id].push({ desc: 'Ajuste de Capital', monto: adjJug }); 
                 gastosMesSeleccionado.filter(g => g.tipo === ('distJug_' + d.id)).forEach(g => desgloseFondosActual['distJug_' + d.id].push({ desc: `Egreso: ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
-                const calcFinalDistJug = cleanZero(currentCatTotalJug + adjJug - gDistJug[d.id]); 
+                if (cleanZero(gJugSharedProrated[index]) !== 0) desgloseFondosActual['distJug_' + d.id].push({ desc: `Gastos Juguetes prorrateados (${d.pct}%)`, monto: -gJugSharedProrated[index] });
+                const catGastosJug = gDistJug[d.id] + (gJugSharedProrated[index] || 0);
+                const calcFinalDistJug = cleanZero(currentCatTotalJug + adjJug - catGastosJug); 
                 totalSumaPositivaJug += currentCatTotalJug + adjJug; 
+                jugSummaries.push({ id: d.id, label: d.label, pct: d.pct, bruto: cleanZero(currentCatTotalJug), gastos: cleanZero(catGastosJug), neto: calcFinalDistJug });
                 const safeJugTitle = String(d.label || '').replace(/'/g, "\\'");
                 htmlRowJug += `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px; color:var(--warning-color);">${fmtMoneySigned(calcFinalDistJug)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--warning-color); border:1px solid rgba(255,149,0,0.3); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('distJug_${d.id}', '${safeJugTitle}')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
             }); 
             
             gastosMesSeleccionado.filter(g => g.tipo === 'Juguetes' || String(g.tipo || '').startsWith('distJug_')).forEach(g => desgloseFondosActual.gastosJug.push({ desc: `(${String(g.tipo).replace('distJug_','Div Jug ')}) ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
-            if (cleanZero(mesAjustes.gastosJug) !== 0) desgloseFondosActual.gastosJug.push({ desc: 'Ajuste Manual Egresos', monto: -Math.abs(mesAjustes.gastosJug) }); 
+            if (cleanZero(mesAjustes.gastosJug) !== 0) desgloseFondosActual.gastosJug.push({ desc: 'Ajuste Manual Egresos', monto: -(Number(mesAjustes.gastosJug) || 0) }); 
             let egrTotalDinJug = cleanZero(gJugMisc + Object.values(gDistJug).reduce((a,b)=>a+b, 0) + (mesAjustes.gastosJug || 0)); 
             const saldoDefinitivoJug = cleanZero(totalSumaPositivaJug - egrTotalDinJug);
             htmlRowJug += `<td style="font-weight:800; font-size:16px; color:${egrTotalDinJug > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; vertical-align: top; padding-bottom: 20px;">${fmtExpenseCell(egrTotalDinJug)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--danger-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('gastosJug', 'Gastos Juguetes')"><i data-lucide="search" size="12"></i> Ver detalles</button></td> <td style="font-weight:900; font-size:20px; color:${saldoDefinitivoJug>=0?'var(--success-color)':'var(--danger-color)'}; vertical-align: middle;">${fmtMoneySigned(saldoDefinitivoJug)}</td>`; 
-            $('conteo-final-jug-row').innerHTML = htmlRowJug;
+            $('conteo-final-jug-row').innerHTML = htmlRowJug; 
 
-            const disponibleNeto = saldoDefinitivoNormal;
+            const saldoDefinitivoGlobal = cleanZero(saldoDefinitivoNormal + saldoDefinitivoJug);
+            const totalAjustesNormal = cleanZero((mesAjustes.costo || 0) + distribuciones.reduce((s, d) => s + (mesAjustes['dist_' + d.id] || 0), 0) - (mesAjustes.gastos || 0));
+            const totalAjustesJug = cleanZero((mesAjustes.costoJug || 0) + distribucionesJuguetes.reduce((s, d) => s + (mesAjustes['distJug_' + d.id] || 0), 0) - (mesAjustes.gastosJug || 0));
+            const totalAjustesGlobal = cleanZero(totalAjustesNormal + totalAjustesJug);
+            const totalGastosSinAjustes = cleanZero(gMat + Object.values(gDist).reduce((a,b)=>a+b,0) + gDiarioTotal + gJugMisc + Object.values(gDistJug).reduce((a,b)=>a+b,0));
+
             const capitalBox = apartadoSummaries.find(a => a.key === 'costo') || apartadoSummaries[0];
             const utilidadBox = apartadoSummaries.find(a => a.key === 'ganancia') || apartadoSummaries[apartadoSummaries.length - 1];
             const capitalRecuperadoTotal = cleanZero((capitalBox ? capitalBox.neto : 0) + totalCostoJugFinal);
-            const utilidadNetaTotal = cleanZero((utilidadBox ? utilidadBox.neto : 0) + Math.max(0, totalSumaPositivaJug - totalCostoJugFinal - egrTotalDinJug));
+            const jugGananciaPropiaBoxes = jugSummaries.filter(j => /ganancia|propia|utilidad/i.test(j.label || ''));
+            const utilidadJugNet = cleanZero(
+                jugGananciaPropiaBoxes.length > 0
+                    ? jugGananciaPropiaBoxes.reduce((s, j) => s + j.neto, 0)
+                    : jugSummaries.reduce((s, j) => s + j.neto, 0)
+            );
+            const utilidadCopiasNet = cleanZero(utilidadBox ? utilidadBox.neto : 0);
+            const utilidadNetaTotal = cleanZero(utilidadCopiasNet + utilidadJugNet);
             const totalGastosHero = cleanZero(egrTotalDin + egrTotalDinJug);
 
+            if ($('monto-ventas-netas-mes')) { 
+                $('monto-ventas-netas-mes').innerText = fmtMoneySigned(saldoDefinitivoGlobal);
+                $('monto-ventas-netas-mes').style.color = saldoDefinitivoGlobal < 0 ? 'var(--danger-color)' : 'var(--text-primary)';
+            }
+            const momEl = $('finanzas-mom-delta');
+            if (momEl) {
+                const syncResumen = `Ventas: <b style="color:var(--text-primary);">${fmtMoneySigned(ventasMesActual)}</b> · Ajustes: <b style="color:${totalAjustesGlobal >= 0 ? 'var(--success-color)' : 'var(--danger-color)'};">${fmtSignedDelta(totalAjustesGlobal)}</b> · Gastos: <b style="color:${totalGastosSinAjustes > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'};">${fmtExpenseCell(totalGastosSinAjustes)}</b>`;
+                if (ventasMesPrevio > 0) {
+                    const deltaPct = ((ventasMesActual - ventasMesPrevio) / ventasMesPrevio) * 100;
+                    const sign = deltaPct >= 0 ? '+' : '';
+                    const color = deltaPct >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
+                    momEl.innerHTML = `${syncResumen} <span style="display:block; margin-top:3px;"><span style="color:${color}; font-weight:800;">${sign}${deltaPct.toFixed(1)}% en ventas</span> vs mes anterior (${fmtMoneySigned(ventasMesPrevio)})</span>`;
+                } else {
+                    momEl.innerHTML = `${syncResumen} <span style="display:block; margin-top:3px; color:var(--text-secondary);">${ventasMesActualList.length} operaciones este mes</span>`;
+                }
+            }
+
+            if ($('finanzas-hero-ventas-totales')) {
+                $('finanzas-hero-ventas-totales').innerHTML = `${fmtMoneySigned(ventasMesActual)} <span style="display:block; font-size:11px; font-weight:700; color:var(--text-secondary); margin-top:2px;">Copias: ${fmtMoneySigned(totalV_normal)} · Juguetes: ${fmtMoneySigned(totalV_juguetes)}</span>`;
+            }
             if ($('finanzas-hero-disponible')) {
-                $('finanzas-hero-disponible').innerText = fmtMoneySigned(disponibleNeto);
-                $('finanzas-hero-disponible').style.color = disponibleNeto >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
+                $('finanzas-hero-disponible').innerHTML = `${fmtMoneySigned(saldoDefinitivoGlobal)} <span style="display:block; font-size:11px; font-weight:700; color:var(--text-secondary); margin-top:2px;">Copias: ${fmtMoneySigned(saldoDefinitivoNormal)} · Juguetes: ${fmtMoneySigned(saldoDefinitivoJug)}</span>`;
+                $('finanzas-hero-disponible').style.color = saldoDefinitivoGlobal >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
             }
             if ($('finanzas-hero-capital')) {
-                $('finanzas-hero-capital').innerHTML = `${fmtMoneySigned(capitalRecuperadoTotal)} <span style="display:block; font-size:11px; font-weight:700; color:${totalGastosHero > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; margin-top:2px;">Gastos del mes: ${fmtExpenseCell(totalGastosHero)}</span>`;
+                $('finanzas-hero-capital').innerHTML = `${fmtMoneySigned(capitalRecuperadoTotal)} <span style="display:block; font-size:11px; font-weight:700; color:${totalGastosHero > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; margin-top:2px;">Gastos: ${fmtExpenseCell(totalGastosHero)} · Ajustes: ${fmtSignedDelta(totalAjustesGlobal)}</span>`;
             }
             if ($('finanzas-hero-utilidad')) {
-                $('finanzas-hero-utilidad').innerText = fmtMoneySigned(utilidadNetaTotal);
+                $('finanzas-hero-utilidad').innerHTML = `${fmtMoneySigned(utilidadNetaTotal)} <span style="display:block; font-size:11px; font-weight:700; color:var(--text-secondary); margin-top:2px;">Copias: ${fmtMoneySigned(utilidadCopiasNet)} · Juguetes: ${fmtMoneySigned(utilidadJugNet)}</span>`;
                 $('finanzas-hero-utilidad').style.color = utilidadNetaTotal >= 0 ? 'var(--accent-color)' : 'var(--danger-color)';
             }
 
@@ -17605,16 +17792,25 @@
 
             const distCanvas = $('finanzasDistChart');
             if (distCanvas && typeof Chart !== 'undefined') {
+                const chartLabels = apartadoSummaries.map(a => `${a.label} (${a.pct}%)`);
+                const chartColors = apartadoSummaries.map(a => a.color);
                 const posValues = apartadoSummaries.map(a => Math.max(0, a.neto));
+                if (cleanZero(saldoDefinitivoJug) > 0) {
+                    chartLabels.push('Juguetes y Extras');
+                    chartColors.push('#ff9500');
+                    posValues.push(cleanZero(saldoDefinitivoJug));
+                }
                 const sumPos = posValues.reduce((acc, v) => acc + v, 0);
-                const chartValues = sumPos > 0 ? posValues : apartadoSummaries.map(a => a.pct);
+                const chartValues = sumPos > 0
+                    ? posValues
+                    : (cleanZero(saldoDefinitivoJug) > 0 ? [...apartadoSummaries.map(a => a.pct), 0] : apartadoSummaries.map(a => a.pct));
                 upsertReportChart('finanzasDistChartInst', distCanvas, {
                     type: 'doughnut',
                     data: {
-                        labels: apartadoSummaries.map(a => `${a.label} (${a.pct}%)`),
+                        labels: chartLabels,
                         datasets: [{
                             data: chartValues,
-                            backgroundColor: apartadoSummaries.map(a => a.color),
+                            backgroundColor: chartColors,
                             borderWidth: 0,
                             hoverOffset: 8
                         }]
@@ -17638,16 +17834,16 @@
             
             let gastosMesActual = gastosMesSeleccionado; 
             const contenedorGastos = $('gastos-container-wrapper'); 
-            contenedorGastos.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;"><h3 style="font-size:20px; font-weight:900;"><i data-lucide="folder-open" size="20" style="vertical-align:middle; color:var(--accent-color);"></i> Historial de Gastos</h3> <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('gastos-container-wrapper', 'Gastos')"><i data-lucide="image" size="16"></i> Descargar PNG</button></div>`; 
-            if(gastosMesActual.length === 0) contenedorGastos.innerHTML += '<p style="text-align:center; color:var(--text-secondary); padding:20px; font-weight:700;">Sin gastos este mes.</p>'; 
+            contenedorGastos.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;"><h3 style="font-size:20px; font-weight:900;"><i data-lucide="folder-open" size="20" style="vertical-align:middle; color:var(--accent-color);"></i> Historial de Gastos y Ajustes</h3> <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('gastos-container-wrapper', 'Gastos')"><i data-lucide="image" size="16"></i> Descargar PNG</button></div>`; 
+            if(gastosMesActual.length === 0) contenedorGastos.innerHTML += '<p style="text-align:center; color:var(--text-secondary); padding:20px; font-weight:700;">Sin gastos ni ajustes este mes.</p>'; 
             else { 
                 const gastosPorTipo = {}; 
                 gastosMesActual.forEach(g => { 
-                    let tituloVisual = g.tipo; 
-                    if(g.tipo.startsWith('dist_')) { 
+                    let tituloVisual = g.tipo === 'Ajuste' ? 'Ajustes de Fondos' : g.tipo; 
+                    if(String(g.tipo || '').startsWith('dist_')) { 
                         const divBuscada = distribuciones.find(d => d.id === parseInt(g.tipo.split('_')[1])); 
                         tituloVisual = divBuscada ? `Gasto Normal: ${divBuscada.label}` : g.tipo; 
-                    } else if(g.tipo.startsWith('distJug_')) { 
+                    } else if(String(g.tipo || '').startsWith('distJug_')) { 
                         const divBuscada = distribucionesJuguetes.find(d => d.id === parseInt(g.tipo.split('_')[1])); 
                         tituloVisual = divBuscada ? `Gasto Juguetes: ${divBuscada.label}` : g.tipo; 
                     } 
@@ -17656,10 +17852,14 @@
                 }); 
                 for (const tipo in gastosPorTipo) { 
                     gastosPorTipo[tipo].sort((a, b) => new Date(b.fecha) - new Date(a.fecha)); 
-                    const totalTipo = gastosPorTipo[tipo].reduce((sum, g) => sum + g.monto, 0); 
-                    let tablaHTML = `<div style="margin-bottom: 25px; background:var(--input-bg); padding:15px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"><h4 style="font-size:16px; margin-bottom:15px; color:var(--accent-color); font-weight:800; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"><span>📂 ${tipo}</span><span style="color:var(--danger-color); background:var(--card-bg); padding:6px 12px; border-radius:8px; box-shadow:var(--shadow-sm);">Total: -$${totalTipo.toFixed(2)}</span></h4><div class="table-responsive-wrapper" style="margin-bottom:0;"><table class="excel-table" style="margin-bottom:0;"><thead><tr><th>Fecha</th><th>Descripción</th><th>Monto</th><th>Acción</th></tr></thead><tbody>`; 
+                    const totalTipo = gastosPorTipo[tipo].reduce((sum, g) => sum + (Number(g.monto) || 0), 0); 
+                    const totalColor = totalTipo > 0 ? 'var(--danger-color)' : (totalTipo < 0 ? 'var(--success-color)' : 'var(--text-secondary)');
+                    let tablaHTML = `<div style="margin-bottom: 25px; background:var(--input-bg); padding:15px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"><h4 style="font-size:16px; margin-bottom:15px; color:var(--accent-color); font-weight:800; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"><span>📂 ${tipo}</span><span style="color:${totalColor}; background:var(--card-bg); padding:6px 12px; border-radius:8px; box-shadow:var(--shadow-sm);">Total: ${fmtExpenseCell(totalTipo)}</span></h4><div class="table-responsive-wrapper" style="margin-bottom:0;"><table class="excel-table" style="margin-bottom:0;"><thead><tr><th>Fecha</th><th>Descripción</th><th>Monto</th><th>Acción</th></tr></thead><tbody>`; 
                     gastosPorTipo[tipo].forEach(g => { 
-                        tablaHTML += `<tr><td style="font-weight:700;">${new Date(g.fecha).toLocaleDateString()}</td><td style="font-weight:600;">${g.descripcion}</td><td style="color:var(--danger-color); font-weight:900;">-$${g.monto.toFixed(2)}</td><td><div style="display:flex; gap:8px; justify-content:center;"><button class="btn btn-secondary" style="padding:8px; font-size:12px; color:var(--accent-color);" onclick="openEditGasto(${g.id})" title="Editar"><i data-lucide="edit-3" size="16"></i></button><button class="btn btn-secondary" style="padding:8px; font-size:12px; color:var(--danger-color);" onclick="borrarGasto(${g.id})" title="Borrar"><i data-lucide="trash" size="16"></i></button></div></td></tr>`; 
+                        const montoG = Number(g.monto) || 0;
+                        const rowDateObj = (typeof parseSaleLocalDate === 'function' ? parseSaleLocalDate(g.fecha) : null) || new Date(g.fecha);
+                        const rowColor = montoG > 0 ? 'var(--danger-color)' : (montoG < 0 ? 'var(--success-color)' : 'var(--text-secondary)');
+                        tablaHTML += `<tr><td style="font-weight:700;">${rowDateObj.toLocaleDateString()}</td><td style="font-weight:600;">${g.descripcion}</td><td style="color:${rowColor}; font-weight:900;">${fmtExpenseCell(montoG)}</td><td><div style="display:flex; gap:8px; justify-content:center;"><button class="btn btn-secondary" style="padding:8px; font-size:12px; color:var(--accent-color);" onclick="openEditGasto(${g.id})" title="Editar"><i data-lucide="edit-3" size="16"></i></button><button class="btn btn-secondary" style="padding:8px; font-size:12px; color:var(--danger-color);" onclick="borrarGasto(${g.id})" title="Borrar"><i data-lucide="trash" size="16"></i></button></div></td></tr>`; 
                     }); 
                     tablaHTML += `</tbody></table></div></div>`; 
                     contenedorGastos.innerHTML += tablaHTML; 
@@ -17679,7 +17879,9 @@
             if (items.length === 0) {
                 contentEl.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-secondary); font-weight:700;">Sin movimientos registrados en este mes para este apartado.</div>`;
             } else {
-                const netSum = items.reduce((s, it) => s + (Number(it.monto) || 0), 0);
+                const netSumRaw = items.reduce((s, it) => s + (Number(it.monto) || 0), 0);
+                const netSum = Math.abs(netSumRaw) < 0.005 ? 0 : netSumRaw;
+                const netSumStr = netSum < 0 ? `-$${Math.abs(netSum).toFixed(2)}` : `$${netSum.toFixed(2)}`;
                 contentEl.innerHTML = items.map(it => {
                     const m = Number(it.monto) || 0;
                     const color = m >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
@@ -17691,7 +17893,7 @@
                 }).join('') + `
                 <div style="display:flex; justify-content:space-between; align-items:center; padding-top:14px; margin-top:4px; font-size:15px; font-weight:900;">
                     <span>Saldo Neto del Apartado</span>
-                    <span style="color:${netSum >= 0 ? 'var(--success-color)' : 'var(--danger-color)'}; font-variant-numeric:tabular-nums;">$${netSum.toFixed(2)}</span>
+                    <span style="color:${netSum >= 0 ? 'var(--success-color)' : 'var(--danger-color)'}; font-variant-numeric:tabular-nums;">${netSumStr}</span>
                 </div>`;
             }
             modal.classList.add('active');
