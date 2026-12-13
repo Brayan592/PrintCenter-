@@ -1,5 +1,5 @@
-// PRINTIX by PRINT CENTER V20.26.12.200 Service Worker
-const CACHE_NAME = 'printix-center-v20-26-12-200';
+// PRINTIX by PRINT CENTER V20.27.01.001 Service Worker
+const CACHE_NAME = 'printix-center-v20-27-01-001';
 const APP_SHELL_ASSETS = [
   '/',
   '/index.html',
