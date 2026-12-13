@@ -8,7 +8,7 @@ import * as webpush from 'web-push';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const APP_VERSION = 'PRINTIX by PRINT CENTER V20.27.01.001';
+const APP_VERSION = 'PRINTIX Adaptive Interface 2.0 · V20.27.01.100';
 
 const app = express();
 const PORT = process.env.PORT || 3000;

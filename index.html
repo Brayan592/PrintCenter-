@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>PRINTIX by PRINT CENTER V20.27.01.001</title>
-    <meta name="description" content="Plataforma punto de venta y gestión integral PRINTIX by PRINT CENTER V20.27.01.001: impresión, papelería, pedidos e inteligencia operativa.">
-    <meta property="og:title" content="PRINTIX by PRINT CENTER V20.27.01.001">
-    <meta property="og:description" content="Plataforma punto de venta y gestión integral PRINTIX by PRINT CENTER V20.27.01.001: impresión, papelería, pedidos e inteligencia operativa.">
+    <title>PRINTIX Adaptive Interface 2.0 · V20.27.01.100</title>
+    <meta name="description" content="Plataforma punto de venta y gestión integral PRINTIX Adaptive Interface 2.0 V20.27.01.100: impresión, papelería, pedidos, finanzas e inteligencia operativa.">
+    <meta property="og:title" content="PRINTIX Adaptive Interface 2.0 · V20.27.01.100">
+    <meta property="og:description" content="Plataforma punto de venta y gestión integral PRINTIX Adaptive Interface 2.0 V20.27.01.100: impresión, papelería, pedidos, finanzas e inteligencia operativa.">
     <meta name="theme-color" content="#F7F8FC">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -567,95 +567,218 @@
             }
         }
 
-        /* LAYOUT GENERAL EN CRISTAL — PRINTIX 2.0 */
+        /* LAYOUT GENERAL EN CRISTAL — PRINTIX 2.0 CRYSTAL GLASS */
         .app-layout { display: flex; flex: 1; height: 100dvh; overflow: hidden; }
-        .sidebar { display: none; width: var(--sidebar-width); background: var(--glass-bg); backdrop-filter: blur(28px) saturate(175%); -webkit-backdrop-filter: blur(28px) saturate(175%); border-right: 1px solid var(--border-color); box-shadow: 4px 0 24px rgba(32, 38, 56, 0.03), inset -1px 0 0 rgba(255,255,255,0.88); flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px 14px 16px; z-index: 100; position: fixed; top: 0; left: 0; height: 100dvh; }
+        .sidebar {
+            display: none;
+            width: var(--sidebar-width);
+            background: linear-gradient(168deg, rgba(255, 255, 255, 0.80) 0%, rgba(244, 248, 255, 0.66) 54%, rgba(234, 242, 255, 0.74) 100%);
+            backdrop-filter: blur(36px) saturate(210%);
+            -webkit-backdrop-filter: blur(36px) saturate(210%);
+            border-right: 1px solid rgba(255, 255, 255, 0.86);
+            box-shadow: 6px 0 32px rgba(16, 27, 51, 0.055), 1px 0 0 rgba(22, 119, 242, 0.08), inset -1px 0 0 rgba(255, 255, 255, 0.94), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 16px 12px 14px;
+            z-index: 100;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100dvh;
+            overflow: hidden;
+        }
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 14% 7%, rgba(22, 119, 242, 0.10), transparent 44%),
+                radial-gradient(circle at 86% 90%, rgba(56, 189, 248, 0.09), transparent 42%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, transparent 28%);
+        }
+        .sidebar > * { position: relative; z-index: 1; }
+        .sidebar svg { stroke-width: 2.1; }
         .sidebar-brand-trigger {
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            margin-bottom: 14px;
-            padding: 9px 11px;
-            border-radius: 18px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            box-shadow: var(--shadow-sm);
+            margin-bottom: 12px;
+            padding: 8px 10px;
+            border-radius: 17px;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(247, 250, 255, 0.62) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 4px 16px rgba(16, 27, 51, 0.045), 0 0 0 1px rgba(203, 213, 225, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.96);
             cursor: pointer;
             text-align: left;
-            transition: transform 0.2s var(--ease-fluid), border-color 0.2s ease, background 0.2s ease;
+            transition: transform 0.2s var(--ease-fluid), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
         .sidebar-brand-trigger:hover {
-            background: var(--surface-elevated);
-            border-color: rgba(22, 119, 242, 0.34);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(234, 241, 255, 0.78) 100%);
+            border-color: rgba(22, 119, 242, 0.36);
+            box-shadow: 0 8px 22px rgba(22, 119, 242, 0.10), 0 0 0 1px rgba(22, 119, 242, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.98);
             transform: translateY(-1px);
         }
         .sidebar-brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-        .sidebar-icon-wrap { background: #ffffff; border: 1px solid var(--border-color); width: 38px; height: 38px; border-radius: 12px; overflow: hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow: 0 5px 14px rgba(22, 119, 242, 0.14); }
+        .sidebar-icon-wrap { background: #ffffff; border: 1px solid rgba(22, 119, 242, 0.16); width: 36px; height: 36px; border-radius: 11px; overflow: hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow: 0 6px 14px rgba(22, 119, 242, 0.18), inset 0 1px 0 rgba(255,255,255,0.65); }
         .sidebar-icon-wrap svg { width: 100%; height: 100%; display: block; }
         .sidebar-brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.05; }
-        .sidebar-brand-main { font-family: var(--font-display); font-weight: 800; font-size: 19px; letter-spacing: -0.4px; color: var(--text-primary); white-space: nowrap; }
+        .sidebar-brand-main { font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: -0.45px; color: var(--text-primary); white-space: nowrap; }
         .sidebar-brand-main span { color: var(--accent-color); }
-        .sidebar-brand-sub { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; white-space: nowrap; }
+        .sidebar-brand-sub { font-size: 9.5px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; white-space: nowrap; }
         .sidebar-brand-chevron { color: var(--text-muted); flex-shrink: 0; transition: transform 0.25s var(--ease-fluid), color 0.2s ease; }
         .sidebar-brand-trigger[aria-expanded="false"] .sidebar-brand-chevron { transform: rotate(-90deg); }
         .sidebar-brand-trigger[aria-expanded="true"] .sidebar-brand-chevron { color: var(--accent-color); }
         .sidebar > div:first-child { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
-        .sidebar-menu { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 4px; padding-bottom: 10px; scrollbar-width: none; transition: opacity 0.24s var(--ease-fluid), transform 0.24s var(--ease-fluid), max-height 0.32s var(--ease-fluid); max-height: 100vh; opacity: 1; transform: translateY(0); }
-        .sidebar-menu.is-collapsed { max-height: 0; opacity: 0; transform: translateY(-8px); overflow: hidden; padding-bottom: 0; pointer-events: none; }
+        .sidebar-menu { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 4px 5px 10px; scrollbar-width: none; transition: opacity 0.24s var(--ease-fluid), transform 0.24s var(--ease-fluid), max-height 0.32s var(--ease-fluid); max-height: 100vh; opacity: 1; transform: translateY(0); }
+        .sidebar-menu.is-collapsed { max-height: 0; opacity: 0; transform: translateY(-8px); overflow: hidden; padding-top: 0; padding-bottom: 0; pointer-events: none; }
         .sidebar-menu::-webkit-scrollbar { display: none; }
-        .sidebar-menu button { width: 100%; padding: 9px 12px; border: 1px solid transparent; background: transparent; border-radius: 13px; color: var(--text-secondary); font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 11px; cursor: pointer; margin-bottom: 2px; transition: all 0.18s var(--ease-fluid); flex-shrink: 0; white-space: nowrap; min-height: 40px; }
-        .sidebar-menu button:hover { background: var(--accent-soft); border-color: rgba(22, 119, 242, 0.16); color: var(--accent-color); transform: translateX(2px); }
-        .sidebar-menu button.active { background: var(--accent-color); border-color: rgba(255, 255, 255, 0.22); color: #fff; box-shadow: 0 8px 20px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.28); transform: translateX(2px); }
+        .sidebar-menu button {
+            width: 100%;
+            padding: 5px 9px 5px 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            border-radius: 14px;
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-bottom: 3px;
+            transition: background 0.18s var(--ease-fluid), border-color 0.18s var(--ease-fluid), color 0.18s var(--ease-fluid), transform 0.18s var(--ease-fluid), box-shadow 0.2s var(--ease-fluid);
+            flex-shrink: 0;
+            white-space: nowrap;
+            min-height: 40px;
+            position: relative;
+        }
+        .sidebar-nav-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            box-shadow: 0 2px 6px rgba(16, 27, 51, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            color: var(--text-secondary);
+            transition: transform 0.2s var(--ease-fluid), background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .sidebar-nav-icon svg {
+            width: 16.5px;
+            height: 16.5px;
+            display: block;
+            flex-shrink: 0;
+            stroke-width: 2.1;
+        }
+        .sidebar-nav-label {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: left;
+            letter-spacing: -0.01em;
+        }
+        .sidebar-menu button[data-tab-id="dashboard"] .sidebar-nav-icon,
+        .sidebar-menu button[data-tab-id="ventas"] .sidebar-nav-icon,
+        .sidebar-menu button[data-tab-id="ai-tab"] .sidebar-nav-icon,
+        .sidebar-menu button[data-tab-id="ai-mostrador"] .sidebar-nav-icon { color: #1677F2; }
+        .sidebar-menu button[data-tab-id="pedidos"] .sidebar-nav-icon,
+        .sidebar-menu button[data-tab-id="pedidos-lista"] .sidebar-nav-icon,
+        .sidebar-menu button[data-tab-id="historial"] .sidebar-nav-icon { color: #4F46E5; }
+        .sidebar-menu button[data-tab-id="recursos"] .sidebar-nav-icon,
+        .sidebar-menu button[data-tab-id="reportes"] .sidebar-nav-icon { color: #059669; }
+        .sidebar-menu button[data-tab-id="inventario"] .sidebar-nav-icon { color: #D97706; }
+        .sidebar-menu button[data-tab-id="clientes"] .sidebar-nav-icon { color: #0284C7; }
+        .sidebar-menu button[data-tab-id="configuracion"] .sidebar-nav-icon { color: #475569; }
+
+        .sidebar-menu button:hover {
+            background: rgba(255, 255, 255, 0.72);
+            border-color: rgba(22, 119, 242, 0.18);
+            color: var(--text-primary);
+            box-shadow: 0 4px 14px rgba(16, 27, 51, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+            transform: translateX(2px);
+        }
+        .sidebar-menu button:hover .sidebar-nav-icon {
+            background: rgba(234, 241, 255, 0.95);
+            border-color: rgba(22, 119, 242, 0.25);
+            transform: scale(1.05);
+        }
+        .sidebar-menu button.active {
+            background: linear-gradient(135deg, #1677F2 0%, #2563EB 100%);
+            border-color: rgba(255, 255, 255, 0.34);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(22, 119, 242, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+            transform: translateX(0);
+        }
+        .sidebar-menu button.active .sidebar-nav-icon {
+            background: rgba(255, 255, 255, 0.22) !important;
+            border-color: rgba(255, 255, 255, 0.34) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+            color: #ffffff !important;
+            transform: none;
+        }
         .sidebar-menu button.active svg, .sidebar-menu button.active i { color: #ffffff !important; }
-        .sidebar-nav-group { margin-bottom: 10px; }
+        .sidebar-nav-group { margin-bottom: 8px; }
         .sidebar-group-header {
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 5px 10px 4px;
+            padding: 4px 10px 3px;
             border: none;
             background: transparent;
             color: var(--text-muted);
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 800;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.09em;
             text-transform: uppercase;
             cursor: pointer;
             margin-bottom: 3px;
             border-radius: 8px;
-            min-height: 28px;
+            min-height: 24px;
+            transition: color 0.16s ease, background 0.16s ease;
         }
-        .sidebar-group-header:hover { color: var(--text-primary); background: var(--input-bg); transform: none; }
+        .sidebar-group-header:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.56); transform: none; box-shadow: none; border-color: transparent; }
         .sidebar-group-chevron { transition: transform 0.2s var(--ease-fluid); opacity: 0.72; }
         .sidebar-nav-group.is-collapsed .sidebar-group-chevron { transform: rotate(-90deg); }
         .sidebar-group-items { display: flex; flex-direction: column; overflow: hidden; transition: max-height 0.26s var(--ease-fluid), opacity 0.22s ease; max-height: 500px; opacity: 1; }
         .sidebar-nav-group.is-collapsed .sidebar-group-items { max-height: 0; opacity: 0; pointer-events: none; }
         .sidebar-footer-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(244, 248, 255, 0.62) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
             border-radius: 18px;
-            padding: 12px;
+            padding: 10px 11px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            box-shadow: var(--shadow-sm);
+            gap: 8px;
+            box-shadow: 0 4px 18px rgba(16, 27, 51, 0.045), 0 0 0 1px rgba(203, 213, 225, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.96);
             flex-shrink: 0;
         }
         .sidebar-profile-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
         }
         .sidebar-profile-user { display: flex; align-items: center; gap: 9px; min-width: 0; }
         .sidebar-profile-avatar {
             width: 34px;
             height: 34px;
             border-radius: 11px;
-            background: var(--accent-soft);
+            background: linear-gradient(135deg, rgba(22, 119, 242, 0.14), rgba(59, 130, 246, 0.22));
             color: var(--accent-color);
             font-family: var(--font-display);
             font-weight: 800;
@@ -664,7 +787,30 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            border: 1px solid rgba(22, 119, 242, 0.2);
+            border: 1px solid rgba(22, 119, 242, 0.24);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+        }
+        .sidebar-logout-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(148, 163, 184, 0.26);
+            color: var(--text-secondary);
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+        }
+        .sidebar-logout-btn:hover {
+            background: rgba(220, 38, 38, 0.10);
+            border-color: rgba(220, 38, 38, 0.28);
+            color: var(--danger-color);
+            transform: translateY(-1px);
         }
         .sidebar-sync-pill {
             width: 100%;
@@ -672,20 +818,23 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 8px 10px;
+            padding: 7px 10px;
             border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--input-bg);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            background: rgba(255, 255, 255, 0.64);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
             color: var(--text-secondary);
             font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
-            transition: border-color 0.18s ease, background 0.18s ease;
+            transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.16s ease;
         }
-        .sidebar-sync-pill:hover { border-color: var(--accent-color); color: var(--text-primary); }
-        .sidebar-sync-pill.synced { background: rgba(22, 163, 74, 0.08); border-color: rgba(22, 163, 74, 0.24); color: var(--success-color); }
+        .sidebar-sync-pill:hover { border-color: rgba(22, 119, 242, 0.34); background: rgba(255, 255, 255, 0.88); color: var(--text-primary); }
+        .sidebar-sync-pill.synced { background: rgba(22, 163, 74, 0.11); border-color: rgba(22, 163, 74, 0.28); color: var(--success-color); }
         .sidebar-sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
         .sidebar-sync-pill.synced .sidebar-sync-dot { background: var(--success-color); box-shadow: 0 0 8px rgba(22, 163, 74, 0.65); }
+        .sidebar-sync-device-icon { flex-shrink: 0; opacity: 0.82; display: inline-flex; align-items: center; justify-content: center; }
+        .sidebar-sync-device-icon svg { width: 14px; height: 14px; }
 
         /* DESPLEGABLE DE PESTAÑAS DESDE PRINTIX by PRINT CENTER EN EL ENCABEZADO */
         .header-brand-tabs-wrap { position: relative; display: flex; align-items: center; }
@@ -1567,7 +1716,7 @@
         /* AUTO-AJUSTE PARA TABLETS (768px - 1024px) */
         @media (min-width: 768px) and (max-width: 1024px) {
             body { overflow: hidden; height: 100dvh; }
-            .sidebar { display: flex; transform: none; height: 100dvh; z-index: 20; position: static; width: 224px !important; }
+            .sidebar { display: flex; transform: none; height: 100dvh; z-index: 20; position: relative; flex-shrink: 0; width: 232px; }
             .mobile-menu-btn { display: none !important; }
             .tab-bar { display: none !important; }
             .main-content { padding-bottom: 0; height: 100dvh; overflow-y: auto; }
@@ -1582,7 +1731,7 @@
         /* PANTALLAS GRANDES Y ESCRITORIO (> 1024px) */
         @media (min-width: 1025px) {
             body { overflow: hidden; height: 100dvh; }
-            .sidebar { display: flex; transform: none; height: 100dvh; z-index: 20; position: static; }
+            .sidebar { display: flex; transform: none; height: 100dvh; z-index: 20; position: relative; flex-shrink: 0; }
             .mobile-menu-btn { display: none !important; }
             .tab-bar { display: none !important; }
             .main-content { padding-bottom: 0; height: 100dvh; overflow-y: auto; }
@@ -6444,7 +6593,20 @@
         }
 
         /* DARK MODE SUPERFICIES Y CONTRASTE */
-        body.theme-dark .sidebar,
+        body.theme-dark .sidebar {
+            background: linear-gradient(168deg, rgba(17, 26, 46, 0.78) 0%, rgba(11, 18, 34, 0.68) 54%, rgba(15, 23, 42, 0.80) 100%);
+            backdrop-filter: blur(36px) saturate(190%);
+            -webkit-backdrop-filter: blur(36px) saturate(190%);
+            color: var(--text-primary);
+            border-right-color: rgba(255, 255, 255, 0.11);
+            box-shadow: 8px 0 36px rgba(2, 6, 23, 0.54), inset -1px 0 0 rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+        }
+        body.theme-dark .sidebar::before {
+            background:
+                radial-gradient(circle at 16% 8%, rgba(59, 130, 246, 0.16), transparent 45%),
+                radial-gradient(circle at 84% 90%, rgba(30, 64, 175, 0.14), transparent 42%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 28%);
+        }
         body.theme-dark header,
         body.theme-dark .tab-bar,
         body.theme-dark .brand-tabs-popover,
@@ -6455,6 +6617,71 @@
             border-color: var(--border-color);
         }
         body.theme-dark .sidebar-brand-trigger,
+        body.theme-dark .sidebar-footer-card,
+        body.theme-dark .sidebar-rail-toggle,
+        body.theme-dark .sidebar-logout-btn {
+            background: linear-gradient(155deg, rgba(30, 41, 59, 0.64) 0%, rgba(15, 23, 42, 0.54) 100%);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.11);
+            box-shadow: 0 6px 20px rgba(2, 6, 23, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        body.theme-dark .sidebar-brand-trigger:hover,
+        body.theme-dark .sidebar-rail-toggle:hover {
+            background: linear-gradient(155deg, rgba(37, 52, 77, 0.78) 0%, rgba(30, 41, 59, 0.68) 100%);
+            border-color: rgba(96, 165, 250, 0.38);
+            color: #93c5fd;
+        }
+        body.theme-dark .sidebar-logout-btn:hover {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(248, 113, 113, 0.35);
+            color: #fca5a5;
+        }
+        body.theme-dark .sidebar-nav-icon {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.10);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        }
+        body.theme-dark .sidebar-menu button[data-tab-id="dashboard"] .sidebar-nav-icon,
+        body.theme-dark .sidebar-menu button[data-tab-id="ventas"] .sidebar-nav-icon,
+        body.theme-dark .sidebar-menu button[data-tab-id="ai-tab"] .sidebar-nav-icon,
+        body.theme-dark .sidebar-menu button[data-tab-id="ai-mostrador"] .sidebar-nav-icon { color: #60A5FA; }
+        body.theme-dark .sidebar-menu button[data-tab-id="pedidos"] .sidebar-nav-icon,
+        body.theme-dark .sidebar-menu button[data-tab-id="pedidos-lista"] .sidebar-nav-icon,
+        body.theme-dark .sidebar-menu button[data-tab-id="historial"] .sidebar-nav-icon { color: #818CF8; }
+        body.theme-dark .sidebar-menu button[data-tab-id="recursos"] .sidebar-nav-icon,
+        body.theme-dark .sidebar-menu button[data-tab-id="reportes"] .sidebar-nav-icon { color: #34D399; }
+        body.theme-dark .sidebar-menu button[data-tab-id="inventario"] .sidebar-nav-icon { color: #FBBF24; }
+        body.theme-dark .sidebar-menu button[data-tab-id="clientes"] .sidebar-nav-icon { color: #38BDF8; }
+        body.theme-dark .sidebar-menu button[data-tab-id="configuracion"] .sidebar-nav-icon { color: #CBD5E1; }
+        body.theme-dark .sidebar-menu button:hover {
+            background: rgba(59, 130, 246, 0.14);
+            border-color: rgba(96, 165, 250, 0.24);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(2, 6, 23, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        body.theme-dark .sidebar-menu button:hover .sidebar-nav-icon {
+            background: rgba(59, 130, 246, 0.22);
+            border-color: rgba(96, 165, 250, 0.34);
+        }
+        body.theme-dark .sidebar-menu button.active {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            border-color: rgba(147, 197, 253, 0.34);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+        body.theme-dark .sidebar-group-header:hover { background: rgba(255, 255, 255, 0.06); color: #f8fafc; }
+        body.theme-dark .sidebar-sync-pill {
+            background: rgba(15, 23, 42, 0.56);
+            border-color: rgba(255, 255, 255, 0.11);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        body.theme-dark .sidebar-sync-pill:hover {
+            background: rgba(30, 41, 59, 0.80);
+            border-color: rgba(96, 165, 250, 0.36);
+        }
+        body.theme-dark .sidebar-sync-pill.synced {
+            background: rgba(34, 197, 94, 0.14);
+            border-color: rgba(34, 197, 94, 0.30);
+        }
         body.theme-dark .header-brand-tabs-btn,
         body.theme-dark .btn-secondary,
         body.theme-dark .brand-tab-link,
@@ -6700,6 +6927,685 @@
             #ticket-modal .ios-modal { box-shadow: none !important; border: none !important; max-height: none !important; width: 320px !important; }
             #ticket-modal .no-print { display: none !important; }
         }
+
+        /* =========================================================
+           PRINTIX ADAPTIVE INTERFACE 2.0 — V20.27.01.100
+           SISTEMA GLOBAL DE ESPACIO, NAVEGACIÓN Y DIVULGACIÓN PROGRESIVA
+        ========================================================= */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body, .app-layout, .main-content, .container, .tab-content {
+            max-width: 100%;
+            min-width: 0;
+        }
+        .main-content { flex: 1 1 0%; min-width: 0; }
+        .glass-panel, .kpi-dash-card, .bento-box, .finanzas-bank-hero, .finanzas-apartado-card, .chart-container-box, .orders-ops-kpi-card {
+            min-width: 0;
+        }
+
+        /* Compactación elegante global (menos padding muerto, mayor densidad visual limpia) */
+        .container { padding: clamp(12px, 2vw, 22px); }
+        #main-scroll-area:not(.in-printcenter-ia) > .container {
+            padding-top: max(62px, calc(env(safe-area-inset-top, 0px) + 56px));
+        }
+        .glass-panel {
+            padding: clamp(14px, 2vw, 22px);
+            margin-bottom: 18px;
+        }
+
+        /* 1. BARRA LATERAL COMPACTA Y CONTRAÍBLE EN COMPUTADORA Y TABLET */
+        .sidebar {
+            transition: width 0.28s var(--ease-fluid), padding 0.26s var(--ease-fluid);
+        }
+        .sidebar-top-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .sidebar-top-row .sidebar-brand-trigger {
+            margin-bottom: 0;
+            flex: 1;
+            min-width: 0;
+        }
+        .sidebar-rail-toggle {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(244, 248, 255, 0.62) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(16, 27, 51, 0.045), 0 0 0 1px rgba(203, 213, 225, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .sidebar-rail-toggle svg { width: 16px; height: 16px; }
+        .sidebar-rail-toggle:hover {
+            background: rgba(234, 241, 255, 0.95);
+            color: var(--accent-color);
+            border-color: rgba(22, 119, 242, 0.34);
+            transform: translateY(-1px);
+        }
+        #sidebar-rail-tooltip {
+            position: fixed;
+            z-index: 99999;
+            pointer-events: none;
+            background: rgba(16, 27, 51, 0.90);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(16, 27, 51, 0.28);
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(-4px);
+            transition: opacity 0.14s ease, transform 0.14s ease;
+        }
+        #sidebar-rail-tooltip.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        body.theme-dark #sidebar-rail-tooltip {
+            background: rgba(37, 99, 235, 0.92);
+            border-color: rgba(147, 197, 253, 0.32);
+            color: #ffffff;
+        }
+
+        @media (min-width: 768px) {
+            body.sidebar-is-rail .sidebar {
+                width: 84px !important;
+                padding: 14px 10px 12px !important;
+            }
+            body.sidebar-is-rail .sidebar-top-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 10px;
+            }
+            body.sidebar-is-rail .sidebar-brand-trigger {
+                width: 48px;
+                height: 48px;
+                padding: 5px;
+                justify-content: center;
+                border-radius: 15px;
+            }
+            body.sidebar-is-rail .sidebar-rail-toggle {
+                width: 44px;
+                height: 30px;
+                border-radius: 10px;
+            }
+            body.sidebar-is-rail .sidebar-brand-text,
+            body.sidebar-is-rail .sidebar-brand-chevron,
+            body.sidebar-is-rail .sidebar-group-header span,
+            body.sidebar-is-rail .sidebar-group-chevron,
+            body.sidebar-is-rail .sidebar-nav-label,
+            body.sidebar-is-rail .sidebar-profile-user > div:not(.sidebar-profile-avatar),
+            body.sidebar-is-rail #sidebar-sync-status,
+            body.sidebar-is-rail #app-version-label,
+            body.sidebar-is-rail #pwa-install-btn span {
+                display: none !important;
+            }
+            body.sidebar-is-rail .sidebar-group-header {
+                justify-content: center;
+                padding: 4px 0;
+                min-height: 12px;
+                margin-bottom: 4px;
+            }
+            body.sidebar-is-rail .sidebar-group-header::before {
+                content: '';
+                display: block;
+                width: 26px;
+                height: 1px;
+                background: rgba(148, 163, 184, 0.32);
+            }
+            body.sidebar-is-rail .sidebar-menu {
+                padding: 4px 2px 10px;
+            }
+            body.sidebar-is-rail .sidebar-menu button {
+                width: 48px;
+                height: 46px;
+                min-height: 46px;
+                margin: 0 auto 5px;
+                justify-content: center;
+                padding: 0;
+                gap: 0;
+                border-radius: 15px;
+                position: relative;
+            }
+            body.sidebar-is-rail .sidebar-menu button:hover {
+                transform: scale(1.04);
+            }
+            body.sidebar-is-rail .sidebar-menu button.active {
+                transform: none;
+            }
+            body.sidebar-is-rail .sidebar-nav-icon {
+                width: 34px;
+                height: 34px;
+                border-radius: 11px;
+            }
+            body.sidebar-is-rail .sidebar-nav-icon svg {
+                width: 17.5px;
+                height: 17.5px;
+            }
+            body.sidebar-is-rail .sidebar-menu button.is-fav::after {
+                content: '★';
+                position: absolute;
+                top: 3px;
+                right: 4px;
+                font-size: 8px;
+                line-height: 1;
+                margin: 0;
+            }
+            body.sidebar-is-rail .sidebar-footer-card {
+                padding: 9px 7px;
+                gap: 7px;
+                align-items: center;
+                width: 100%;
+                border-radius: 17px;
+            }
+            body.sidebar-is-rail .sidebar-profile-row {
+                flex-direction: column;
+                gap: 7px;
+            }
+            body.sidebar-is-rail .sidebar-logout-btn {
+                width: 44px;
+                height: 36px;
+                border-radius: 11px;
+            }
+            body.sidebar-is-rail .sidebar-sync-pill {
+                justify-content: center;
+                padding: 0;
+                width: 44px;
+                height: 36px;
+                border-radius: 11px;
+                position: relative;
+            }
+            body.sidebar-is-rail .sidebar-sync-pill > span:first-child {
+                position: absolute;
+                top: 5px;
+                right: 5px;
+                gap: 0 !important;
+            }
+            body.sidebar-is-rail .sidebar-sync-dot {
+                width: 7px;
+                height: 7px;
+            }
+            body.sidebar-is-rail .sidebar-sync-device-icon svg {
+                width: 16px;
+                height: 16px;
+            }
+            body.sidebar-is-rail #pwa-install-btn {
+                padding: 0 !important;
+                width: 44px !important;
+                height: 36px;
+                min-height: 36px;
+                border-radius: 11px;
+                justify-content: center;
+            }
+            body.sidebar-is-rail #dynamic-island-shell {
+                left: calc(50% + 42px) !important;
+                max-width: calc(100vw - 116px) !important;
+            }
+        }
+        @media (min-width: 768px) and (max-width: 1024px) {
+            body:not(.sidebar-is-rail) #dynamic-island-shell {
+                left: calc(50% + 112px);
+                max-width: calc(100vw - 250px);
+            }
+        }
+        @media (min-width: 1025px) {
+            body:not(.sidebar-is-rail) #dynamic-island-shell {
+                left: calc(50% + 132px);
+                max-width: calc(100vw - 300px);
+            }
+        }
+
+        /* 2. MÓVIL: NAVEGACIÓN INFERIOR COMPACTA DE 4 ACCESOS + PANEL "MÁS" */
+        @media (max-width: 767px) {
+            .sidebar,
+            #sidebar-backdrop {
+                display: none !important;
+            }
+            #mobile-bottom-bar.tab-bar {
+                display: flex !important;
+                bottom: max(8px, env(safe-area-inset-bottom, 8px));
+                width: min(440px, calc(100% - 16px));
+                padding: 5px 7px;
+                border-radius: 22px;
+                gap: 4px;
+            }
+            #mobile-bottom-bar .tab-item {
+                min-height: 46px;
+                padding: 6px 4px;
+                border-radius: 16px;
+                font-size: 10.5px;
+                gap: 3px;
+            }
+            .main-content {
+                padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+            }
+            .cart-pill-floating {
+                bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+                right: 12px;
+                padding: 10px 16px;
+            }
+        }
+
+        .mobile-more-modal {
+            max-width: 540px !important;
+            padding: 18px 16px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+        .mobile-more-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 16px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 14px;
+        }
+        .mobile-more-actions-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .mobile-more-section-title {
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin: 10px 4px 6px;
+        }
+        .mobile-more-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+        @media (max-width: 390px) {
+            .mobile-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        .mobile-more-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 8px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+        }
+        .mobile-more-tile:active { transform: scale(0.96); }
+        .mobile-more-tile.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 16px var(--accent-glow);
+        }
+        .mobile-more-tile.active i,
+        .mobile-more-tile.active svg { color: #ffffff !important; }
+        .mobile-more-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        /* 3. SISTEMA DE CONTENIDO INTELIGENTE (NIVELES 1 / 2 / 3) */
+        .ptx-disclosure-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .ptx-disclosure-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.16s ease;
+        }
+        .ptx-disclosure-trigger:hover { background: var(--input-bg); }
+        .ptx-disclosure-chevron {
+            color: var(--text-secondary);
+            transition: transform 0.22s var(--ease-fluid);
+            flex-shrink: 0;
+        }
+        .ptx-disclosure-card.is-open .ptx-disclosure-chevron {
+            transform: rotate(180deg);
+            color: var(--accent-color);
+        }
+        .ptx-disclosure-body {
+            display: none;
+            padding: 0 16px 16px;
+        }
+        .ptx-disclosure-card.is-open .ptx-disclosure-body {
+            display: block;
+            animation: fadeInSmooth 0.2s var(--ease-fluid);
+        }
+
+        /* Filtros colapsables bajo demanda */
+        .ptx-filter-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 13px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+        }
+        .ptx-filter-toggle-btn.is-open {
+            background: var(--accent-soft);
+            color: var(--accent-color);
+            border-color: rgba(22, 119, 242, 0.32);
+        }
+        .ptx-filter-drawer {
+            display: none;
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+        }
+        .ptx-filter-drawer.is-open {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            animation: fadeInSmooth 0.18s var(--ease-fluid);
+        }
+
+        /* Botón Ampliar Gráfica */
+        .chart-expand-trigger {
+            padding: 5px 9px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            text-transform: none;
+            white-space: nowrap;
+        }
+        .chart-expand-trigger:hover { color: var(--accent-color); border-color: var(--accent-color); }
+
+        /* 4. MEJORAS POR MÓDULO (INICIO, KANBAN MÓVIL, PEDIDOS, FINANZAS, MÉTRICAS, CLIENTES, IA) */
+        /* Kanban Mobile Single-Column Switcher */
+        .kb-mobile-switcher {
+            display: none;
+            gap: 6px;
+            padding: 5px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .kb-mobile-switcher::-webkit-scrollbar { display: none; }
+        .kb-mobile-col-btn {
+            flex: 1 0 auto;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .kb-mobile-col-btn.active {
+            background: var(--surface-elevated);
+            color: var(--accent-color);
+            box-shadow: var(--shadow-sm);
+        }
+        @media (max-width: 767px) {
+            .kb-mobile-switcher { display: flex; }
+            .kanban-container {
+                display: block !important;
+                overflow-x: visible !important;
+                padding-bottom: 10px;
+            }
+            .kanban-col {
+                display: none !important;
+                width: 100% !important;
+                flex: none !important;
+                min-height: 48dvh;
+            }
+            .kanban-col.kb-mobile-active {
+                display: flex !important;
+            }
+        }
+
+        /* Pedidos: filas compactas -> tarjetas estructuradas en celular */
+        @media (max-width: 767px) {
+            .orders-ops-kpis {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+            .orders-ops-kpi-card { padding: 11px 12px; border-radius: 13px; }
+            .orders-ops-kpi-val { font-size: 18px; }
+            #pedidos-lista .table-responsive-wrapper {
+                border: none;
+                background: transparent;
+                box-shadow: none;
+                overflow-x: visible;
+            }
+            #pedidos-lista .orders-ops-table thead { display: none; }
+            #pedidos-lista .orders-ops-table,
+            #pedidos-lista .orders-ops-table tbody { display: flex; flex-direction: column; gap: 10px; }
+            #pedidos-lista .orders-ops-table tr {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 6px 10px;
+                background: var(--card-bg);
+                border: 1px solid var(--border-color);
+                border-radius: 16px;
+                padding: 12px 14px;
+                box-shadow: var(--shadow-sm);
+            }
+            #pedidos-lista .orders-ops-table td {
+                border: none;
+                padding: 0;
+                font-size: 12.5px;
+                max-width: 100% !important;
+            }
+            #pedidos-lista .orders-ops-table td[colspan] {
+                grid-column: 1 / -1;
+                text-align: center !important;
+                padding: 18px !important;
+            }
+            #pedidos-lista .orders-ops-table td:nth-child(1) { grid-column: 1; font-size: 13px; }
+            #pedidos-lista .orders-ops-table td:nth-child(7) { grid-column: 2; justify-self: end; }
+            #pedidos-lista .orders-ops-table td:nth-child(2) { grid-column: 1 / -1; font-size: 14.5px; }
+            #pedidos-lista .orders-ops-table td:nth-child(3),
+            #pedidos-lista .orders-ops-table td:nth-child(4) { grid-column: 1 / -1; }
+            #pedidos-lista .orders-ops-table td:nth-child(5) { grid-column: 1; align-self: center; font-size: 15px; }
+            #pedidos-lista .orders-ops-table td:nth-child(6) { grid-column: 2; justify-self: end; align-self: center; }
+            #pedidos-lista .orders-ops-table td:nth-child(8) {
+                grid-column: 1 / -1;
+                margin-top: 6px;
+                padding-top: 8px;
+                border-top: 1px solid var(--border-color);
+                text-align: left !important;
+            }
+        }
+
+        /* Finanzas subtabs organizadas por niveles */
+        .finanzas-subpane { display: none; }
+        .finanzas-subpane.active { display: block; animation: fadeInSmooth 0.22s var(--ease-fluid); }
+        .finanzas-bank-hero { padding: clamp(16px, 2.2vw, 22px); margin-bottom: 16px; }
+        .finanzas-bank-metrics { gap: 10px; margin-top: 14px; }
+        .finanzas-bank-metric-box { padding: 12px 14px; }
+        @media (max-width: 767px) {
+            .finanzas-bank-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .finanzas-apartados-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        }
+        @media (max-width: 400px) {
+            .finanzas-apartados-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Métricas inner sub-pills & compact bento */
+        .rep-comercial-pills {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .rep-section-pill {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .rep-section-pill.active {
+            background: var(--accent-soft);
+            color: var(--accent-color);
+            border-color: rgba(22, 119, 242, 0.3);
+        }
+        .rep-com-panel.is-hidden { display: none; }
+        @media (max-width: 767px) {
+            .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+            .bento-large { grid-column: span 2; }
+            .bento-box { padding: 14px; border-radius: 16px; }
+            .bento-value { font-size: clamp(22px, 6vw, 30px); }
+            .chart-grid-2 { grid-template-columns: 1fr !important; gap: 14px; }
+            .summary-strip-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        }
+
+        /* Clientes: sub-pestañas de detalle + flujo limpio en móvil */
+        .client-detail-tabs {
+            display: flex;
+            gap: 6px;
+            background: var(--input-bg);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            width: 100%;
+            margin-bottom: 14px;
+        }
+        .client-detail-tab-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 8px 10px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .client-detail-tab-btn.active {
+            background: var(--surface-elevated);
+            color: var(--accent-color);
+            box-shadow: var(--shadow-sm);
+        }
+        .client-detail-subpane { display: none; width: 100%; }
+        .client-detail-subpane.active { display: block; animation: fadeInSmooth 0.18s ease; }
+
+        /* PRINTIX IA Mobile Quick Tools Bar */
+        .ia2-mobile-tools-strip {
+            display: none;
+            gap: 6px;
+            padding: 6px 12px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--surface-elevated);
+            flex-shrink: 0;
+        }
+        .ia2-mobile-tools-strip::-webkit-scrollbar { display: none; }
+        .ia2-mobile-tool-pill {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        @media (max-width: 767px) {
+            .ia2-mobile-tools-strip { display: flex; }
+            .ia2-topbar-controls .tts-voice-select { max-width: 130px; }
+            #ai-mostrador .ai-header { padding: 14px 16px; gap: 10px; }
+            #ai-mostrador .ai-header h2 { font-size: 19px !important; }
+            #ai-mostrador .ai-header-controls { width: 100%; justify-content: flex-start; gap: 6px; }
+            #ai-mostrador .ai-mostrador-quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 12px; }
+        }
+
+        /* Dashboard compact grid refinements across breakpoints */
+        @media (min-width: 768px) and (max-width: 1200px) {
+            .dash-goals-pair-grid { grid-template-columns: 1fr !important; }
+            .dash-mid-layout { grid-template-columns: 1fr !important; }
+        }
+        @media (max-width: 767px) {
+            .dash-command-hero { padding: 14px 16px !important; margin-bottom: 14px !important; }
+            .dash-goals-pair-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+            .dash-mid-layout { grid-template-columns: 1fr !important; gap: 14px !important; }
+            .dash-quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+            .dash-qa-btn { padding: 14px 10px !important; font-size: 13px !important; }
+        }
     </style>
 </head>
 <body>
@@ -6905,36 +7811,41 @@
         <!-- BARRA LATERAL -->
         <div class="sidebar">
             <div>
-                <button type="button" class="sidebar-brand-trigger" id="sidebar-brand-toggle" onclick="toggleSidebarTabsAccordion()" aria-expanded="true" aria-controls="sidebar-menu-collapse" title="Desplegar u ocultar pestañas">
-                    <div class="sidebar-brand-left">
-                        <div class="sidebar-icon-wrap" aria-hidden="true">
-                            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="ptxLogoSide" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#101B33"/>
-                                        <stop offset="100%" stop-color="#1677F2"/>
-                                    </linearGradient>
-                                </defs>
-                                <rect width="48" height="48" rx="13" fill="url(#ptxLogoSide)"/>
-                                <path d="M13 13h14c6.1 0 10 3.5 10 9s-3.9 9-10 9h-6.5v6.5H13V13zm7.5 6v6H26c2.6 0 4.2-1.2 4.2-3s-1.6-3-4.2-3h-5.5z" fill="#ffffff"/>
-                                <rect x="27" y="31" width="9" height="6.5" rx="2.2" fill="#EAF1FF"/>
-                            </svg>
+                <div class="sidebar-top-row">
+                    <button type="button" class="sidebar-brand-trigger" id="sidebar-brand-toggle" onclick="toggleSidebarTabsAccordion()" aria-expanded="true" aria-controls="sidebar-menu-collapse" data-tip="Expandir barra / Ocultar pestañas" title="Desplegar u ocultar pestañas">
+                        <div class="sidebar-brand-left">
+                            <div class="sidebar-icon-wrap" aria-hidden="true">
+                                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="ptxLogoSide" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#101B33"/>
+                                            <stop offset="100%" stop-color="#1677F2"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="48" height="48" rx="13" fill="url(#ptxLogoSide)"/>
+                                    <path d="M13 13h14c6.1 0 10 3.5 10 9s-3.9 9-10 9h-6.5v6.5H13V13zm7.5 6v6H26c2.6 0 4.2-1.2 4.2-3s-1.6-3-4.2-3h-5.5z" fill="#ffffff"/>
+                                    <rect x="27" y="31" width="9" height="6.5" rx="2.2" fill="#EAF1FF"/>
+                                </svg>
+                            </div>
+                            <div class="sidebar-brand-text">
+                                <span class="sidebar-brand-main">PRINT<span>IX</span></span>
+                                <span class="sidebar-brand-sub">by PRINT CENTER</span>
+                            </div>
                         </div>
-                        <div class="sidebar-brand-text">
-                            <span class="sidebar-brand-main">PRINT<span>IX</span></span>
-                            <span class="sidebar-brand-sub">by PRINT CENTER</span>
-                        </div>
-                    </div>
-                    <i data-lucide="chevron-down" size="18" class="sidebar-brand-chevron"></i>
-                </button>
+                        <i data-lucide="chevron-down" size="17" class="sidebar-brand-chevron"></i>
+                    </button>
+                    <button type="button" class="sidebar-rail-toggle" id="sidebar-rail-toggle-btn" onclick="toggleDesktopSidebarRail()" aria-pressed="false" data-tip="Contraer o expandir barra" title="Contraer o expandir barra lateral">
+                        <i data-lucide="panel-left-close" size="16" id="sidebar-rail-toggle-icon"></i>
+                    </button>
+                </div>
                 <div class="sidebar-menu" id="sidebar-menu-collapse">
                     <div class="sidebar-nav-group">
                         <button type="button" class="sidebar-group-header" onclick="toggleNavGroup(this)" aria-expanded="true">
                             <span>Principal</span><i data-lucide="chevron-down" size="13" class="sidebar-group-chevron"></i>
                         </button>
                         <div class="sidebar-group-items">
-                            <button class="active" data-tab-id="dashboard" onclick="switchTab('dashboard', this)"><i data-lucide="layout-dashboard" size="18"></i> Inicio</button>
-                            <button data-tab-id="ventas" onclick="switchTab('ventas', this)"><i data-lucide="shopping-cart" size="18"></i> Ventas</button>
+                            <button class="active" data-tab-id="dashboard" data-tip="Inicio" onclick="switchTab('dashboard', this)"><span class="sidebar-nav-icon"><i data-lucide="layout-dashboard" size="17"></i></span><span class="sidebar-nav-label">Inicio</span></button>
+                            <button data-tab-id="ventas" data-tip="Ventas" onclick="switchTab('ventas', this)"><span class="sidebar-nav-icon"><i data-lucide="shopping-cart" size="17"></i></span><span class="sidebar-nav-label">Ventas</span></button>
                         </div>
                     </div>
                     <div class="sidebar-nav-group">
@@ -6942,9 +7853,9 @@
                             <span>Operaciones</span><i data-lucide="chevron-down" size="13" class="sidebar-group-chevron"></i>
                         </button>
                         <div class="sidebar-group-items">
-                            <button data-tab-id="pedidos" onclick="switchTab('pedidos', this)"><i data-lucide="columns" size="18"></i> Kanban</button>
-                            <button data-tab-id="pedidos-lista" onclick="switchTab('pedidos-lista', this)"><i data-lucide="clipboard-list" size="18"></i> Pedidos</button>
-                            <button data-tab-id="historial" onclick="switchTab('historial', this)"><i data-lucide="clock" size="18"></i> Historial</button>
+                            <button data-tab-id="pedidos" data-tip="Kanban" onclick="switchTab('pedidos', this)"><span class="sidebar-nav-icon"><i data-lucide="columns" size="17"></i></span><span class="sidebar-nav-label">Kanban</span></button>
+                            <button data-tab-id="pedidos-lista" data-tip="Pedidos" onclick="switchTab('pedidos-lista', this)"><span class="sidebar-nav-icon"><i data-lucide="clipboard-list" size="17"></i></span><span class="sidebar-nav-label">Pedidos</span></button>
+                            <button data-tab-id="historial" data-tip="Historial" onclick="switchTab('historial', this)"><span class="sidebar-nav-icon"><i data-lucide="clock" size="17"></i></span><span class="sidebar-nav-label">Historial</span></button>
                         </div>
                     </div>
                     <div class="sidebar-nav-group">
@@ -6952,10 +7863,10 @@
                             <span>Negocio</span><i data-lucide="chevron-down" size="13" class="sidebar-group-chevron"></i>
                         </button>
                         <div class="sidebar-group-items">
-                            <button class="admin-only" data-tab-id="recursos" onclick="switchTab('recursos', this)"><i data-lucide="landmark" size="18"></i> Finanzas</button>
-                            <button class="admin-only" data-tab-id="reportes" onclick="switchTab('reportes', this)"><i data-lucide="bar-chart-3" size="18"></i> Métricas</button>
-                            <button data-tab-id="inventario" onclick="switchTab('inventario', this)"><i data-lucide="package" size="18"></i> Inventario</button>
-                            <button data-tab-id="clientes" onclick="switchTab('clientes', this)"><i data-lucide="users" size="18"></i> Clientes</button>
+                            <button class="admin-only" data-tab-id="recursos" data-tip="Finanzas" onclick="switchTab('recursos', this)"><span class="sidebar-nav-icon"><i data-lucide="landmark" size="17"></i></span><span class="sidebar-nav-label">Finanzas</span></button>
+                            <button class="admin-only" data-tab-id="reportes" data-tip="Métricas" onclick="switchTab('reportes', this)"><span class="sidebar-nav-icon"><i data-lucide="bar-chart-3" size="17"></i></span><span class="sidebar-nav-label">Métricas</span></button>
+                            <button data-tab-id="inventario" data-tip="Inventario" onclick="switchTab('inventario', this)"><span class="sidebar-nav-icon"><i data-lucide="package" size="17"></i></span><span class="sidebar-nav-label">Inventario</span></button>
+                            <button data-tab-id="clientes" data-tip="Clientes" onclick="switchTab('clientes', this)"><span class="sidebar-nav-icon"><i data-lucide="users" size="17"></i></span><span class="sidebar-nav-label">Clientes</span></button>
                         </div>
                     </div>
                     <div class="sidebar-nav-group">
@@ -6963,8 +7874,8 @@
                             <span>Inteligencia</span><i data-lucide="chevron-down" size="13" class="sidebar-group-chevron"></i>
                         </button>
                         <div class="sidebar-group-items">
-                            <button class="admin-only" data-tab-id="ai-tab" onclick="switchTab('ai-tab', this)"><i data-lucide="brain" size="18" style="color:var(--accent-color);"></i> PRINTIX IA</button>
-                            <button class="empleado-only-flex" data-tab-id="ai-mostrador" onclick="switchTab('ai-mostrador', this)"><i data-lucide="sparkles" size="18" style="color:var(--accent-color);"></i> Assistant</button>
+                            <button class="admin-only" data-tab-id="ai-tab" data-tip="PRINTIX IA" onclick="switchTab('ai-tab', this)"><span class="sidebar-nav-icon"><i data-lucide="brain" size="17"></i></span><span class="sidebar-nav-label">PRINTIX IA</span></button>
+                            <button class="empleado-only-flex" data-tab-id="ai-mostrador" data-tip="Assistant" onclick="switchTab('ai-mostrador', this)"><span class="sidebar-nav-icon"><i data-lucide="sparkles" size="17"></i></span><span class="sidebar-nav-label">Assistant</span></button>
                         </div>
                     </div>
                     <div class="sidebar-nav-group">
@@ -6972,7 +7883,7 @@
                             <span>Sistema</span><i data-lucide="chevron-down" size="13" class="sidebar-group-chevron"></i>
                         </button>
                         <div class="sidebar-group-items">
-                            <button class="admin-only" data-tab-id="configuracion" onclick="switchTab('configuracion', this)"><i data-lucide="settings" size="18"></i> Ajustes</button>
+                            <button class="admin-only" data-tab-id="configuracion" data-tip="Ajustes" onclick="switchTab('configuracion', this)"><span class="sidebar-nav-icon"><i data-lucide="settings" size="17"></i></span><span class="sidebar-nav-label">Ajustes</span></button>
                         </div>
                     </div>
                 </div>
@@ -6986,21 +7897,21 @@
                             <div id="sidebar-profile-role" style="font-size:11px; font-weight:600; color:var(--text-muted); white-space:nowrap;">Modo Administración</div>
                         </div>
                     </div>
-                    <button type="button" class="btn-outline" style="width:34px; height:34px; border-radius:10px; padding:0; display:flex; align-items:center; justify-content:center; flex-shrink:0;" onclick="logout()" title="Cerrar Sesión">
-                        <i data-lucide="log-out" size="15"></i>
+                    <button type="button" class="sidebar-logout-btn" onclick="logout()" data-tip="Cerrar Sesión" title="Cerrar Sesión">
+                        <i data-lucide="log-out" size="16"></i>
                     </button>
                 </div>
-                <button type="button" class="sidebar-sync-pill" id="sidebar-sync-btn" onclick="openDeviceSyncModal()" title="Sincronización multi-dispositivo">
+                <button type="button" class="sidebar-sync-pill" id="sidebar-sync-btn" onclick="openDeviceSyncModal()" data-tip="Sincronización multi-dispositivo" title="Sincronización multi-dispositivo">
                     <span style="display:flex; align-items:center; gap:7px; min-width:0;">
                         <span class="sidebar-sync-dot" id="sidebar-sync-dot"></span>
                         <span id="sidebar-sync-status" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Sin enlazar</span>
                     </span>
-                    <i data-lucide="laptop" size="13" style="flex-shrink:0; opacity:0.8;"></i>
+                    <span class="sidebar-sync-device-icon" aria-hidden="true"><i data-lucide="laptop" size="14"></i></span>
                 </button>
-                <button id="pwa-install-btn" class="btn btn-secondary" style="display:none; width:100%; padding:9px 12px; font-size:12.5px; font-weight:800; color:var(--accent-color); min-height:36px;" onclick="handlePWAInstallClick()">
-                    <i data-lucide="download" size="15"></i> Instalar App (PWA)
+                <button id="pwa-install-btn" class="btn btn-secondary" style="display:none; width:100%; padding:8px 12px; font-size:12.5px; font-weight:800; color:var(--accent-color); min-height:36px;" onclick="handlePWAInstallClick()" data-tip="Instalar App (PWA)" title="Instalar App (PWA)">
+                    <i data-lucide="download" size="15"></i> <span>Instalar App (PWA)</span>
                 </button>
-                <div id="app-version-label" style="font-size: 10.5px; color: var(--text-muted); text-align:center; font-weight:700; letter-spacing: 0.25px;">PRINTIX 2.0 · V20.27.01.001</div>
+                <div id="app-version-label" style="font-size: 10.5px; color: var(--text-muted); text-align:center; font-weight:700; letter-spacing: 0.25px;">PRINTIX 2.0 · V20.27.01.100</div>
             </div>
         </div>
 
@@ -7184,7 +8095,24 @@
                         </div>
                     </div>
 
-                    <!-- TARJETAS COMPARATIVAS DE META DIARIA (DERIVADA DE META MENSUAL) Y META MENSUAL -->
+                    <!-- TARJETAS COMPARATIVAS DE META DIARIA Y META MENSUAL (COLAPSABLE EN MÓVIL/TABLET) -->
+                    <div class="ptx-disclosure-card is-open stagger-item" id="dash-goals-collapsible" style="animation-delay: 0.12s;">
+                        <button type="button" class="ptx-disclosure-trigger" onclick="togglePtxDisclosure('dash-goals-collapsible')" aria-expanded="true">
+                            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                                <div class="dash-meta-icon-badge" style="width:34px; height:34px; background:var(--accent-soft); color:var(--accent-color); border-color:rgba(22,119,242,0.22);">
+                                    <i data-lucide="target" size="17"></i>
+                                </div>
+                                <div style="min-width:0;">
+                                    <div style="font-size:14.5px; font-weight:800; color:var(--text-primary);">Metas de Ventas (Hoy y Mensual)</div>
+                                    <div style="font-size:11.5px; font-weight:600; color:var(--text-secondary);">Avance en tiempo real frente a objetivos del mes</div>
+                                </div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                                <span id="dash-goals-summary-pill" style="font-size:11.5px; font-weight:800; color:var(--accent-color); background:var(--accent-soft); padding:4px 9px; border-radius:999px;">Ver progreso</span>
+                                <i data-lucide="chevron-down" size="17" class="ptx-disclosure-chevron"></i>
+                            </div>
+                        </button>
+                        <div class="ptx-disclosure-body">
                     <div class="dash-goals-pair-grid">
                         <!-- TARJETA VISUAL DE PROGRESO DIARIO VS META DIARIA DERIVADA DE metaMensual -->
                         <div class="dash-daily-goal-card stagger-item" id="dash-daily-goal-card" style="animation-delay: 0.13s;">
@@ -7359,6 +8287,8 @@
                             </div>
                         </div>
                     </div>
+                        </div>
+                    </div>
 
                     <!-- SECCIÓN DESPLEGABLE DE PREVISIONES Y RENDIMIENTO ANALÍTICO -->
                     <div class="dash-forecasts-drawer stagger-item admin-only" id="dash-forecasts-collapsible" style="animation-delay: 0.17s;">
@@ -7482,7 +8412,10 @@
 
                     <div class="dash-mid-layout stagger-item" style="animation-delay: 0.2s;">
                         <div class="glass-panel admin-only" style="margin-bottom: 0;">
-                            <div class="dash-section-title"><i data-lucide="bar-chart-2" size="20" style="color: var(--accent-color);"></i> Dinámica de Ventas (Hoy vs Ayer)</div>
+                            <div class="dash-section-title" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <span style="display:flex; align-items:center; gap:8px;"><i data-lucide="bar-chart-2" size="20" style="color: var(--accent-color);"></i> Dinámica de Ventas (Hoy vs Ayer)</span>
+                                <button type="button" class="chart-expand-trigger" onclick="openExpandedChartModal('dashMainChart', 'Dinámica de Ventas (Hoy vs Ayer)')"><i data-lucide="maximize-2" size="12"></i> Ampliar</button>
+                            </div>
                             <div style="height: 320px; position: relative; margin-top: 20px;"><canvas id="dashMainChart"></canvas></div>
                         </div>
                         <div class="glass-panel" style="margin-bottom: 0;">
@@ -7509,15 +8442,21 @@
                         <button class="dash-qa-btn" onclick="switchTab('pedidos-lista')"><i data-lucide="clipboard-list" size="24"></i> Ver Pedidos</button>
                     </div>
 
-                    <!-- TABLERO DE NOTAS INTERNAS Y MENSAJERÍA (POST-ITS + ALERTAS PUSH) -->
-                    <div class="glass-panel stagger-item" style="animation-delay: 0.4s; margin-bottom: 30px;">
-                        <div class="dash-section-title" id="notas-header-title" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <i data-lucide="sticky-note" size="20" style="color: var(--warning-color);" id="nota-icon-pulse"></i>
-                                <span>Tablero de Tareas, Alertas y Mensajería Interna</span>
+                    <!-- TABLERO DE NOTAS INTERNAS Y MENSAJERÍA (POST-ITS + ALERTAS PUSH · COLAPSABLE) -->
+                    <div class="ptx-disclosure-card is-open stagger-item" id="dash-notes-collapsible" style="animation-delay: 0.35s; margin-bottom: 28px;">
+                        <button type="button" class="ptx-disclosure-trigger" onclick="togglePtxDisclosure('dash-notes-collapsible')" aria-expanded="true">
+                            <div style="display:flex; align-items:center; gap:10px; min-width:0;" id="notas-header-title">
+                                <i data-lucide="sticky-note" size="19" style="color: var(--warning-color); flex-shrink:0;" id="nota-icon-pulse"></i>
+                                <span style="font-size:15px; font-weight:800; color:var(--text-primary);">Tablero de Tareas, Alertas y Recados</span>
                                 <span id="notas-badge-alert" class="note-alert-badge" style="display:none;">¡NUEVAS!</span>
                             </div>
-                            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                                <span id="dash-notes-count-pill" style="font-size:11.5px; font-weight:800; color:var(--text-secondary);">Ver tablero</span>
+                                <i data-lucide="chevron-down" size="17" class="ptx-disclosure-chevron"></i>
+                            </div>
+                        </button>
+                        <div class="ptx-disclosure-body">
+                            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
                                 <button class="btn btn-secondary admin-only" style="padding:7px 12px; font-size:12px; font-weight:800;" onclick="evaluateAdminAlertsAndPush(true)" title="Revisar pedidos pendientes, stock crítico y enviar notificación push">
                                     <i data-lucide="bell-ring" size="14"></i> Evaluar Alertas Push
                                 </button>
@@ -7525,8 +8464,8 @@
                                     <i data-lucide="plus" size="14"></i> Nuevo Recado
                                 </button>
                             </div>
+                            <div class="notes-board" id="notas-board"></div>
                         </div>
-                        <div class="notes-board" id="notas-board"></div>
                     </div>
                 </div>
 
@@ -7866,6 +8805,15 @@
                                 </div>
                             </header>
 
+                            <div class="ia2-mobile-tools-strip" aria-label="Herramientas rápidas de PRINTIX IA">
+                                <button type="button" class="ia2-mobile-tool-pill" onclick="toggleIA2Sidebar(true)"><i data-lucide="history" size="13" style="color:#1677F2;"></i> Historial</button>
+                                <button type="button" class="ia2-mobile-tool-pill" onclick="openIA2ToolCategory('negocio')"><i data-lucide="briefcase" size="13" style="color:#1677F2;"></i> Negocio</button>
+                                <button type="button" class="ia2-mobile-tool-pill" onclick="openIA2ToolCategory('operaciones')"><i data-lucide="layers" size="13" style="color:#1677F2;"></i> Operaciones</button>
+                                <button type="button" class="ia2-mobile-tool-pill" onclick="openIA2ToolCategory('finanzas')"><i data-lucide="landmark" size="13" style="color:#1677F2;"></i> Finanzas</button>
+                                <button type="button" class="ia2-mobile-tool-pill" onclick="openIA2ToolCategory('estrategia')"><i data-lucide="compass" size="13" style="color:#1677F2;"></i> Estrategia</button>
+                                <button type="button" class="ia2-mobile-tool-pill" onclick="openIA2SavedPanel()"><i data-lucide="bookmark" size="13" style="color:#1677F2;"></i> Guardadas</button>
+                            </div>
+
                             <div class="ia2-rename-bar" id="ia2-rename-bar">
                                 <input type="text" id="ia2-rename-input" maxlength="60" placeholder="Nombre de la conversación..." onkeydown="if(event.key==='Enter') saveIA2Rename(); if(event.key==='Escape') closeIA2RenameBar();">
                                 <button type="button" class="ia2-inline-btn primary" onclick="saveIA2Rename()"><i data-lucide="check" size="13"></i> Guardar</button>
@@ -7984,35 +8932,46 @@
                 <div id="pedidos" class="tab-content fade-in">
                     <div id="ai-copilot-pedidos" class="ai-context-ribbon stagger-item"></div>
                     <div class="kanban-toolbar">
-                        <div class="search-container" style="flex:1 1 260px; margin:0;">
+                        <div class="search-container" style="flex:1 1 240px; margin:0;">
                             <i data-lucide="search" size="20"></i>
                             <input type="text" id="search-pedidos" placeholder="Buscar pedidos por cliente, #ID o producto..." oninput="renderPedidos(); toggleClear(this, 'clear-pedidos')">
                             <span id="clear-pedidos" class="clear-icon" onclick="clearSearch('search-pedidos', 'clear-pedidos', renderPedidos)">&times;</span>
                         </div>
-                        <div class="kanban-filters-group">
-                            <select id="kanban-filter-date" class="kanban-filter-select" onchange="renderPedidos()" aria-label="Filtrar Kanban por fecha">
-                                <option value="todos">Fecha: Todas</option>
-                                <option value="hoy">Hoy</option>
-                                <option value="semana">Últimos 7 días</option>
-                                <option value="atrasados">Retrasados (+24h)</option>
-                            </select>
-                            <select id="kanban-filter-category" class="kanban-filter-select" onchange="renderPedidos()" aria-label="Filtrar Kanban por categoría">
-                                <option value="Todas">Servicio: Todos</option>
-                                <option value="Impresiones">Impresiones</option>
-                                <option value="Papelería">Papelería</option>
-                                <option value="Servicios">Servicios</option>
-                                <option value="Juguetes">Juguetes</option>
-                            </select>
-                            <button type="button" id="kanban-density-btn" class="btn btn-secondary" style="padding:10px 14px; font-size:13px;" onclick="toggleKanbanDensity()" title="Cambiar vista Compacta / Detallada">
-                                <i data-lucide="rows-3" size="15"></i> <span id="kanban-density-label">Detallada</span>
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <button type="button" class="ptx-filter-toggle-btn" id="kanban-filters-toggle-btn" onclick="togglePtxFilters('kanban-filters-drawer', this)" aria-expanded="false">
+                                <i data-lucide="sliders-horizontal" size="15"></i> Filtros
                             </button>
-                            <button type="button" class="btn btn-primary" style="padding:10px 14px; font-size:13px;" onclick="switchTab('pedidos-lista')">
+                            <button type="button" class="btn btn-primary" style="padding:9px 14px; font-size:13px;" onclick="switchTab('pedidos-lista')">
                                 <i data-lucide="clipboard-list" size="15"></i> Tabla Pedidos
                             </button>
                         </div>
                     </div>
+                    <div class="ptx-filter-drawer" id="kanban-filters-drawer">
+                        <select id="kanban-filter-date" class="kanban-filter-select" onchange="renderPedidos()" aria-label="Filtrar Kanban por fecha">
+                            <option value="todos">Fecha: Todas</option>
+                            <option value="hoy">Hoy</option>
+                            <option value="semana">Últimos 7 días</option>
+                            <option value="atrasados">Retrasados (+24h)</option>
+                        </select>
+                        <select id="kanban-filter-category" class="kanban-filter-select" onchange="renderPedidos()" aria-label="Filtrar Kanban por categoría">
+                            <option value="Todas">Servicio: Todos</option>
+                            <option value="Impresiones">Impresiones</option>
+                            <option value="Papelería">Papelería</option>
+                            <option value="Servicios">Servicios</option>
+                            <option value="Juguetes">Juguetes</option>
+                        </select>
+                        <button type="button" id="kanban-density-btn" class="btn btn-secondary" style="padding:9px 14px; font-size:13px;" onclick="toggleKanbanDensity()" title="Cambiar vista Compacta / Detallada">
+                            <i data-lucide="rows-3" size="15"></i> <span id="kanban-density-label">Detallada</span>
+                        </button>
+                    </div>
+                    <div class="kb-mobile-switcher" id="kb-mobile-switcher" role="tablist" aria-label="Columnas de Kanban en móvil">
+                        <button type="button" class="kb-mobile-col-btn active" data-kb-mob-col="Pendiente" onclick="setKanbanMobileCol('Pendiente', this)">Pendientes (<span id="kb-mob-count-pend">0</span>)</button>
+                        <button type="button" class="kb-mobile-col-btn" data-kb-mob-col="Impreso" onclick="setKanbanMobileCol('Impreso', this)">Imprimiendo (<span id="kb-mob-count-imp">0</span>)</button>
+                        <button type="button" class="kb-mobile-col-btn" data-kb-mob-col="Esperando Cliente" onclick="setKanbanMobileCol('Esperando Cliente', this)">Esperando (<span id="kb-mob-count-deu">0</span>)</button>
+                        <button type="button" class="kb-mobile-col-btn" data-kb-mob-col="Entregado" onclick="setKanbanMobileCol('Entregado', this)">Entregados (<span id="kb-mob-count-ent">0</span>)</button>
+                    </div>
                     <div class="kanban-container" id="kanban-board">
-                        <div class="kanban-col" data-kb-col="Pendiente"><h3 id="col-header-pend"><i data-lucide="pin" size="18"></i> Pendientes (<span id="kb-count-pend">0</span>)</h3><div id="kb-col-pendiente" class="kanban-cards-area"></div></div>
+                        <div class="kanban-col kb-mobile-active" data-kb-col="Pendiente"><h3 id="col-header-pend"><i data-lucide="pin" size="18"></i> Pendientes (<span id="kb-count-pend">0</span>)</h3><div id="kb-col-pendiente" class="kanban-cards-area"></div></div>
                         <div class="kanban-col" data-kb-col="Impreso"><h3 id="col-header-imp"><i data-lucide="printer" size="18"></i> Imprimiendo (<span id="kb-count-imp">0</span>)</h3><div id="kb-col-impreso" class="kanban-cards-area"></div></div>
                         <div class="kanban-col" data-kb-col="Esperando Cliente"><h3 id="col-header-esp"><i data-lucide="clock" size="18"></i> Esperando Cliente (<span id="kb-count-deu">0</span>)</h3><div id="kb-col-esperando" class="kanban-cards-area"></div></div>
                         <div class="kanban-col" data-kb-col="Entregado"><h3 id="col-header-ent"><i data-lucide="check-circle-2" size="18"></i> Entregados (<span id="kb-count-ent">0</span>)</h3><div id="kb-col-entregado" class="kanban-cards-area"></div></div>
@@ -8068,6 +9027,11 @@
                                 <i data-lucide="search" size="18"></i>
                                 <input type="text" id="search-pedidos-lista" placeholder="Buscar por #ID, cliente o producto..." oninput="renderPedidosLista()">
                             </div>
+                            <button type="button" class="ptx-filter-toggle-btn" id="pedidos-lista-filters-toggle-btn" onclick="togglePtxFilters('pedidos-lista-filters-drawer', this)" aria-expanded="false">
+                                <i data-lucide="sliders-horizontal" size="15"></i> Filtros
+                            </button>
+                        </div>
+                        <div class="ptx-filter-drawer" id="pedidos-lista-filters-drawer">
                             <select id="pedidos-lista-estado" class="kanban-filter-select" onchange="renderPedidosLista()" aria-label="Filtrar pedidos por estado">
                                 <option value="todos">Estado: Todos</option>
                                 <option value="Pendiente">Pendiente</option>
@@ -8108,33 +9072,41 @@
                 <div id="historial" class="tab-content fade-in">
                     <div id="ai-copilot-historial" class="ai-context-ribbon stagger-item"></div>
                     <div class="history-toolbar-row">
-                        <div class="search-container" style="flex:1 1 260px; margin:0;">
+                        <div class="search-container" style="flex:1 1 240px; margin:0;">
                             <i data-lucide="search" size="20"></i>
                             <input type="text" id="search-history" placeholder="Buscar por producto, cliente, descripción o ID..." oninput="renderHistory(); toggleClear(this, 'clear-historial')">
                             <span id="clear-historial" class="clear-icon" onclick="clearSearch('search-history', 'clear-historial', renderHistory)">&times;</span>
                         </div>
                         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <button type="button" class="ptx-filter-toggle-btn" id="history-filters-toggle-btn" onclick="togglePtxFilters('history-filters-drawer', this)" aria-expanded="false">
+                                <i data-lucide="sliders-horizontal" size="15"></i> Filtros
+                            </button>
+                            <button type="button" class="btn btn-secondary" style="padding:9px 14px; font-size:13px;" onclick="exportHistoryCSV()">
+                                <i data-lucide="file-spreadsheet" size="16"></i> Exportar CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ptx-filter-drawer" id="history-filters-drawer" style="flex-direction:column; align-items:stretch;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <span style="font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-secondary);">Período y Tipo de Operación</span>
                             <select id="history-period-filter" class="kanban-filter-select" onchange="renderHistory()" aria-label="Filtrar historial por período">
                                 <option value="7d">Últimos 7 días</option>
                                 <option value="30d" selected>Últimos 30 días</option>
                                 <option value="mes">Este mes</option>
                                 <option value="todo">Todo el archivo</option>
                             </select>
-                            <button type="button" class="btn btn-secondary" style="padding:10px 14px; font-size:13px;" onclick="exportHistoryCSV()">
-                                <i data-lucide="file-spreadsheet" size="16"></i> Exportar CSV
-                            </button>
                         </div>
-                    </div>
-                    <div class="categories-chips">
-                        <div class="chip active" onclick="filterHistory('todos', this)">Todos</div>
-                        <div class="chip" onclick="filterHistory('ventas', this)">Ventas</div>
-                        <div class="chip admin-only" onclick="filterHistory('gastos', this)">Gastos</div>
-                        <div class="chip admin-only" onclick="filterHistory('compras', this)">Compras / Resurtido</div>
-                        <div class="chip admin-only" onclick="filterHistory('ajustes', this)">Ajustes</div>
-                        <div class="chip" onclick="filterHistory('hoy', this)">Hoy</div>
-                        <div class="chip" onclick="filterHistory('Efectivo', this)">Efectivo</div>
-                        <div class="chip" onclick="filterHistory('Tarjeta', this)">Tarjeta</div>
-                        <div class="chip admin-only" onclick="filterHistory('top', this)">Mayor Utilidad</div>
+                        <div class="categories-chips" style="margin:0; padding:0;">
+                            <div class="chip active" onclick="filterHistory('todos', this)">Todos</div>
+                            <div class="chip" onclick="filterHistory('ventas', this)">Ventas</div>
+                            <div class="chip admin-only" onclick="filterHistory('gastos', this)">Gastos</div>
+                            <div class="chip admin-only" onclick="filterHistory('compras', this)">Compras / Resurtido</div>
+                            <div class="chip admin-only" onclick="filterHistory('ajustes', this)">Ajustes</div>
+                            <div class="chip" onclick="filterHistory('hoy', this)">Hoy</div>
+                            <div class="chip" onclick="filterHistory('Efectivo', this)">Efectivo</div>
+                            <div class="chip" onclick="filterHistory('Tarjeta', this)">Tarjeta</div>
+                            <div class="chip admin-only" onclick="filterHistory('top', this)">Mayor Utilidad</div>
+                        </div>
                     </div>
                     <div class="summary-strip-4 stagger-item" id="hist-summary-strip" style="display:none; margin-bottom:18px;"></div>
                     <div id="history-list"></div>
@@ -8181,45 +9153,63 @@
                         </div>
                     </div>
 
-                    <!-- DESGLOSE POR MÉTODO DE PAGO + 5 TARJETAS BANCARIAS UNIFORMES -->
-                    <div class="summary-strip-4 stagger-item" id="finanzas-pay-methods-strip" style="margin-bottom:20px;"></div>
-                    <div class="finanzas-apartados-grid stagger-item" id="finanzas-apartados-cards"></div>
-
-                    <div class="glass-panel stagger-item" style="margin-bottom:24px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                            <h3 style="font-size:18px; font-weight:900; margin:0; display:flex; align-items:center; gap:8px;">
-                                <i data-lucide="pie-chart" size="20" style="color:var(--accent-color);"></i> Distribución Visual de Fondos
-                            </h3>
-                            <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">Proporción de apartados del mes</span>
-                        </div>
-                        <div style="height:240px; position:relative;"><canvas id="finanzasDistChart"></canvas></div>
-                    </div>
-                    
-                    <div class="stagger-item glass-panel" id="export-registro-diario" style="position: relative;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
-                            <h3 style="font-size:20px; font-weight:900;"><i data-lucide="calendar-days" size="20" style="vertical-align:middle; color:var(--accent-color);"></i> Registro Diario</h3>
-                            <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('export-registro-diario', 'Registro_Diario')"><i data-lucide="image" size="16"></i> Descargar PNG</button>
-                        </div>
-                        <div class="table-responsive-wrapper" style="margin-bottom:0;"><table class="excel-table" style="margin-bottom:0;"><thead id="excel-daily-header"></thead><tbody id="excel-daily-body"></tbody></table></div>
+                    <div class="reportes-subtabs stagger-item" id="finanzas-subtabs" role="tablist" aria-label="Vistas financieras">
+                        <button type="button" class="reportes-subtab-btn active" data-fin-pane="resumen" onclick="switchFinanzasSubtab('resumen', this)"><i data-lucide="layout-grid" size="15"></i> Resumen y Fondos</button>
+                        <button type="button" class="reportes-subtab-btn" data-fin-pane="fondos" onclick="switchFinanzasSubtab('fondos', this)"><i data-lucide="wallet" size="15"></i> Fondos Definitivos</button>
+                        <button type="button" class="reportes-subtab-btn" data-fin-pane="diario" onclick="switchFinanzasSubtab('diario', this)"><i data-lucide="calendar-days" size="15"></i> Registro Diario</button>
+                        <button type="button" class="reportes-subtab-btn" data-fin-pane="gastos" onclick="switchFinanzasSubtab('gastos', this)"><i data-lucide="receipt" size="15"></i> Gastos y Ajustes</button>
                     </div>
 
-                    <div class="stagger-item glass-panel" id="export-conteo-fondos" style="animation-delay:0.1s; position: relative;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
-                            <h3 style="font-size:20px; font-weight:900;"><i data-lucide="wallet" size="20" style="vertical-align:middle; color:var(--success-color);"></i> Fondos Definitivos (Copias y Servicios)</h3>
-                            <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('export-conteo-fondos', 'Fondos_Normales')"><i data-lucide="image" size="16"></i> Descargar</button>
+                    <div id="fin-pane-resumen" class="finanzas-subpane active">
+                        <!-- DESGLOSE POR MÉTODO DE PAGO + 5 TARJETAS BANCARIAS UNIFORMES -->
+                        <div class="summary-strip-4 stagger-item" id="finanzas-pay-methods-strip" style="margin-bottom:18px;"></div>
+                        <div class="finanzas-apartados-grid stagger-item" id="finanzas-apartados-cards"></div>
+
+                        <div class="glass-panel stagger-item" style="margin-bottom:20px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                                <h3 style="font-size:17px; font-weight:900; margin:0; display:flex; align-items:center; gap:8px;">
+                                    <i data-lucide="pie-chart" size="20" style="color:var(--accent-color);"></i> Distribución Visual de Fondos
+                                </h3>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">Proporción del mes</span>
+                                    <button type="button" class="chart-expand-trigger" onclick="openExpandedChartModal('finanzasDistChart', 'Distribución Visual de Fondos')"><i data-lucide="maximize-2" size="12"></i> Ampliar</button>
+                                </div>
+                            </div>
+                            <div style="height:240px; position:relative;"><canvas id="finanzasDistChart"></canvas></div>
                         </div>
-                        <div class="table-responsive-wrapper" style="margin-bottom:0;"><table class="excel-table" style="border: 2px solid var(--accent-color); margin-bottom:0;"><thead id="tabla-definitiva-head"></thead><tbody><tr id="conteo-final-row"></tr></tbody></table></div>
                     </div>
 
-                    <div class="stagger-item glass-panel" id="export-conteo-fondos-jug" style="animation-delay:0.15s; position: relative; border-color: rgba(255,149,0,0.3);">
-                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
-                            <h3 style="font-size:20px; font-weight:900; color:var(--warning-color);"><i data-lucide="gamepad-2" size="20" style="vertical-align:middle;"></i> Fondos Definitivos (Juguetes y Extras)</h3>
-                            <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('export-conteo-fondos-jug', 'Fondos_Juguetes')"><i data-lucide="image" size="16"></i> Descargar</button>
+                    <div id="fin-pane-fondos" class="finanzas-subpane">
+                        <div class="stagger-item glass-panel" id="export-conteo-fondos" style="animation-delay:0.05s; position: relative;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+                                <h3 style="font-size:20px; font-weight:900;"><i data-lucide="wallet" size="20" style="vertical-align:middle; color:var(--success-color);"></i> Fondos Definitivos (Copias y Servicios)</h3>
+                                <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('export-conteo-fondos', 'Fondos_Normales')"><i data-lucide="image" size="16"></i> Descargar</button>
+                            </div>
+                            <div class="table-responsive-wrapper" style="margin-bottom:0;"><table class="excel-table" style="border: 2px solid var(--accent-color); margin-bottom:0;"><thead id="tabla-definitiva-head"></thead><tbody><tr id="conteo-final-row"></tr></tbody></table></div>
                         </div>
-                        <div class="table-responsive-wrapper" style="margin-bottom:0;"><table class="excel-table" style="border: 2px solid var(--warning-color); margin-bottom:0;"><thead id="tabla-definitiva-jug-head"></thead><tbody><tr id="conteo-final-jug-row"></tr></tbody></table></div>
+
+                        <div class="stagger-item glass-panel" id="export-conteo-fondos-jug" style="animation-delay:0.1s; position: relative; border-color: rgba(255,149,0,0.3);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+                                <h3 style="font-size:20px; font-weight:900; color:var(--warning-color);"><i data-lucide="gamepad-2" size="20" style="vertical-align:middle;"></i> Fondos Definitivos (Juguetes y Extras)</h3>
+                                <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('export-conteo-fondos-jug', 'Fondos_Juguetes')"><i data-lucide="image" size="16"></i> Descargar</button>
+                            </div>
+                            <div class="table-responsive-wrapper" style="margin-bottom:0;"><table class="excel-table" style="border: 2px solid var(--warning-color); margin-bottom:0;"><thead id="tabla-definitiva-jug-head"></thead><tbody><tr id="conteo-final-jug-row"></tr></tbody></table></div>
+                        </div>
                     </div>
 
-                    <div class="stagger-item glass-panel" style="animation-delay:0.3s;" id="gastos-container-wrapper"></div>
+                    <div id="fin-pane-diario" class="finanzas-subpane">
+                        <div class="stagger-item glass-panel" id="export-registro-diario" style="position: relative;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+                                <h3 style="font-size:20px; font-weight:900;"><i data-lucide="calendar-days" size="20" style="vertical-align:middle; color:var(--accent-color);"></i> Registro Diario</h3>
+                                <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('export-registro-diario', 'Registro_Diario')"><i data-lucide="image" size="16"></i> Descargar PNG</button>
+                            </div>
+                            <div class="table-responsive-wrapper" style="margin-bottom:0;"><table class="excel-table" style="margin-bottom:0;"><thead id="excel-daily-header"></thead><tbody id="excel-daily-body"></tbody></table></div>
+                        </div>
+                    </div>
+
+                    <div id="fin-pane-gastos" class="finanzas-subpane">
+                        <div class="stagger-item glass-panel" style="animation-delay:0.05s;" id="gastos-container-wrapper"></div>
+                    </div>
                 </div>
 
                 <!-- ==========================================
@@ -8301,6 +9291,13 @@
 
                     <!-- SUB-PESTAÑA 2: MÉTRICAS COMERCIALES -->
                     <div id="rep-pane-comercial" class="reportes-subpane">
+                        <div class="rep-comercial-pills" role="group" aria-label="Filtrar secciones comerciales">
+                            <button type="button" class="rep-section-pill active" data-rep-sec="all" onclick="setReportesComercialSection('all', this)">Todo</button>
+                            <button type="button" class="rep-section-pill" data-rep-sec="tendencias" onclick="setReportesComercialSection('tendencias', this)"><i data-lucide="trending-up" size="13"></i> Tendencias</button>
+                            <button type="button" class="rep-section-pill" data-rep-sec="categorias" onclick="setReportesComercialSection('categorias', this)"><i data-lucide="pie-chart" size="13"></i> Categorías</button>
+                            <button type="button" class="rep-section-pill" data-rep-sec="horarios" onclick="setReportesComercialSection('horarios', this)"><i data-lucide="clock" size="13"></i> Horarios y Top</button>
+                        </div>
+                        <div class="rep-com-panel" data-rep-sec="tendencias">
                         <div class="glass-panel stagger-item recharts-analytics-card" style="margin-bottom:24px; padding:24px; border-radius:var(--radius-lg); border:1px solid var(--glass-border); position:relative;" id="recharts-weekly-analytics-panel">
                             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:20px;">
                                 <div style="display:flex; align-items:center; gap:12px;">
@@ -8348,11 +9345,23 @@
                             </div>
                         </div>
 
+                        <div class="stagger-item glass-panel" style="height: 390px; margin-bottom:24px; display:flex; flex-direction:column;">
+                            <h3 style="font-size:15px; font-weight:800; margin-bottom:16px; color:var(--text-secondary); text-transform:uppercase; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <i data-lucide="bar-chart-2" size="18"></i> Tendencia de Ventas
+                                <button type="button" class="chart-data-btn" onclick="openChartDataModal('sales')"><i data-lucide="table" size="12"></i> Ver Datos</button>
+                                <button type="button" class="chart-expand-trigger" onclick="openExpandedChartModal('salesChart', 'Tendencia de Ventas')"><i data-lucide="maximize-2" size="12"></i> Ampliar</button>
+                            </h3>
+                            <div style="flex:1; position:relative;"><canvas id="salesChart"></canvas></div>
+                        </div>
+                        </div>
+
+                        <div class="rep-com-panel" data-rep-sec="categorias">
                         <div class="stagger-item" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:24px; margin-bottom:24px;">
                             <div class="glass-panel" style="margin-bottom:0; height:360px; display:flex; flex-direction:column;">
-                                <h3 style="font-size:15px; font-weight:800; margin-bottom:16px; color:var(--text-secondary); text-transform:uppercase; display:flex; align-items:center; gap:8px;">
+                                <h3 style="font-size:15px; font-weight:800; margin-bottom:16px; color:var(--text-secondary); text-transform:uppercase; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                                     <i data-lucide="pie-chart" size="18"></i> Ingresos por Categoría
                                     <button type="button" class="chart-data-btn" onclick="openChartDataModal('category')"><i data-lucide="table" size="12"></i> Ver Datos</button>
+                                    <button type="button" class="chart-expand-trigger" onclick="openExpandedChartModal('categoryChart', 'Ingresos por Categoría')"><i data-lucide="maximize-2" size="12"></i> Ampliar</button>
                                 </h3>
                                 <div style="flex:1; position:relative;"><canvas id="categoryChart"></canvas></div>
                             </div>
@@ -8363,28 +9372,23 @@
                                 <p id="top-category-margin" style="font-size:18px; font-weight:800; color:var(--success-color);">Margen Neta: 0%</p>
                             </div>
                         </div>
-
-                        <div class="stagger-item glass-panel" style="height: 390px; margin-bottom:24px; display:flex; flex-direction:column;">
-                            <h3 style="font-size:15px; font-weight:800; margin-bottom:16px; color:var(--text-secondary); text-transform:uppercase; display:flex; align-items:center; gap:8px;">
-                                <i data-lucide="bar-chart-2" size="18"></i> Tendencia de Ventas
-                                <button type="button" class="chart-data-btn" onclick="openChartDataModal('sales')"><i data-lucide="table" size="12"></i> Ver Datos</button>
-                            </h3>
-                            <div style="flex:1; position:relative;"><canvas id="salesChart"></canvas></div>
                         </div>
 
+                        <div class="rep-com-panel" data-rep-sec="horarios">
                         <div class="chart-grid-2 stagger-item">
                             <div class="chart-container-box">
-                                <h3 style="display:flex; align-items:center; gap:8px;"><i data-lucide="clock" size="18"></i> Ventas por Hora <button type="button" class="chart-data-btn" onclick="openChartDataModal('hourly')"><i data-lucide="table" size="12"></i> Ver Datos</button></h3>
+                                <h3 style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><i data-lucide="clock" size="18"></i> Ventas por Hora <button type="button" class="chart-data-btn" onclick="openChartDataModal('hourly')"><i data-lucide="table" size="12"></i> Ver Datos</button> <button type="button" class="chart-expand-trigger" onclick="openExpandedChartModal('hourlySalesChart', 'Ventas por Hora')"><i data-lucide="maximize-2" size="12"></i> Ampliar</button></h3>
                                 <div class="chart-canvas-wrapper"><canvas id="hourlySalesChart"></canvas></div>
                             </div>
                             <div class="chart-container-box">
-                                <h3 style="display:flex; align-items:center; gap:8px;"><i data-lucide="package" size="18"></i> Top Productos Vendidos <button type="button" class="chart-data-btn" onclick="openChartDataModal('topProducts')"><i data-lucide="table" size="12"></i> Ver Datos</button></h3>
+                                <h3 style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><i data-lucide="package" size="18"></i> Top Productos Vendidos <button type="button" class="chart-data-btn" onclick="openChartDataModal('topProducts')"><i data-lucide="table" size="12"></i> Ver Datos</button> <button type="button" class="chart-expand-trigger" onclick="openExpandedChartModal('topProductsChart', 'Top Productos Vendidos')"><i data-lucide="maximize-2" size="12"></i> Ampliar</button></h3>
                                 <div class="chart-canvas-wrapper"><canvas id="topProductsChart"></canvas></div>
                             </div>
                             <div class="chart-container-box">
                                 <h3><i data-lucide="users" size="18"></i> Top Clientes Frecuentes</h3>
                                 <div class="top-clients-list" id="top-clients-list"></div>
                             </div>
+                        </div>
                         </div>
                     </div>
 
@@ -8426,11 +9430,11 @@
 
                         <div class="chart-grid-2 stagger-item">
                             <div class="chart-container-box">
-                                <h3 style="display:flex; align-items:center; gap:8px;"><i data-lucide="trending-up" size="18"></i> Utilidad del Periodo <button type="button" class="chart-data-btn" onclick="openChartDataModal('profit')"><i data-lucide="table" size="12"></i> Ver Datos</button></h3>
+                                <h3 style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><i data-lucide="trending-up" size="18"></i> Utilidad del Periodo <button type="button" class="chart-data-btn" onclick="openChartDataModal('profit')"><i data-lucide="table" size="12"></i> Ver Datos</button> <button type="button" class="chart-expand-trigger" onclick="openExpandedChartModal('profitChart', 'Utilidad del Periodo')"><i data-lucide="maximize-2" size="12"></i> Ampliar</button></h3>
                                 <div class="chart-canvas-wrapper"><canvas id="profitChart"></canvas></div>
                             </div>
                             <div class="chart-container-box">
-                                <h3 style="display:flex; align-items:center; gap:8px;"><i data-lucide="credit-card" size="18"></i> Métodos de Pago <button type="button" class="chart-data-btn" onclick="openChartDataModal('payments')"><i data-lucide="table" size="12"></i> Ver Datos</button></h3>
+                                <h3 style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><i data-lucide="credit-card" size="18"></i> Métodos de Pago <button type="button" class="chart-data-btn" onclick="openChartDataModal('payments')"><i data-lucide="table" size="12"></i> Ver Datos</button> <button type="button" class="chart-expand-trigger" onclick="openExpandedChartModal('paymentMethodsChart', 'Métodos de Pago')"><i data-lucide="maximize-2" size="12"></i> Ampliar</button></h3>
                                 <div class="chart-canvas-wrapper"><canvas id="paymentMethodsChart"></canvas></div>
                             </div>
                         </div>
@@ -8442,26 +9446,32 @@
                 =========================================== -->
                 <div id="inventario" class="tab-content fade-in">
                     <div id="ai-copilot-inventario" class="ai-context-ribbon stagger-item"></div>
-                    <div style="display:flex; gap:12px; margin-bottom:14px; flex-wrap:wrap; align-items:center;" class="stagger-item">
-                        <div class="search-container" style="flex:2 1 260px; margin:0;">
+                    <div style="display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap; align-items:center;" class="stagger-item">
+                        <div class="search-container" style="flex:2 1 240px; margin:0;">
                             <i data-lucide="search" size="20"></i>
                             <input type="text" id="search-inventory" placeholder="Buscar producto en inventario por nombre o categoría..." oninput="renderInventory(); toggleClear(this, 'clear-inventario')">
                             <span id="clear-inventario" class="clear-icon" onclick="clearSearch('search-inventory', 'clear-inventario', renderInventory)">&times;</span>
                         </div>
-                        <button class="btn btn-primary admin-only" style="flex:1 1 170px;" onclick="openProductModal()"><i data-lucide="plus-circle" size="18"></i> Nuevo Producto</button>
-                        <select id="inv-sort-mode" onchange="renderInventory()" style="flex:1 1 180px; min-height:46px; background:var(--card-bg); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:10px 16px; font-weight:800; color:var(--text-primary); outline:none; cursor:pointer;">
-                            <option value="manual">≡ Orden Personalizado</option>
-                            <option value="az">A-Z Alfabético</option>
-                            <option value="za">Z-A Alfabético</option>
-                            <option value="price-asc">Precio: Menor a Mayor</option>
-                            <option value="price-desc">Precio: Mayor a Menor</option>
-                        </select>
-                        <div class="inv-view-toggle" role="group" aria-label="Vista de inventario">
-                            <button type="button" class="inv-view-btn active" data-inv-view="cards" onclick="setInvViewMode('cards', this)"><i data-lucide="layout-grid" size="15"></i> Tarjetas</button>
-                            <button type="button" class="inv-view-btn" data-inv-view="table" onclick="setInvViewMode('table', this)"><i data-lucide="table" size="15"></i> Tabla</button>
-                        </div>
+                        <button type="button" class="ptx-filter-toggle-btn" id="inv-filters-toggle-btn" onclick="togglePtxFilters('inv-filters-drawer', this)" aria-expanded="false">
+                            <i data-lucide="sliders-horizontal" size="15"></i> Filtros y Vista
+                        </button>
+                        <span id="inv-summary-badge" style="font-size:12px; font-weight:800; color:var(--text-secondary); background:var(--input-bg); border:1px solid var(--border-color); padding:7px 12px; border-radius:100px;">0 productos</span>
+                        <button class="btn btn-primary admin-only" style="flex:0 1 auto;" onclick="openProductModal()"><i data-lucide="plus-circle" size="18"></i> Nuevo Producto</button>
                     </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;" class="stagger-item">
+                    <div class="ptx-filter-drawer" id="inv-filters-drawer" style="flex-direction:column; align-items:stretch;">
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+                            <select id="inv-sort-mode" onchange="renderInventory()" style="flex:1 1 180px; min-height:42px; background:var(--card-bg); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:8px 14px; font-weight:800; color:var(--text-primary); outline:none; cursor:pointer;">
+                                <option value="manual">≡ Orden Personalizado</option>
+                                <option value="az">A-Z Alfabético</option>
+                                <option value="za">Z-A Alfabético</option>
+                                <option value="price-asc">Precio: Menor a Mayor</option>
+                                <option value="price-desc">Precio: Mayor a Menor</option>
+                            </select>
+                            <div class="inv-view-toggle" role="group" aria-label="Vista de inventario">
+                                <button type="button" class="inv-view-btn active" data-inv-view="cards" onclick="setInvViewMode('cards', this)"><i data-lucide="layout-grid" size="15"></i> Tarjetas</button>
+                                <button type="button" class="inv-view-btn" data-inv-view="table" onclick="setInvViewMode('table', this)"><i data-lucide="table" size="15"></i> Tabla</button>
+                            </div>
+                        </div>
                         <div class="categories-chips" id="inv-category-chips" style="margin:0; padding:0;">
                             <div class="chip active" onclick="setInvCategoryFilter('Todas', this)">Todas</div>
                             <div class="chip" onclick="setInvCategoryFilter('Papelería', this)">Papelería</div>
@@ -8470,11 +9480,20 @@
                             <div class="chip" onclick="setInvCategoryFilter('Juguetes', this)">Juguetes</div>
                             <div class="chip" onclick="setInvCategoryFilter('bajo', this)">Stock Crítico</div>
                         </div>
-                        <span id="inv-summary-badge" style="font-size:12px; font-weight:800; color:var(--text-secondary); background:var(--input-bg); border:1px solid var(--border-color); padding:6px 12px; border-radius:100px;">0 productos</span>
                     </div>
                     <div id="inventory-list" class="inv-grid stagger-item" style="animation-delay:0.1s;"></div>
-                    <h3 id="archived-header" style="display:none; margin-top:35px; margin-bottom:20px; font-weight:900; color:var(--text-secondary);"><i data-lucide="archive" size="22" style="vertical-align:middle;"></i> Productos Archivados (Sin Stock)</h3>
-                    <div id="inventory-archived-list" class="inv-grid stagger-item" style="animation-delay:0.2s;"></div>
+                    <div class="ptx-disclosure-card stagger-item" id="inv-archived-collapsible" style="margin-top:24px; display:none;">
+                        <button type="button" class="ptx-disclosure-trigger" onclick="togglePtxDisclosure('inv-archived-collapsible')" aria-expanded="false">
+                            <span style="font-size:14.5px; font-weight:800; color:var(--text-secondary); display:flex; align-items:center; gap:8px;">
+                                <i data-lucide="archive" size="18"></i> Productos Archivados (Sin Stock)
+                            </span>
+                            <i data-lucide="chevron-down" size="17" class="ptx-disclosure-chevron"></i>
+                        </button>
+                        <div class="ptx-disclosure-body">
+                            <h3 id="archived-header" style="display:none; margin:0 0 14px; font-weight:900; font-size:14px; color:var(--text-secondary);">Sin existencias disponibles</h3>
+                            <div id="inventory-archived-list" class="inv-grid"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- ==========================================
@@ -8875,7 +9894,7 @@
                                     </svg>
                                     <div>
                                         <div style="font-family:var(--font-display); font-size:22px; font-weight:800;">PRINTIX 2.0 <span style="font-weight:600; color:var(--text-secondary);">by PRINT CENTER</span></div>
-                                        <div style="font-size:13px; font-weight:800; color:var(--accent-color);">Premium Glass Business Experience · V20.27.01.001</div>
+                                        <div style="font-size:13px; font-weight:800; color:var(--accent-color);">PRINTIX Adaptive Interface 2.0 · V20.27.01.100</div>
                                     </div>
                                 </div>
                                 <p style="font-size:13.5px; color:var(--text-secondary); font-weight:600; line-height:1.55; margin:0 0 16px 0;">
@@ -8903,7 +9922,7 @@
         </div> <!-- Cierre de .main-content -->
     </div> <!-- Cierre de .app-layout -->
 
-    <!-- BARRA INFERIOR DE NAVEGACIÓN RÁPIDA (AUTO-AJUSTE PARA MÓVILES Y TABLETS) -->
+    <!-- BARRA INFERIOR DE NAVEGACIÓN RÁPIDA EN MÓVIL (ESTRICTO: 4 ACCESOS + PANEL "MÁS") -->
     <nav class="tab-bar" id="mobile-bottom-bar" aria-label="Navegación móvil">
         <div class="tab-item active" id="tab-item-dashboard" onclick="switchTab('dashboard', this)">
             <i data-lucide="layout-dashboard" size="20"></i>
@@ -8913,15 +9932,11 @@
             <i data-lucide="shopping-cart" size="20"></i>
             <span>Ventas</span>
         </div>
-        <div class="tab-item" id="tab-item-pedidos" onclick="switchTab('pedidos', this)">
-            <i data-lucide="columns" size="20"></i>
-            <span>Kanban</span>
-        </div>
         <div class="tab-item" id="tab-item-pedidos-lista" onclick="switchTab('pedidos-lista', this)">
             <i data-lucide="clipboard-list" size="20"></i>
             <span>Pedidos</span>
         </div>
-        <div class="tab-item" id="tab-item-mas" onclick="toggleSidebar()">
+        <div class="tab-item" id="tab-item-mas" onclick="toggleMobileMoreSheet()">
             <i data-lucide="grid" size="20"></i>
             <span>Más</span>
         </div>
@@ -9329,6 +10344,82 @@
                 <table class="orders-ops-table" id="chart-data-modal-table"></table>
             </div>
             <button type="button" class="btn btn-outline" style="width:100%; padding:12px;" onclick="$('chart-data-modal').classList.remove('active')">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- TOOLTIP FLOTANTE PARA BARRA LATERAL CONTRAÍDA -->
+    <div id="sidebar-rail-tooltip" role="tooltip" aria-hidden="true"></div>
+
+    <!-- MODAL "MÁS" ADAPTATIVO PARA CELULAR (TODOS LOS MÓDULOS Y ACCIONES) -->
+    <div class="modal-overlay" id="mobile-more-sheet" onclick="closeMobileMoreSheet()">
+        <div class="ios-modal mobile-more-modal" onclick="event.stopPropagation()">
+            <div class="drag-handle"></div>
+            <div class="mobile-more-header">
+                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                    <div class="sidebar-profile-avatar" id="mobile-more-initial" style="width:36px; height:36px; font-size:14px;">A</div>
+                    <div style="min-width:0;">
+                        <div id="mobile-more-name" style="font-size:13.5px; font-weight:800; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Admin</div>
+                        <div id="mobile-more-role" style="font-size:11px; font-weight:600; color:var(--text-muted);">Modo Administración</div>
+                    </div>
+                </div>
+                <div class="mobile-more-actions-bar">
+                    <button type="button" class="btn-outline" style="width:36px; height:36px; border-radius:10px; padding:0; display:inline-flex; align-items:center; justify-content:center;" onclick="closeMobileMoreSheet(); openSpotlight();" title="Buscar">
+                        <i data-lucide="search" size="16"></i>
+                    </button>
+                    <button type="button" class="btn-outline" style="width:36px; height:36px; border-radius:10px; padding:0; display:inline-flex; align-items:center; justify-content:center;" onclick="toggleThemeMode()" title="Cambiar tema Claro / Oscuro">
+                        <i data-lucide="moon" size="16"></i>
+                    </button>
+                    <button type="button" class="btn-outline" style="width:36px; height:36px; border-radius:10px; padding:0; display:inline-flex; align-items:center; justify-content:center;" onclick="closeMobileMoreSheet(); openDeviceSyncModal();" title="Sincronizar dispositivos">
+                        <i data-lucide="laptop" size="16"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mobile-more-section-title">Principal y Operaciones</div>
+            <div class="mobile-more-grid">
+                <button type="button" class="mobile-more-tile" data-more-tab="dashboard" onclick="selectMobileMoreTab('dashboard')"><i data-lucide="layout-dashboard" size="20"></i><span>Inicio</span></button>
+                <button type="button" class="mobile-more-tile" data-more-tab="ventas" onclick="selectMobileMoreTab('ventas')"><i data-lucide="shopping-cart" size="20"></i><span>Ventas</span></button>
+                <button type="button" class="mobile-more-tile" data-more-tab="pedidos" onclick="selectMobileMoreTab('pedidos')"><i data-lucide="columns" size="20"></i><span>Kanban</span></button>
+                <button type="button" class="mobile-more-tile" data-more-tab="pedidos-lista" onclick="selectMobileMoreTab('pedidos-lista')"><i data-lucide="clipboard-list" size="20"></i><span>Pedidos</span></button>
+                <button type="button" class="mobile-more-tile" data-more-tab="historial" onclick="selectMobileMoreTab('historial')"><i data-lucide="clock" size="20"></i><span>Historial</span></button>
+            </div>
+
+            <div class="mobile-more-section-title">Negocio</div>
+            <div class="mobile-more-grid">
+                <button type="button" class="mobile-more-tile admin-only" data-more-tab="recursos" onclick="selectMobileMoreTab('recursos')"><i data-lucide="landmark" size="20"></i><span>Finanzas</span></button>
+                <button type="button" class="mobile-more-tile admin-only" data-more-tab="reportes" onclick="selectMobileMoreTab('reportes')"><i data-lucide="bar-chart-3" size="20"></i><span>Métricas</span></button>
+                <button type="button" class="mobile-more-tile" data-more-tab="inventario" onclick="selectMobileMoreTab('inventario')"><i data-lucide="package" size="20"></i><span>Inventario</span></button>
+                <button type="button" class="mobile-more-tile" data-more-tab="clientes" onclick="selectMobileMoreTab('clientes')"><i data-lucide="users" size="20"></i><span>Clientes</span></button>
+            </div>
+
+            <div class="mobile-more-section-title">Inteligencia y Sistema</div>
+            <div class="mobile-more-grid">
+                <button type="button" class="mobile-more-tile admin-only" data-more-tab="ai-tab" onclick="selectMobileMoreTab('ai-tab')"><i data-lucide="brain" size="20" style="color:var(--accent-color);"></i><span>PRINTIX IA</span></button>
+                <button type="button" class="mobile-more-tile empleado-only-flex" data-more-tab="ai-mostrador" onclick="selectMobileMoreTab('ai-mostrador')"><i data-lucide="sparkles" size="20" style="color:var(--accent-color);"></i><span>Assistant</span></button>
+                <button type="button" class="mobile-more-tile admin-only" data-more-tab="configuracion" onclick="selectMobileMoreTab('configuracion')"><i data-lucide="settings" size="20"></i><span>Ajustes</span></button>
+            </div>
+
+            <div class="mobile-more-footer">
+                <span id="mobile-more-sync-pill" style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">PRINTIX 2.0 · V20.27.01.100</span>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <button type="button" id="mobile-more-pwa-btn" class="btn btn-secondary" style="display:none; padding:7px 11px; font-size:12px;" onclick="closeMobileMoreSheet(); handlePWAInstallClick();"><i data-lucide="download" size="14"></i> Instalar</button>
+                    <button type="button" class="btn btn-danger" style="padding:7px 12px; font-size:12px;" onclick="closeMobileMoreSheet(); logout();"><i data-lucide="log-out" size="14"></i> Salir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA AMPLIAR GRÁFICAS (NIVEL 3 BAJO DEMANDA) -->
+    <div class="modal-overlay" id="chart-expand-modal" onclick="closeExpandedChartModal()">
+        <div class="ios-modal" onclick="event.stopPropagation()" style="max-width:940px; width:96%;">
+            <div class="drag-handle"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+                <h2 id="chart-expand-title" style="font-weight:900; font-size:19px; margin:0;">Vista Ampliada</h2>
+                <button type="button" class="btn btn-secondary" style="padding:7px 11px; font-size:12px;" onclick="closeExpandedChartModal()"><i data-lucide="x" size="16"></i></button>
+            </div>
+            <div style="height:60vh; min-height:300px; position:relative; background:var(--input-bg); border-radius:16px; padding:12px; border:1px solid var(--border-color);">
+                <canvas id="chart-expand-canvas"></canvas>
+            </div>
         </div>
     </div>
 
@@ -9820,9 +10911,11 @@
 
             const sideSyncBtn = $('sidebar-sync-btn');
             const sideSyncTxt = $('sidebar-sync-status');
+            const mobMoreSyncPill = $('mobile-more-sync-pill');
             if (isConnected) {
                 if (sideSyncBtn) sideSyncBtn.classList.toggle('synced', !!connectedState);
                 if (sideSyncTxt) sideSyncTxt.innerText = connectedState ? `Enlace activo · ${syncRoomCode}` : `Reconectando ${syncRoomCode}...`;
+                if (mobMoreSyncPill) mobMoreSyncPill.innerText = connectedState ? `🟢 Enlazado · ${syncRoomCode}` : `🟡 Reconectando ${syncRoomCode}...`;
 
                 if (cfgPaneConnected) cfgPaneConnected.style.display = 'block';
                 if (cfgPaneDisconnected) cfgPaneDisconnected.style.display = 'none';
@@ -9845,6 +10938,7 @@
             } else {
                 if (sideSyncBtn) sideSyncBtn.classList.remove('synced');
                 if (sideSyncTxt) sideSyncTxt.innerText = 'Sin enlazar';
+                if (mobMoreSyncPill) mobMoreSyncPill.innerText = 'PRINTIX 2.0 · V20.27.01.100';
 
                 if (cfgPaneConnected) cfgPaneConnected.style.display = 'none';
                 if (cfgPaneDisconnected) cfgPaneDisconnected.style.display = 'block';
@@ -11231,6 +12325,7 @@
                 } else {
                     document.body.classList.remove('role-empleado');
                 }
+                if (typeof syncAdaptiveProfileUI === 'function') syncAdaptiveProfileUI();
             }
         }
         
@@ -11312,6 +12407,7 @@
             if($('dash-greeting')) $('dash-greeting').innerText = `${saludo}, ${displayUser} 👋`;
             if($('header-profile-initial')) $('header-profile-initial').innerText = role === 'admin' ? String(userName || 'A').trim().charAt(0).toUpperCase() : 'M';
             if($('header-profile-label')) $('header-profile-label').innerText = role === 'admin' ? (userName || 'Admin') : 'Mostrador';
+            if (typeof syncAdaptiveProfileUI === 'function') syncAdaptiveProfileUI();
 
             if (role === 'admin') {
                 setTimeout(() => {
@@ -11457,6 +12553,7 @@
                 if (typeof initIA2Workspace === 'function') initIA2Workspace();
                 initDynamicIslandSystem();
                 if (typeof initCrossDeviceInteractivity === 'function') initCrossDeviceInteractivity();
+                if (typeof initAdaptiveInterface2 === 'function') initAdaptiveInterface2();
                 renderIcons();
 
             } catch (error) {
@@ -11516,13 +12613,17 @@
             const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
             const sideBtn = $('pwa-install-btn');
             const cfgBtn = $('cfg-pwa-install-btn');
+            const mobBtn = $('mobile-more-pwa-btn');
 
             if (isStandalone) {
                 if (sideBtn) sideBtn.style.display = 'none';
                 if (cfgBtn) cfgBtn.style.display = 'none';
+                if (mobBtn) mobBtn.style.display = 'none';
                 return;
             }
-            if (sideBtn) sideBtn.style.display = (deferredPWAInstallPrompt || isIOS) ? 'flex' : 'none';
+            const canShow = !!(deferredPWAInstallPrompt || isIOS);
+            if (sideBtn) sideBtn.style.display = canShow ? 'flex' : 'none';
+            if (mobBtn) mobBtn.style.display = canShow ? 'inline-flex' : 'none';
             if (cfgBtn) cfgBtn.style.display = 'inline-flex';
         }
 
@@ -12312,8 +13413,10 @@
 
             const headerBadge = $('header-notas-badge');
             const notasBadgeAlert = $('notas-badge-alert');
+            const countPill = $('dash-notes-count-pill');
             if(headerBadge) headerBadge.style.display = notasInternas.length > 0 ? 'inline-block' : 'none';
             if(notasBadgeAlert) notasBadgeAlert.style.display = notasInternas.length > 0 ? 'inline-block' : 'none';
+            if(countPill) countPill.innerText = notasInternas.length > 0 ? `${notasInternas.length} ${notasInternas.length === 1 ? 'recado' : 'recados'}` : 'Sin recados';
             checkLowStock();
         }
 
@@ -12507,12 +13610,16 @@
             else if ($('tab-item-mas')) $('tab-item-mas').classList.add('active');
             const popoverBtn = document.querySelector(`.brand-tab-link[data-brand-tab="${tabId}"]`);
             if (popoverBtn) popoverBtn.classList.add('active');
+            document.querySelectorAll('.mobile-more-tile[data-more-tab]').forEach(t => {
+                t.classList.toggle('active', t.dataset.moreTab === tabId);
+            });
             
             const titles = { 'dashboard':'Inicio', 'ventas':'Ventas', 'pedidos':'Kanban', 'pedidos-lista':'Pedidos', 'historial':'Historial', 'recursos':'Finanzas', 'reportes':'Métricas', 'inventario':'Inventario', 'clientes':'Clientes', 'ai-tab':'PRINTIX IA', 'ai-mostrador': 'PRINTIX Assistant', 'configuracion':'Ajustes' }; 
             const headerTitle = $('header-title');
             if (headerTitle) headerTitle.innerText = titles[tabId] || 'PRINTIX by PRINT CENTER'; 
             
             closeBrandTabsPopover();
+            if (typeof closeMobileMoreSheet === 'function') closeMobileMoreSheet();
             const sidebar = document.querySelector('.sidebar'); 
             if (sidebar) sidebar.classList.remove('mobile-open'); 
             const backdrop = $('sidebar-backdrop');
@@ -12769,6 +13876,10 @@
         }
 
         function toggleSidebarTabsAccordion() {
+            if (document.body.classList.contains('sidebar-is-rail') && window.innerWidth >= 768) {
+                toggleDesktopSidebarRail(false);
+                return;
+            }
             const btn = $('sidebar-brand-toggle');
             const menu = $('sidebar-menu-collapse');
             if (!btn || !menu) return;
@@ -13102,25 +14213,12 @@
             });
         }
 
-        function toggleSidebar() { 
-            const sidebar = document.querySelector('.sidebar'); 
-            const backdrop = $('sidebar-backdrop');
-            if(sidebar) { 
-                const isOpen = sidebar.classList.toggle('mobile-open'); 
-                if (isOpen) {
-                    const btn = $('sidebar-brand-toggle');
-                    const menu = $('sidebar-menu-collapse');
-                    if (menu && menu.classList.contains('is-collapsed')) {
-                        menu.classList.remove('is-collapsed');
-                        if (btn) btn.setAttribute('aria-expanded', 'true');
-                    }
-                }
-                if (backdrop) {
-                    if (isOpen) backdrop.classList.add('active');
-                    else backdrop.classList.remove('active');
-                }
-                playSynthSound('click_tab'); 
-            } 
+        function toggleSidebar() {
+            if (window.innerWidth < 768) {
+                toggleMobileMoreSheet();
+                return;
+            }
+            toggleDesktopSidebarRail();
         }
 
         function runWithZoom(cardId, modalEl, action) {
@@ -17229,6 +18327,9 @@
                 $('dash-daily-vs-ayer-stat').innerText = `${sign}$${Math.abs(diffAyer).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
                 $('dash-daily-vs-ayer-stat').style.color = diffAyer >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
             }
+            if ($('dash-goals-summary-pill')) {
+                $('dash-goals-summary-pill').innerText = `Hoy ${dailyPct.toFixed(0)}% · Mes ${monthlyMetaPct.toFixed(0)}%`;
+            }
 
             // Badge de Porcentaje Mensual
             const badgeEl = $('dash-meta-pct-badge');
@@ -18721,7 +19822,8 @@
             const iniciales = cliente.nombre.substring(0,2).toUpperCase(); const nameTarget = cliente.nombre.toLowerCase();
             const misVentas = ventas.filter(v => v.cliente && v.cliente.toLowerCase() === nameTarget);
             const misPedidos = pedidos.filter(p => p.cliente && p.cliente.toLowerCase() === nameTarget && p.estado !== 'Entregado');
-            const firstPendingOrder = misPedidos.find(p => Math.max(0, (p.total || 0) - (p.abonos || 0)) > 0);
+            const pedidosConSaldo = misPedidos.filter(p => Math.max(0, (p.total || 0) - (p.abonos || 0)) > 0);
+            const firstPendingOrder = pedidosConSaldo[0];
             const saldoPendiente = misPedidos.reduce((sum, p) => sum + Math.max(0, (p.total || 0) - (p.abonos || 0)), 0);
             const ltv = misVentas.reduce((sum, v) => sum + v.total, 0) + misPedidos.reduce((sum, p) => sum + p.total, 0);
             const visitas = misVentas.length + misPedidos.length;
@@ -18730,33 +19832,61 @@
             const opsTimeline = [
                 ...misVentas.map(v => ({ fecha: v.fecha, titulo: `Venta #${v.id}`, sub: v.pago || 'Efectivo', monto: v.total, badge: 'Pagado', color: 'var(--success-color)' })),
                 ...misPedidos.map(p => ({ fecha: p.fecha, titulo: `Pedido #${String(p.id).slice(-4)}`, sub: p.estado, monto: p.total, badge: `Pend. $${Math.max(0, (p.total||0)-(p.abonos||0)).toFixed(2)}`, color: 'var(--warning-color)' }))
-            ].sort((a, b) => new Date(b.fecha) - new Date(a.fecha)).slice(0, 8);
+            ].sort((a, b) => new Date(b.fecha) - new Date(a.fecha)).slice(0, 12);
 
             pane.innerHTML = `
-                <div class="client-avatar" style="width:82px; height:82px; font-size:30px; margin-bottom:14px;">${iniciales}</div>
+                <div class="client-avatar" style="width:76px; height:76px; font-size:28px; margin-bottom:12px;">${iniciales}</div>
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center;">
-                    <h2 style="font-weight:900; font-size:clamp(22px, 3.6vw, 30px); margin:0;">${cliente.nombre}</h2>
+                    <h2 style="font-weight:900; font-size:clamp(21px, 3.4vw, 28px); margin:0;">${cliente.nombre}</h2>
                     ${visitas >= 3 ? `<span class="status-badge status-pagado" style="font-size:10px;"><i data-lucide="award" size="11"></i> Frecuente</span>` : ''}
                 </div>
-                <p style="color:var(--text-secondary); font-size:15px; font-weight:600; margin:6px 0 18px 0;"><i data-lucide="phone" size="14"></i> ${cliente.telefono || 'Sin número'}</p>
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:12px; width:100%; margin-bottom:18px;">
-                    <div style="background:var(--input-bg); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"><div style="font-size:12px; color:var(--text-secondary); font-weight:700;">Visitas</div><div style="font-size:24px; font-weight:900; color:var(--accent-color); font-variant-numeric:tabular-nums;">${visitas}</div></div>
-                    <div style="background:var(--input-bg); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"><div style="font-size:12px; color:var(--text-secondary); font-weight:700;">Valor (LTV)</div><div style="font-size:24px; font-weight:900; color:var(--success-color); font-variant-numeric:tabular-nums;">$${ltv.toFixed(2)}</div></div>
-                    <div style="background:var(--input-bg); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"><div style="font-size:12px; color:var(--text-secondary); font-weight:700;">Saldo Pendiente</div><div style="font-size:24px; font-weight:900; color:${saldoPendiente > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; font-variant-numeric:tabular-nums;">$${saldoPendiente.toFixed(2)}</div></div>
+                <p style="color:var(--text-secondary); font-size:14.5px; font-weight:600; margin:5px 0 14px 0;"><i data-lucide="phone" size="14"></i> ${cliente.telefono || 'Sin número'}</p>
+
+                <div class="client-detail-tabs" role="tablist" aria-label="Detalle del cliente">
+                    <button type="button" class="client-detail-tab-btn active" data-cd-tab="resumen" onclick="switchClientDetailTab('resumen', this)">Resumen</button>
+                    <button type="button" class="client-detail-tab-btn" data-cd-tab="historial" onclick="switchClientDetailTab('historial', this)">Historial (${opsTimeline.length})</button>
+                    <button type="button" class="client-detail-tab-btn" data-cd-tab="deudas" onclick="switchClientDetailTab('deudas', this)">Deudas (${pedidosConSaldo.length})</button>
                 </div>
-                <div style="display:flex; gap:10px; width:100%; flex-wrap:wrap; margin-bottom:18px;">
-                    ${firstPendingOrder ? `<button class="btn btn-warning" style="flex:1; min-width:130px;" onclick="openAbonoModal(${firstPendingOrder.id})"><i data-lucide="wallet" size="16"></i> Abonar ($${saldoPendiente.toFixed(2)})</button>` : ''}
-                    ${waHref ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="flex:1; min-width:130px; text-decoration:none;"><i data-lucide="message-circle" size="16"></i> WhatsApp</a>` : ''}
-                    <button class="btn btn-secondary" style="flex:1; min-width:130px;" onclick="openClienteModal(${cliente.id})"><i data-lucide="edit-3" size="16"></i> Editar Perfil</button>
+
+                <div class="client-detail-subpane active" id="client-detail-sub-resumen">
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap:10px; width:100%; margin-bottom:14px;">
+                        <div style="background:var(--input-bg); padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"><div style="font-size:11.5px; color:var(--text-secondary); font-weight:700;">Visitas</div><div style="font-size:22px; font-weight:900; color:var(--accent-color); font-variant-numeric:tabular-nums;">${visitas}</div></div>
+                        <div style="background:var(--input-bg); padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"><div style="font-size:11.5px; color:var(--text-secondary); font-weight:700;">Valor (LTV)</div><div style="font-size:22px; font-weight:900; color:var(--success-color); font-variant-numeric:tabular-nums;">$${ltv.toFixed(2)}</div></div>
+                        <div style="background:var(--input-bg); padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"><div style="font-size:11.5px; color:var(--text-secondary); font-weight:700;">Saldo Pendiente</div><div style="font-size:22px; font-weight:900; color:${saldoPendiente > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; font-variant-numeric:tabular-nums;">$${saldoPendiente.toFixed(2)}</div></div>
+                    </div>
+                    <div style="display:flex; gap:10px; width:100%; flex-wrap:wrap;">
+                        ${firstPendingOrder ? `<button class="btn btn-warning" style="flex:1; min-width:130px;" onclick="openAbonoModal(${firstPendingOrder.id})"><i data-lucide="wallet" size="16"></i> Abonar ($${saldoPendiente.toFixed(2)})</button>` : ''}
+                        ${waHref ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="flex:1; min-width:130px; text-decoration:none;"><i data-lucide="message-circle" size="16"></i> WhatsApp</a>` : ''}
+                        <button class="btn btn-secondary" style="flex:1; min-width:130px;" onclick="openClienteModal(${cliente.id})"><i data-lucide="edit-3" size="16"></i> Editar Perfil</button>
+                    </div>
                 </div>
-                <div style="width:100%; text-align:left; background:var(--input-bg); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:14px;">
-                    <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary); margin-bottom:10px; letter-spacing:0.05em;">Historial de Operaciones</div>
-                    ${opsTimeline.length === 0 ? `<div style="font-size:13px; color:var(--text-secondary); font-weight:600;">Sin compras o pedidos registrados aún.</div>` : opsTimeline.map(op => `
-                        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-color); font-size:13px; gap:10px;">
-                            <div><b style="color:var(--text-primary);">${op.titulo}</b> <span style="color:var(--text-secondary); font-size:12px;">· ${new Date(op.fecha).toLocaleDateString('es-MX')}</span><div style="font-size:11.5px; color:var(--text-secondary); font-weight:600;">${op.sub}</div></div>
-                            <div style="text-align:right;"><b style="color:${op.color}; font-variant-numeric:tabular-nums;">$${op.monto.toFixed(2)}</b><div style="font-size:11px; color:var(--text-secondary); font-weight:700;">${op.badge}</div></div>
+
+                <div class="client-detail-subpane" id="client-detail-sub-historial">
+                    <div style="width:100%; text-align:left; background:var(--input-bg); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:14px;">
+                        <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary); margin-bottom:10px; letter-spacing:0.05em;">Historial de Operaciones</div>
+                        ${opsTimeline.length === 0 ? `<div style="font-size:13px; color:var(--text-secondary); font-weight:600;">Sin compras o pedidos registrados aún.</div>` : opsTimeline.map(op => `
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-color); font-size:13px; gap:10px;">
+                                <div><b style="color:var(--text-primary);">${op.titulo}</b> <span style="color:var(--text-secondary); font-size:12px;">· ${new Date(op.fecha).toLocaleDateString('es-MX')}</span><div style="font-size:11.5px; color:var(--text-secondary); font-weight:600;">${op.sub}</div></div>
+                                <div style="text-align:right;"><b style="color:${op.color}; font-variant-numeric:tabular-nums;">$${op.monto.toFixed(2)}</b><div style="font-size:11px; color:var(--text-secondary); font-weight:700;">${op.badge}</div></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="client-detail-subpane" id="client-detail-sub-deudas">
+                    <div style="width:100%; text-align:left; background:var(--input-bg); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <span style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary); letter-spacing:0.05em;">Pedidos con Saldo Pendiente</span>
+                            <strong style="font-size:13px; color:${saldoPendiente > 0 ? 'var(--danger-color)' : 'var(--success-color)'};">$${saldoPendiente.toFixed(2)}</strong>
                         </div>
-                    `).join('')}
+                        ${pedidosConSaldo.length === 0 ? `<div style="font-size:13px; color:var(--success-color); font-weight:700;">Este cliente no tiene adeudos pendientes.</div>` : pedidosConSaldo.map(p => {
+                            const rest = Math.max(0, (p.total || 0) - (p.abonos || 0));
+                            return `<div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-color); gap:10px;">
+                                <div><b style="color:var(--text-primary);">Pedido #${String(p.id).slice(-4)}</b> <span style="font-size:11.5px; color:var(--text-secondary);">· ${p.estado}</span><div style="font-size:11.5px; color:var(--text-secondary);">Total $${(p.total||0).toFixed(2)} · Abonado $${(p.abonos||0).toFixed(2)}</div></div>
+                                <button type="button" class="btn btn-warning" style="padding:7px 11px; font-size:12px;" onclick="openAbonoModal(${p.id})"><i data-lucide="wallet" size="13"></i> Abonar $${rest.toFixed(2)}</button>
+                            </div>`;
+                        }).join('')}
+                    </div>
                 </div>`;
             renderIcons();
             if (window.innerWidth <= 900) {
@@ -19434,6 +20564,10 @@
             $('kb-count-imp').innerText = columns['Impreso'].count;
             $('kb-count-deu').innerText = columns['Esperando Cliente'].count;
             $('kb-count-ent').innerText = columns['Entregado'].count;
+            if ($('kb-mob-count-pend')) $('kb-mob-count-pend').innerText = columns['Pendiente'].count;
+            if ($('kb-mob-count-imp')) $('kb-mob-count-imp').innerText = columns['Impreso'].count;
+            if ($('kb-mob-count-deu')) $('kb-mob-count-deu').innerText = columns['Esperando Cliente'].count;
+            if ($('kb-mob-count-ent')) $('kb-mob-count-ent').innerText = columns['Entregado'].count;
             renderIcons();
         }
 
@@ -19837,7 +20971,7 @@
             grid.innerHTML = `
                 <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Versión Activa</div>
-                    <div style="font-size:14px; font-weight:900; color:var(--accent-color); margin-top:4px;">V20.27.01.001</div>
+                    <div style="font-size:14px; font-weight:900; color:var(--accent-color); margin-top:4px;">V20.27.01.100</div>
                 </div>
                 <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Service Worker</div>
@@ -24481,7 +25615,9 @@
             }
             
             const archHeader = document.getElementById('archived-header'); 
-            if (archHeader) archHeader.style.display = hasArchived ? 'block' : 'none'; 
+            if (archHeader) archHeader.style.display = hasArchived ? 'block' : 'none';
+            const archWrap = document.getElementById('inv-archived-collapsible');
+            if (archWrap) archWrap.style.display = hasArchived ? 'block' : 'none';
             renderIcons(); 
         }
 
@@ -24858,6 +25994,298 @@
                 renderIcons(); 
                 
                 setTimeout(() => { playSynthSound('cash'); }, 300);
+            }
+        }
+
+        // ==========================================
+        // PRINTIX ADAPTIVE INTERFACE 2.0 ENGINE (V20.27.01.100)
+        // ==========================================
+        let expandedChartInstance = null;
+
+        function syncAdaptiveProfileUI() {
+            const isAdmin = currentRole === 'admin';
+            const initial = isAdmin ? String(userName || 'A').trim().charAt(0).toUpperCase() || 'A' : 'M';
+            const label = isAdmin ? (userName || 'Admin') : 'Mostrador';
+            const roleTxt = isAdmin ? 'Modo Administración' : 'Modo Mostrador';
+            if ($('mobile-more-initial')) $('mobile-more-initial').innerText = initial;
+            if ($('mobile-more-name')) $('mobile-more-name').innerText = label;
+            if ($('mobile-more-role')) $('mobile-more-role').innerText = roleTxt;
+            if ($('sidebar-profile-initial')) $('sidebar-profile-initial').innerText = initial;
+            if ($('sidebar-profile-name')) $('sidebar-profile-name').innerText = label;
+            if ($('sidebar-profile-role')) $('sidebar-profile-role').innerText = roleTxt;
+        }
+
+        function applyInitialSidebarRailState() {
+            let isRail = false;
+            try {
+                const saved = localStorage.getItem('pos_sidebar_rail');
+                if (saved !== null) isRail = saved === '1';
+                else isRail = window.innerWidth >= 768 && window.innerWidth <= 1024;
+            } catch (_) {}
+            toggleDesktopSidebarRail(isRail, true);
+        }
+
+        function toggleDesktopSidebarRail(forceState, silent = false) {
+            if (window.innerWidth < 768) return;
+            const willRail = typeof forceState === 'boolean'
+                ? forceState
+                : !document.body.classList.contains('sidebar-is-rail');
+            document.body.classList.toggle('sidebar-is-rail', willRail);
+            const btn = $('sidebar-rail-toggle-btn');
+            if (btn) {
+                btn.setAttribute('aria-pressed', willRail ? 'true' : 'false');
+                btn.setAttribute('title', willRail ? 'Expandir barra lateral' : 'Contraer barra lateral');
+                btn.setAttribute('data-tip', willRail ? 'Expandir barra' : 'Contraer barra');
+                btn.innerHTML = `<i data-lucide="${willRail ? 'panel-left-open' : 'panel-left-close'}" size="16" id="sidebar-rail-toggle-icon"></i>`;
+            }
+            if (willRail) {
+                const menu = $('sidebar-menu-collapse');
+                const brandBtn = $('sidebar-brand-toggle');
+                if (menu) menu.classList.remove('is-collapsed');
+                if (brandBtn) brandBtn.setAttribute('aria-expanded', 'true');
+            }
+            const tooltip = $('sidebar-rail-tooltip');
+            if (tooltip && !willRail) tooltip.classList.remove('visible');
+            if (!silent) {
+                try { localStorage.setItem('pos_sidebar_rail', willRail ? '1' : '0'); } catch (_) {}
+                playSynthSound('click_tab');
+            }
+            renderIcons();
+            setTimeout(() => {
+                if (typeof resizeActiveCharts === 'function') resizeActiveCharts();
+            }, 220);
+        }
+
+        function bindSidebarRailTooltips() {
+            const tooltip = $('sidebar-rail-tooltip');
+            const sidebarEl = document.querySelector('.sidebar');
+            const sidebarMenu = $('sidebar-menu-collapse');
+            if (!tooltip || !sidebarEl || sidebarEl.dataset.railTipsBound === '1') return;
+            sidebarEl.dataset.railTipsBound = '1';
+
+            const showTip = (btn) => {
+                if (!document.body.classList.contains('sidebar-is-rail') || window.innerWidth < 768) return;
+                const label = btn.getAttribute('data-tip') || btn.getAttribute('title') || btn.textContent.trim();
+                if (!label) return;
+                const rect = btn.getBoundingClientRect();
+                tooltip.innerText = label;
+                tooltip.style.left = `${Math.round(rect.right + 10)}px`;
+                tooltip.style.top = `${Math.round(rect.top + rect.height / 2 - 14)}px`;
+                tooltip.classList.add('visible');
+                tooltip.setAttribute('aria-hidden', 'false');
+            };
+            const hideTip = () => {
+                tooltip.classList.remove('visible');
+                tooltip.setAttribute('aria-hidden', 'true');
+            };
+
+            sidebarEl.querySelectorAll('.sidebar-menu button[data-tab-id], #sidebar-brand-toggle, #sidebar-rail-toggle-btn, .sidebar-logout-btn, #sidebar-sync-btn, #pwa-install-btn').forEach(btn => {
+                btn.addEventListener('mouseenter', () => showTip(btn));
+                btn.addEventListener('mouseleave', hideTip);
+                btn.addEventListener('focus', () => showTip(btn));
+                btn.addEventListener('blur', hideTip);
+            });
+            if (sidebarMenu) sidebarMenu.addEventListener('scroll', hideTip, { passive: true });
+        }
+
+        function openMobileMoreSheet() {
+            const sheet = $('mobile-more-sheet');
+            if (!sheet) return;
+            syncAdaptiveProfileUI();
+            const activeTab = document.querySelector('.tab-content.active')?.id || 'dashboard';
+            sheet.querySelectorAll('.mobile-more-tile[data-more-tab]').forEach(tile => {
+                tile.classList.toggle('active', tile.dataset.moreTab === activeTab);
+            });
+            sheet.classList.add('active');
+            playSynthSound('modal');
+            renderIcons();
+        }
+
+        function closeMobileMoreSheet() {
+            const sheet = $('mobile-more-sheet');
+            if (sheet) sheet.classList.remove('active');
+        }
+
+        function toggleMobileMoreSheet() {
+            const sheet = $('mobile-more-sheet');
+            if (!sheet) return;
+            if (sheet.classList.contains('active')) closeMobileMoreSheet();
+            else openMobileMoreSheet();
+        }
+
+        function selectMobileMoreTab(tabId) {
+            closeMobileMoreSheet();
+            switchTab(tabId);
+        }
+
+        function togglePtxDisclosure(cardId, forceState, silent = false) {
+            const card = $(cardId);
+            if (!card) return;
+            const willOpen = typeof forceState === 'boolean' ? forceState : !card.classList.contains('is-open');
+            card.classList.toggle('is-open', willOpen);
+            const trig = card.querySelector('.ptx-disclosure-trigger');
+            if (trig) trig.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            if (!silent) {
+                try { sessionStorage.setItem(`ptx_disc_${cardId}`, willOpen ? '1' : '0'); } catch (_) {}
+                playSynthSound('click_tab');
+            }
+            if (willOpen) {
+                setTimeout(() => {
+                    if (typeof resizeActiveCharts === 'function') resizeActiveCharts();
+                    renderIcons();
+                }, 40);
+            }
+        }
+
+        function togglePtxFilters(drawerId, btn, forceState, silent = false) {
+            const drawer = $(drawerId);
+            if (!drawer) return;
+            const willOpen = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('is-open');
+            drawer.classList.toggle('is-open', willOpen);
+            const targetBtn = btn || document.querySelector(`[onclick*="'${drawerId}'"]`);
+            if (targetBtn) {
+                targetBtn.classList.toggle('is-open', willOpen);
+                targetBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            }
+            if (!silent) {
+                try { sessionStorage.setItem(`ptx_flt_${drawerId}`, willOpen ? '1' : '0'); } catch (_) {}
+                playSynthSound('click_tab');
+            }
+        }
+
+        function applyDefaultAdaptiveDisclosures() {
+            const isDesktop = window.innerWidth >= 1024;
+            ['dash-goals-collapsible', 'dash-notes-collapsible'].forEach(id => {
+                let open = isDesktop;
+                try {
+                    const saved = sessionStorage.getItem(`ptx_disc_${id}`);
+                    if (saved !== null) open = saved === '1';
+                } catch (_) {}
+                togglePtxDisclosure(id, open, true);
+            });
+            ['kanban-filters-drawer', 'pedidos-lista-filters-drawer', 'history-filters-drawer', 'inv-filters-drawer'].forEach(id => {
+                let open = window.innerWidth >= 1025;
+                try {
+                    const saved = sessionStorage.getItem(`ptx_flt_${id}`);
+                    if (saved !== null) open = saved === '1';
+                } catch (_) {}
+                togglePtxFilters(id, null, open, true);
+            });
+        }
+
+        function setKanbanMobileCol(estado, btn) {
+            document.querySelectorAll('.kb-mobile-col-btn').forEach(b => {
+                b.classList.toggle('active', b === btn || b.dataset.kbMobCol === estado);
+            });
+            document.querySelectorAll('#kanban-board .kanban-col').forEach(col => {
+                col.classList.toggle('kb-mobile-active', col.dataset.kbCol === estado);
+            });
+            playSynthSound('click_tab');
+        }
+
+        function switchFinanzasSubtab(pane, btn) {
+            const targetId = `fin-pane-${pane}`;
+            document.querySelectorAll('#recursos .finanzas-subpane').forEach(p => p.classList.remove('active'));
+            const paneEl = $(targetId);
+            if (paneEl) paneEl.classList.add('active');
+            document.querySelectorAll('#finanzas-subtabs .reportes-subtab-btn').forEach(b => {
+                b.classList.toggle('active', b === btn || b.dataset.finPane === pane);
+            });
+            playSynthSound('click_tab');
+            requestAnimationFrame(() => setTimeout(() => {
+                if (typeof resizeActiveCharts === 'function') resizeActiveCharts();
+                renderIcons();
+            }, 40));
+        }
+
+        function setReportesComercialSection(sec, btn) {
+            document.querySelectorAll('#rep-pane-comercial .rep-section-pill').forEach(b => {
+                b.classList.toggle('active', b === btn || b.dataset.repSec === sec);
+            });
+            document.querySelectorAll('#rep-pane-comercial .rep-com-panel').forEach(panel => {
+                panel.classList.toggle('is-hidden', sec !== 'all' && panel.dataset.repSec !== sec);
+            });
+            playSynthSound('click_tab');
+            requestAnimationFrame(() => setTimeout(() => {
+                if (typeof resizeActiveCharts === 'function') resizeActiveCharts();
+                if ((sec === 'all' || sec === 'tendencias') && typeof renderRechartsWeeklyComparison === 'function') {
+                    renderRechartsWeeklyComparison();
+                }
+                renderIcons();
+            }, 40));
+        }
+
+        function switchClientDetailTab(tabName, btn) {
+            document.querySelectorAll('#client-detail-pane .client-detail-tab-btn').forEach(b => {
+                b.classList.toggle('active', b === btn || b.dataset.cdTab === tabName);
+            });
+            document.querySelectorAll('#client-detail-pane .client-detail-subpane').forEach(p => {
+                p.classList.toggle('active', p.id === `client-detail-sub-${tabName}`);
+            });
+            playSynthSound('click_tab');
+        }
+
+        function openExpandedChartModal(canvasId, title) {
+            const srcCanvas = $(canvasId);
+            const modal = $('chart-expand-modal');
+            const dstCanvas = $('chart-expand-canvas');
+            const titleEl = $('chart-expand-title');
+            if (!srcCanvas || !modal || !dstCanvas || typeof Chart === 'undefined') return;
+            const srcChart = Chart.getChart(srcCanvas);
+            if (!srcChart || !srcChart.config) {
+                showToast('Gráfica aún sin datos disponibles para ampliar');
+                return;
+            }
+            if (titleEl) titleEl.innerText = title || 'Vista Ampliada';
+            if (expandedChartInstance) {
+                try { expandedChartInstance.destroy(); } catch (_) {}
+                expandedChartInstance = null;
+            }
+            modal.classList.add('active');
+            playSynthSound('modal');
+            const cloneData = {
+                labels: Array.isArray(srcChart.data.labels) ? [...srcChart.data.labels] : [],
+                datasets: (srcChart.data.datasets || []).map(ds => ({
+                    ...ds,
+                    data: Array.isArray(ds.data) ? [...ds.data] : []
+                }))
+            };
+            const srcOpts = srcChart.options || {};
+            expandedChartInstance = new Chart(dstCanvas.getContext('2d'), {
+                type: srcChart.config.type,
+                data: cloneData,
+                options: {
+                    ...srcOpts,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 240 }
+                }
+            });
+            renderIcons();
+        }
+
+        function closeExpandedChartModal() {
+            const modal = $('chart-expand-modal');
+            if (modal) modal.classList.remove('active');
+            if (expandedChartInstance) {
+                try { expandedChartInstance.destroy(); } catch (_) {}
+                expandedChartInstance = null;
+            }
+        }
+
+        function initAdaptiveInterface2() {
+            applyInitialSidebarRailState();
+            bindSidebarRailTooltips();
+            applyDefaultAdaptiveDisclosures();
+            syncAdaptiveProfileUI();
+            if (!window.__ptxAdaptiveEscBound) {
+                window.__ptxAdaptiveEscBound = true;
+                window.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        closeMobileMoreSheet();
+                        closeExpandedChartModal();
+                    }
+                });
             }
         }
     </script>
