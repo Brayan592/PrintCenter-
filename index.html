@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>PRINTIX Ultra Performance 2.0 · V20.27.02.000</title>
-    <meta name="description" content="Plataforma punto de venta y gestión integral PRINTIX Ultra Performance 2.0 V20.27.02.000: impresión, papelería, pedidos, finanzas e inteligencia operativa.">
-    <meta property="og:title" content="PRINTIX Ultra Performance 2.0 · V20.27.02.000">
-    <meta property="og:description" content="Plataforma punto de venta y gestión integral PRINTIX Ultra Performance 2.0 V20.27.02.000: impresión, papelería, pedidos, finanzas e inteligencia operativa.">
+    <title>PRINTIX Ultra Performance 2.0 · V20.27.01.150</title>
+    <meta name="description" content="Plataforma punto de venta y gestión integral PRINTIX V20.27.01.150: impresión, papelería, pedidos, finanzas día por día e inteligencia operativa.">
+    <meta property="og:title" content="PRINTIX Ultra Performance 2.0 · V20.27.01.150">
+    <meta property="og:description" content="Plataforma punto de venta y gestión integral PRINTIX V20.27.01.150: impresión, papelería, pedidos, finanzas día por día e inteligencia operativa.">
     <meta name="theme-color" content="#F7F8FC">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7650,6 +7650,61 @@
         .finanzas-bank-hero { padding: clamp(16px, 2.2vw, 22px); margin-bottom: 16px; }
         .finanzas-bank-metrics { gap: 10px; margin-top: 14px; }
         .finanzas-bank-metric-box { padding: 12px 14px; }
+        .fin-vxd-row-idle td { opacity: 0.58; }
+        .fin-vxd-row-today { background: rgba(22, 119, 242, 0.06); }
+        .fin-vxd-day-pill {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: var(--input-bg);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-left: 6px;
+        }
+        .fin-vxd-badge-hoy {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(22, 119, 242, 0.14);
+            color: var(--accent-color);
+            margin-left: 4px;
+        }
+        .fin-vxd-badge-peak {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(22, 163, 74, 0.14);
+            color: var(--success-color);
+            margin-left: 4px;
+        }
+        .fin-vxd-bar-track {
+            width: 64px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--input-bg);
+            overflow: hidden;
+            margin: 4px auto 0;
+        }
+        .fin-vxd-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #1677F2, #38BDF8);
+        }
+        #fin-vxd-foot td {
+            background: rgba(22, 119, 242, 0.07);
+            font-weight: 900;
+            border-top: 2px solid var(--accent-color);
+            border-bottom: none;
+        }
+        body.theme-dark #fin-vxd-foot td {
+            background: rgba(56, 189, 248, 0.10);
+        }
         @media (max-width: 767px) {
             .finanzas-bank-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .finanzas-apartados-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -8163,7 +8218,7 @@
                 <button id="pwa-install-btn" class="btn btn-secondary" style="display:none; width:100%; padding:8px 12px; font-size:12.5px; font-weight:800; color:var(--accent-color); min-height:36px;" onclick="handlePWAInstallClick()" data-tip="Instalar App (PWA)" title="Instalar App (PWA)">
                     <i data-lucide="download" size="15"></i> <span>Instalar App (PWA)</span>
                 </button>
-                <div id="app-version-label" style="font-size: 10.5px; color: var(--text-muted); text-align:center; font-weight:700; letter-spacing: 0.25px;">PRINTIX 2.0 · V20.27.01.100</div>
+                <div id="app-version-label" style="font-size: 10.5px; color: var(--text-muted); text-align:center; font-weight:700; letter-spacing: 0.25px;">PRINTIX 2.0 · V20.27.01.150</div>
             </div>
         </div>
 
@@ -9408,6 +9463,7 @@
                     <div class="reportes-subtabs stagger-item" id="finanzas-subtabs" role="tablist" aria-label="Vistas financieras">
                         <button type="button" class="reportes-subtab-btn active" data-fin-pane="resumen" onclick="switchFinanzasSubtab('resumen', this)"><i data-lucide="layout-grid" size="15"></i> Resumen y Fondos</button>
                         <button type="button" class="reportes-subtab-btn" data-fin-pane="fondos" onclick="switchFinanzasSubtab('fondos', this)"><i data-lucide="wallet" size="15"></i> Fondos Definitivos</button>
+                        <button type="button" class="reportes-subtab-btn" data-fin-pane="ventas-dia" onclick="switchFinanzasSubtab('ventas-dia', this)"><i data-lucide="calendar-range" size="15"></i> Ventas Día por Día</button>
                         <button type="button" class="reportes-subtab-btn" data-fin-pane="diario" onclick="switchFinanzasSubtab('diario', this)"><i data-lucide="calendar-days" size="15"></i> Registro Diario</button>
                         <button type="button" class="reportes-subtab-btn" data-fin-pane="gastos" onclick="switchFinanzasSubtab('gastos', this)"><i data-lucide="receipt" size="15"></i> Gastos y Ajustes</button>
                     </div>
@@ -9417,7 +9473,7 @@
                         <div class="summary-strip-4 stagger-item" id="finanzas-pay-methods-strip" style="margin-bottom:18px;"></div>
                         <div class="finanzas-apartados-grid stagger-item" id="finanzas-apartados-cards"></div>
 
-                        <div class="glass-panel stagger-item" style="margin-bottom:20px;">
+                        <div class="glass-panel stagger-item" style="margin-bottom:18px;">
                             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                                 <h3 style="font-size:17px; font-weight:900; margin:0; display:flex; align-items:center; gap:8px;">
                                     <i data-lucide="pie-chart" size="20" style="color:var(--accent-color);"></i> Distribución Visual de Fondos
@@ -9428,6 +9484,14 @@
                                 </div>
                             </div>
                             <div style="height:240px; position:relative;"><canvas id="finanzasDistChart"></canvas></div>
+                        </div>
+
+                        <div class="glass-panel stagger-item" id="fin-resumen-vxd-card" style="padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                            <div>
+                                <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-color);">Desglose Diario del Mes</div>
+                                <div id="fin-resumen-vxd-summary" style="font-size:14px; font-weight:800; color:var(--text-primary); margin-top:3px;">Calculando resumen día por día...</div>
+                            </div>
+                            <button type="button" class="btn btn-primary" style="padding:9px 14px; font-size:13px;" onclick="switchFinanzasSubtab('ventas-dia')"><i data-lucide="calendar-range" size="15"></i> Ver Tabla Ventas Día por Día</button>
                         </div>
                     </div>
 
@@ -9446,6 +9510,34 @@
                                 <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('export-conteo-fondos-jug', 'Fondos_Juguetes')"><i data-lucide="image" size="16"></i> Descargar</button>
                             </div>
                             <div class="table-responsive-wrapper" style="margin-bottom:0;"><table class="excel-table" style="border: 2px solid var(--warning-color); margin-bottom:0;"><thead id="tabla-definitiva-jug-head"></thead><tbody><tr id="conteo-final-jug-row"></tr></tbody></table></div>
+                        </div>
+                    </div>
+
+                    <div id="fin-pane-ventas-dia" class="finanzas-subpane">
+                        <div class="stagger-item glass-panel" id="export-ventas-dia-por-dia" style="position: relative;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                                <div>
+                                    <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-color);">Desglose Calendario Sincronizado</div>
+                                    <h3 style="font-size:20px; font-weight:900; margin:3px 0 0; display:flex; align-items:center; gap:8px;">
+                                        <i data-lucide="calendar-range" size="20" style="color:var(--accent-color);"></i> Ventas Día por Día
+                                    </h3>
+                                    <div id="fin-vxd-subtitle" style="font-size:12.5px; font-weight:700; color:var(--text-secondary); margin-top:2px;"></div>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                    <button type="button" class="btn btn-secondary" id="btn-fin-vxd-filter" style="padding:8px 12px; font-size:12.5px;" onclick="toggleFinVentasDiaFilter()"><i data-lucide="filter" size="14"></i> <span id="fin-vxd-filter-label">Solo días con ventas</span></button>
+                                    <button type="button" class="btn btn-secondary" id="btn-fin-vxd-sort" style="padding:8px 12px; font-size:12.5px;" onclick="toggleFinVentasDiaSort()"><i data-lucide="arrow-up-down" size="14"></i> <span id="fin-vxd-sort-label">Reciente primero</span></button>
+                                    <button type="button" class="btn btn-secondary" style="padding:8px 12px; font-size:12.5px;" onclick="exportFinanzasVentasDiaCSV()"><i data-lucide="download" size="14"></i> CSV</button>
+                                    <button type="button" class="btn btn-secondary" style="padding:8px 12px; font-size:12.5px;" onclick="downloadTableAsPNG('export-ventas-dia-por-dia', 'Ventas_Dia_Por_Dia')"><i data-lucide="image" size="16"></i> PNG</button>
+                                </div>
+                            </div>
+                            <div class="summary-strip-4" id="fin-vxd-kpis" style="margin-bottom:16px;"></div>
+                            <div class="table-responsive-wrapper" style="margin-bottom:0;">
+                                <table class="excel-table" style="margin-bottom:0;">
+                                    <thead id="fin-vxd-head"></thead>
+                                    <tbody id="fin-vxd-body"></tbody>
+                                    <tfoot id="fin-vxd-foot"></tfoot>
+                                </table>
+                            </div>
                         </div>
                     </div>
 
@@ -10174,11 +10266,11 @@
                                     </svg>
                                     <div>
                                         <div style="font-family:var(--font-display); font-size:22px; font-weight:800;">PRINTIX 2.0 <span style="font-weight:600; color:var(--text-secondary);">by PRINT CENTER</span></div>
-                                        <div style="font-size:13px; font-weight:800; color:var(--accent-color);">PRINTIX Ultra Performance 2.0 · V20.27.02.000</div>
+                                        <div style="font-size:13px; font-weight:800; color:var(--accent-color);">PRINTIX Ultra Performance 2.0 · V20.27.01.150</div>
                                     </div>
                                 </div>
                                 <p style="font-size:13.5px; color:var(--text-secondary); font-weight:600; line-height:1.55; margin:0 0 16px 0;">
-                                    12 módulos unificados con arquitectura Ultra Performance 2.0: compresión HTTP nativa, carga progresiva bajo demanda, paginación inteligente de listas, perfiles adaptativos de RAM/GPU, Fondos Definitivos sincronizados y asistentes especializados.
+                                    12 módulos unificados con arquitectura Ultra Performance 2.0: tabla de Ventas Día por Día en Finanzas sincronizada con Fondos Definitivos, compresión HTTP nativa, carga bajo demanda y perfiles adaptativos de RAM/GPU.
                                 </p>
                                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:10px;" id="cfg-diagnostics-grid"></div>
                             </div>
@@ -10680,7 +10772,7 @@
             </div>
 
             <div class="mobile-more-footer">
-                <span id="mobile-more-sync-pill" style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">PRINTIX 2.0 · V20.27.01.100</span>
+                <span id="mobile-more-sync-pill" style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">PRINTIX 2.0 · V20.27.01.150</span>
                 <div style="display:flex; gap:8px; align-items:center;">
                     <button type="button" id="mobile-more-pwa-btn" class="btn btn-secondary" style="display:none; padding:7px 11px; font-size:12px;" onclick="closeMobileMoreSheet(); handlePWAInstallClick();"><i data-lucide="download" size="14"></i> Instalar</button>
                     <button type="button" class="btn btn-danger" style="padding:7px 12px; font-size:12px;" onclick="closeMobileMoreSheet(); logout();"><i data-lucide="log-out" size="14"></i> Salir</button>
@@ -11228,7 +11320,7 @@
             } else {
                 if (sideSyncBtn) sideSyncBtn.classList.remove('synced');
                 if (sideSyncTxt) sideSyncTxt.innerText = 'Sin enlazar';
-                if (mobMoreSyncPill) mobMoreSyncPill.innerText = 'PRINTIX 2.0 · V20.27.01.100';
+                if (mobMoreSyncPill) mobMoreSyncPill.innerText = 'PRINTIX 2.0 · V20.27.01.150';
 
                 if (cfgPaneConnected) cfgPaneConnected.style.display = 'none';
                 if (cfgPaneDisconnected) cfgPaneDisconnected.style.display = 'block';
@@ -21684,7 +21776,7 @@
             grid.innerHTML = `
                 <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Versión Activa</div>
-                    <div style="font-size:14px; font-weight:900; color:var(--accent-color); margin-top:4px;">V20.27.02.000</div>
+                    <div style="font-size:14px; font-weight:900; color:var(--accent-color); margin-top:4px;">V20.27.01.150</div>
                 </div>
                 <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Perfil Rendimiento</div>
@@ -22836,11 +22928,17 @@
             tbody.innerHTML = ''; 
             const dailyData = {}; 
             const daysInMonth = new Date(añoSeleccionado, mesIndex + 1, 0).getDate(); 
-            for (let i = 1; i <= daysInMonth; i++) dailyData[`${mesSeleccionado}-${String(i).padStart(2, '0')}`] = { ventaNormal: 0, costoNormal: 0, ventaJuguetes: 0, costoJuguetes: 0, gastoDiario: 0 }; 
+            for (let i = 1; i <= daysInMonth; i++) {
+                dailyData[`${mesSeleccionado}-${String(i).padStart(2, '0')}`] = {
+                    ventaNormal: 0, costoNormal: 0, ventaJuguetes: 0, costoJuguetes: 0, gastoDiario: 0,
+                    tickets: 0, efectivo: 0, digital: 0, fiar: 0, utilidad: 0
+                };
+            }
             
             ventasMesActualList.forEach(v => { 
                 const dStr = getLocalDayKey(v.fecha); 
                 const totalVenta = Number(v.total) || 0;
+                const utilVenta = Number(v.ganancia) || 0;
                 let vN = 0, cN = 0, vJ = 0, cJ = 0; 
                 if (v.tipoRegistro === 'diario' || !Array.isArray(v.productos) || v.productos.length === 0) {
                     vN = totalVenta;
@@ -22873,6 +22971,11 @@
                     dailyData[dStr].costoNormal += cN; 
                     dailyData[dStr].ventaJuguetes += vJ; 
                     dailyData[dStr].costoJuguetes += cJ; 
+                    dailyData[dStr].tickets += 1;
+                    dailyData[dStr].utilidad += utilVenta;
+                    if (v.pago === 'Tarjeta' || v.pago === 'Transferencia') dailyData[dStr].digital += totalVenta;
+                    else if (v.pago === 'Fiar') dailyData[dStr].fiar += totalVenta;
+                    else dailyData[dStr].efectivo += totalVenta;
                 } 
             }); 
             
@@ -22888,19 +22991,30 @@
             }); 
             
             let totalV_normal = 0, totalV_juguetes = 0, totalC_juguetes = 0; 
-            Object.keys(dailyData).sort().reverse().forEach(k => { 
+            const dailyKeysDesc = Object.keys(dailyData).sort().reverse();
+            tbody.innerHTML = dailyKeysDesc.map(k => { 
                 const d = dailyData[k]; 
                 const montosDia = calcularDistribucion(d.ventaNormal, distribuciones);
                 const gananciaRealJuguetes = d.ventaJuguetes - d.costoJuguetes; 
                 totalV_normal += d.ventaNormal; 
                 totalV_juguetes += d.ventaJuguetes; 
                 totalC_juguetes += d.costoJuguetes; 
-                const tr = document.createElement('tr'); 
-                tr.innerHTML = `<td style="font-weight:800;">${k}</td> <td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(d.ventaNormal).toFixed(2)}</td> <td style="font-weight:700; color:${d.gastoDiario > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}">${fmtExpenseCell(d.gastoDiario)}</td> ${distribuciones.map((dist, idx) => `<td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(montosDia[idx]).toFixed(2)}</td>`).join('')} <td style="font-weight:900; color:${gananciaRealJuguetes > 0 ? 'var(--warning-color)' : 'var(--text-secondary)'}">${fmtMoneySigned(gananciaRealJuguetes)}</td>`; 
-                tbody.appendChild(tr); 
-            }); 
+                return `<tr><td style="font-weight:800;">${k}</td> <td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(d.ventaNormal).toFixed(2)}</td> <td style="font-weight:700; color:${d.gastoDiario > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}">${fmtExpenseCell(d.gastoDiario)}</td> ${distribuciones.map((dist, idx) => `<td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(montosDia[idx]).toFixed(2)}</td>`).join('')} <td style="font-weight:900; color:${gananciaRealJuguetes > 0 ? 'var(--warning-color)' : 'var(--text-secondary)'}">${fmtMoneySigned(gananciaRealJuguetes)}</td></tr>`; 
+            }).join(''); 
             totalV_normal = cleanZero(totalV_normal);
             totalV_juguetes = cleanZero(totalV_juguetes);
+
+            if (typeof renderFinanzasVentasDiaPorDia === 'function') {
+                renderFinanzasVentasDiaPorDia({
+                    mesSeleccionado,
+                    daysInMonth,
+                    dailyData,
+                    ventasMesActual,
+                    totalV_normal,
+                    totalV_juguetes,
+                    gDiarioTotal
+                });
+            }
             
             let theadHtmlDefinitivo = ``; 
             distribuciones.forEach(d => { 
@@ -23195,6 +23309,209 @@
                 } 
             } 
             renderIcons(); 
+        }
+
+        let finVentasDiaOnlyActive = false;
+        let finVentasDiaSortAsc = false;
+        let __lastFinVentasDiaPayload = null;
+
+        function toggleFinVentasDiaFilter() {
+            finVentasDiaOnlyActive = !finVentasDiaOnlyActive;
+            playSynthSound('click_tab');
+            if (__lastFinVentasDiaPayload) renderFinanzasVentasDiaPorDia(__lastFinVentasDiaPayload);
+        }
+
+        function toggleFinVentasDiaSort() {
+            finVentasDiaSortAsc = !finVentasDiaSortAsc;
+            playSynthSound('click_tab');
+            if (__lastFinVentasDiaPayload) renderFinanzasVentasDiaPorDia(__lastFinVentasDiaPayload);
+        }
+
+        function exportFinanzasVentasDiaCSV() {
+            if (!__lastFinVentasDiaPayload) return;
+            const { mesSeleccionado, dailyData } = __lastFinVentasDiaPayload;
+            const rows = [['Fecha', 'Dia', 'Operaciones', 'Efectivo', 'Tarjeta_Transf', 'Por_Cobrar_Fiar', 'Copias_Servicios', 'Juguetes_Extras', 'Venta_Total_Dia', 'Gasto_Dia', 'Utilidad_Est']];
+            const keys = Object.keys(dailyData).sort();
+            if (!finVentasDiaSortAsc) keys.reverse();
+            keys.forEach(k => {
+                const d = dailyData[k];
+                const totDia = (d.ventaNormal || 0) + (d.ventaJuguetes || 0);
+                if (finVentasDiaOnlyActive && totDia <= 0 && (d.gastoDiario || 0) === 0 && (d.tickets || 0) === 0) return;
+                const [y, m, day] = k.split('-').map(Number);
+                const dayName = new Date(y, m - 1, day).toLocaleDateString('es-MX', { weekday: 'short' });
+                rows.push([
+                    k,
+                    dayName,
+                    d.tickets || 0,
+                    (d.efectivo || 0).toFixed(2),
+                    (d.digital || 0).toFixed(2),
+                    (d.fiar || 0).toFixed(2),
+                    (d.ventaNormal || 0).toFixed(2),
+                    (d.ventaJuguetes || 0).toFixed(2),
+                    totDia.toFixed(2),
+                    (d.gastoDiario || 0).toFixed(2),
+                    (d.utilidad || 0).toFixed(2)
+                ]);
+            });
+            const csvContent = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Ventas_Dia_Por_Dia_${mesSeleccionado}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(`CSV exportado (${mesSeleccionado})`);
+        }
+
+        function renderFinanzasVentasDiaPorDia(payload) {
+            if (!payload) return;
+            __lastFinVentasDiaPayload = payload;
+            const { mesSeleccionado, daysInMonth, dailyData, ventasMesActual, totalV_normal, totalV_juguetes, gDiarioTotal } = payload;
+
+            const headEl = $('fin-vxd-head');
+            const bodyEl = $('fin-vxd-body');
+            const footEl = $('fin-vxd-foot');
+            const kpisEl = $('fin-vxd-kpis');
+            const subEl = $('fin-vxd-subtitle');
+            const filterLbl = $('fin-vxd-filter-label');
+            const sortLbl = $('fin-vxd-sort-label');
+            const resumenPreviewEl = $('fin-resumen-vxd-summary');
+
+            const todayStr = getLocalISO().slice(0, 10);
+            const [ySel, mSel] = mesSeleccionado.split('-').map(Number);
+            const monthTitle = new Date(ySel, mSel - 1, 1).toLocaleDateString('es-MX', { month: 'long', year: 'numeric' });
+            const keysAll = Object.keys(dailyData).sort();
+
+            let activeDays = 0;
+            let totalOps = 0;
+            let totalEfec = 0;
+            let totalDig = 0;
+            let totalUtil = 0;
+            let bestDayKey = '';
+            let bestDayVal = 0;
+
+            keysAll.forEach(k => {
+                const d = dailyData[k];
+                const totDia = (d.ventaNormal || 0) + (d.ventaJuguetes || 0);
+                if (totDia > 0 || (d.tickets || 0) > 0) activeDays++;
+                if (totDia > bestDayVal) {
+                    bestDayVal = totDia;
+                    bestDayKey = k;
+                }
+                totalOps += (d.tickets || 0);
+                totalEfec += (d.efectivo || 0);
+                totalDig += (d.digital || 0);
+                totalUtil += (d.utilidad || 0);
+            });
+
+            const promActivo = activeDays > 0 ? (ventasMesActual / activeDays) : 0;
+
+            if (resumenPreviewEl) {
+                const bestTxt = bestDayVal > 0 ? ` · Mejor día: ${bestDayKey} ($${bestDayVal.toFixed(2)})` : '';
+                resumenPreviewEl.innerText = `${activeDays} de ${daysInMonth} días con ventas · ${totalOps} ops. · Promedio activo: $${promActivo.toFixed(2)}${bestTxt}`;
+            }
+
+            if (!headEl || !bodyEl || !footEl) return;
+
+            if (filterLbl) filterLbl.innerText = finVentasDiaOnlyActive ? 'Mostrando solo con ventas' : 'Solo días con ventas';
+            if ($('btn-fin-vxd-filter')) {
+                $('btn-fin-vxd-filter').style.borderColor = finVentasDiaOnlyActive ? 'var(--accent-color)' : '';
+                $('btn-fin-vxd-filter').style.color = finVentasDiaOnlyActive ? 'var(--accent-color)' : '';
+            }
+            if (sortLbl) sortLbl.innerText = finVentasDiaSortAsc ? 'Día 1 → Fin' : 'Reciente primero';
+
+            if (subEl) {
+                subEl.innerText = `${monthTitle.charAt(0).toUpperCase() + monthTitle.slice(1)} · ${activeDays} días activos de ${daysInMonth} · Sincronizado con Ventas Totales ($${ventasMesActual.toFixed(2)})`;
+            }
+
+            if (kpisEl) {
+                kpisEl.innerHTML = `
+                    <div class="summary-strip-card">
+                        <span class="summary-strip-label">Ventas del Mes</span>
+                        <span class="summary-strip-val" style="color:var(--accent-color);">$${ventasMesActual.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-strip-card">
+                        <span class="summary-strip-label">Días Activos / Ops.</span>
+                        <span class="summary-strip-val">${activeDays}/${daysInMonth} <span style="font-size:12px; color:var(--text-secondary);">(${totalOps} ops)</span></span>
+                    </div>
+                    <div class="summary-strip-card">
+                        <span class="summary-strip-label">Promedio Día Activo</span>
+                        <span class="summary-strip-val" style="color:var(--success-color);">$${promActivo.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-strip-card">
+                        <span class="summary-strip-label">Mejor Día</span>
+                        <span class="summary-strip-val" style="color:var(--warning-color);">${bestDayVal > 0 ? `$${bestDayVal.toFixed(2)} <span style="font-size:11px; color:var(--text-secondary);">(${bestDayKey.slice(5)})</span>` : '$0.00'}</span>
+                    </div>`;
+            }
+
+            headEl.innerHTML = `<tr>
+                <th style="text-align:left;">Fecha / Día</th>
+                <th>Ops.</th>
+                <th>Efectivo</th>
+                <th>Tarj. / Transf.</th>
+                <th>Copias / Serv.</th>
+                <th style="color:var(--warning-color);">Juguetes</th>
+                <th style="color:var(--accent-color);">Venta Total Día</th>
+                <th style="color:var(--danger-color);">Gto. Día</th>
+                <th style="color:var(--success-color);">Utilidad Est.</th>
+                <th>% Mes</th>
+            </tr>`;
+
+            const displayKeys = finVentasDiaSortAsc ? [...keysAll] : [...keysAll].reverse();
+            const filteredKeys = finVentasDiaOnlyActive
+                ? displayKeys.filter(k => {
+                    const d = dailyData[k];
+                    return ((d.ventaNormal || 0) + (d.ventaJuguetes || 0)) > 0 || (d.gastoDiario || 0) > 0 || (d.tickets || 0) > 0;
+                })
+                : displayKeys;
+
+            if (filteredKeys.length === 0) {
+                bodyEl.innerHTML = `<tr><td colspan="10" style="padding:28px; text-align:center; font-weight:700; color:var(--text-secondary);">No hay ventas registradas en ${monthTitle}.</td></tr>`;
+            } else {
+                bodyEl.innerHTML = filteredKeys.map(k => {
+                    const d = dailyData[k];
+                    const totDia = (d.ventaNormal || 0) + (d.ventaJuguetes || 0);
+                    const isEmpty = totDia <= 0 && (d.gastoDiario || 0) === 0 && (d.tickets || 0) === 0;
+                    const isHoy = k === todayStr;
+                    const isBest = bestDayVal > 0 && k === bestDayKey;
+                    const [yy, mm, dd] = k.split('-').map(Number);
+                    const weekday = new Date(yy, mm - 1, dd).toLocaleDateString('es-MX', { weekday: 'short' });
+                    const sharePct = ventasMesActual > 0 ? (totDia / ventasMesActual) * 100 : 0;
+                    const rowCls = [isEmpty ? 'fin-vxd-row-idle' : '', isHoy ? 'fin-vxd-row-today' : ''].filter(Boolean).join(' ');
+                    const barW = Math.min(100, bestDayVal > 0 ? (totDia / bestDayVal) * 100 : 0);
+
+                    return `<tr class="${rowCls}">
+                        <td style="text-align:left; font-weight:800; white-space:nowrap;">${k}<span class="fin-vxd-day-pill">${weekday}</span>${isHoy ? '<span class="fin-vxd-badge-hoy">Hoy</span>' : ''}${isBest ? '<span class="fin-vxd-badge-peak">Pico</span>' : ''}</td>
+                        <td style="font-weight:700; font-variant-numeric:tabular-nums;">${d.tickets || 0}</td>
+                        <td style="font-weight:700; font-variant-numeric:tabular-nums;">$${(d.efectivo || 0).toFixed(2)}</td>
+                        <td style="font-weight:700; font-variant-numeric:tabular-nums;">$${(d.digital || 0).toFixed(2)}</td>
+                        <td style="font-weight:700; font-variant-numeric:tabular-nums;">$${(d.ventaNormal || 0).toFixed(2)}</td>
+                        <td style="font-weight:700; color:${d.ventaJuguetes > 0 ? 'var(--warning-color)' : 'var(--text-secondary)'}; font-variant-numeric:tabular-nums;">$${(d.ventaJuguetes || 0).toFixed(2)}</td>
+                        <td style="font-weight:900; font-size:14.5px; color:${totDia > 0 ? 'var(--accent-color)' : 'var(--text-secondary)'}; font-variant-numeric:tabular-nums;">$${totDia.toFixed(2)}</td>
+                        <td style="font-weight:700; color:${d.gastoDiario > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; font-variant-numeric:tabular-nums;">${d.gastoDiario > 0 ? `-$${d.gastoDiario.toFixed(2)}` : '$0.00'}</td>
+                        <td style="font-weight:800; color:${d.utilidad > 0 ? 'var(--success-color)' : 'var(--text-secondary)'}; font-variant-numeric:tabular-nums;">$${(d.utilidad || 0).toFixed(2)}</td>
+                        <td style="font-weight:800; font-variant-numeric:tabular-nums;">${sharePct.toFixed(1)}%<div class="fin-vxd-bar-track"><div class="fin-vxd-bar-fill" style="width:${barW.toFixed(1)}%;"></div></div></td>
+                    </tr>`;
+                }).join('');
+            }
+
+            footEl.innerHTML = `<tr>
+                <td style="text-align:left;">TOTAL DEL MES (${activeDays} días activos)</td>
+                <td>${totalOps}</td>
+                <td>$${totalEfec.toFixed(2)}</td>
+                <td>$${totalDig.toFixed(2)}</td>
+                <td>$${totalV_normal.toFixed(2)}</td>
+                <td style="color:var(--warning-color);">$${totalV_juguetes.toFixed(2)}</td>
+                <td style="color:var(--accent-color); font-size:15px;">$${ventasMesActual.toFixed(2)}</td>
+                <td style="color:var(--danger-color);">${gDiarioTotal > 0 ? `-$${gDiarioTotal.toFixed(2)}` : '$0.00'}</td>
+                <td style="color:var(--success-color);">$${totalUtil.toFixed(2)}</td>
+                <td>${ventasMesActual > 0 ? '100.0%' : '0.0%'}</td>
+            </tr>`;
+
+            renderIcons($('fin-pane-ventas-dia') || undefined);
         }
 
         function openDetalleFondos(key, title) {

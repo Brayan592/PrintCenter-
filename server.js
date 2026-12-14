@@ -9,7 +9,7 @@ import * as webpush from 'web-push';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const APP_VERSION = 'PRINTIX Ultra Performance 2.0 · V20.27.02.000';
+const APP_VERSION = 'PRINTIX Ultra Performance 2.0 · V20.27.01.150';
 
 const app = express();
 app.disable('x-powered-by');
