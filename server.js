@@ -1,6 +1,7 @@
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
+import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, Type, ThinkingLevel } from '@google/genai';
 import * as webpush from 'web-push';
@@ -8,9 +9,11 @@ import * as webpush from 'web-push';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const APP_VERSION = 'PRINTIX Adaptive Interface 2.0 · V20.27.01.100';
+const APP_VERSION = 'PRINTIX Ultra Performance 2.0 · V20.27.02.000';
 
 const app = express();
+app.disable('x-powered-by');
+app.set('etag', 'weak');
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json({ limit: '25mb' }));
@@ -27,6 +30,166 @@ app.use((req, res, next) => {
   next();
 });
 
+// Compresión HTTP nativa (Brotli / Gzip) sin dependencias externas, omitiendo streams SSE
+const COMPRESSIBLE_MIME_RE = /^(?:text\/|application\/(?:javascript|json|manifest\+json|xml)|image\/svg\+xml)/i;
+app.use((req, res, next) => {
+  if (req.method === 'HEAD' || req.path === '/api/sync/stream' || req.path === '/api/push/stream') {
+    return next();
+  }
+  const acceptEncoding = String(req.headers['accept-encoding'] || '');
+  const useBr = /\bbr\b/i.test(acceptEncoding);
+  const useGzip = !useBr && /\bgzip\b/i.test(acceptEncoding);
+  if (!useBr && !useGzip) return next();
+
+  const origWrite = res.write.bind(res);
+  const origEnd = res.end.bind(res);
+  const origWriteHead = res.writeHead.bind(res);
+
+  let compressor = null;
+  let compressionDecided = false;
+
+  const ensureCompressor = () => {
+    if (compressionDecided) return;
+    compressionDecided = true;
+    const status = res.statusCode || 200;
+    const cType = String(res.getHeader('Content-Type') || '');
+    const alreadyEncoded = Boolean(res.getHeader('Content-Encoding'));
+    const lenHeader = Number(res.getHeader('Content-Length') || 0);
+    if (
+      status === 204 ||
+      status === 304 ||
+      alreadyEncoded ||
+      (lenHeader > 0 && lenHeader < 512) ||
+      !COMPRESSIBLE_MIME_RE.test(cType)
+    ) {
+      return;
+    }
+
+    res.removeHeader('Content-Length');
+    res.setHeader('Content-Encoding', useBr ? 'br' : 'gzip');
+    res.setHeader('Vary', 'Accept-Encoding');
+
+    compressor = useBr
+      ? zlib.createBrotliCompress({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } })
+      : zlib.createGzip({ level: 6 });
+
+    compressor.on('data', (chunk) => {
+      origWrite(chunk);
+    });
+    compressor.on('end', () => {
+      origEnd();
+    });
+    compressor.on('error', () => {
+      compressor = null;
+      origEnd();
+    });
+  };
+
+  res.writeHead = function (statusCode, statusMessage, headers) {
+    if (typeof statusMessage === 'object' && statusMessage !== null) {
+      headers = statusMessage;
+      statusMessage = undefined;
+    }
+    if (headers && typeof headers === 'object') {
+      for (const [k, v] of Object.entries(headers)) {
+        res.setHeader(k, v);
+      }
+    }
+    res.statusCode = statusCode;
+    ensureCompressor();
+    if (statusMessage !== undefined) {
+      return origWriteHead(statusCode, statusMessage);
+    }
+    return origWriteHead(statusCode);
+  };
+
+  res.write = function (chunk, encoding, cb) {
+    ensureCompressor();
+    if (compressor) {
+      return compressor.write(chunk, encoding, cb);
+    }
+    return origWrite(chunk, encoding, cb);
+  };
+
+  res.end = function (chunk, encoding, cb) {
+    if (typeof chunk === 'function') {
+      cb = chunk;
+      chunk = undefined;
+      encoding = undefined;
+    } else if (typeof encoding === 'function') {
+      cb = encoding;
+      encoding = undefined;
+    }
+    ensureCompressor();
+    if (compressor) {
+      if (chunk !== undefined && chunk !== null) {
+        compressor.end(chunk, encoding, cb);
+      } else {
+        compressor.end(cb);
+      }
+      return res;
+    }
+    return origEnd(chunk, encoding, cb);
+  };
+
+  next();
+});
+
+// Cache pre-comprimido en memoria para index.html (evita recomprimir 1.6MB en cada visita)
+const indexFilePath = path.join(__dirname, 'index.html');
+let cachedIndexAsset = { mtimeMs: 0, raw: null, br: null, gzip: null, etag: '' };
+function getCompressedIndexAsset() {
+  try {
+    const stat = fs.statSync(indexFilePath);
+    if (!cachedIndexAsset.raw || cachedIndexAsset.mtimeMs !== stat.mtimeMs) {
+      const raw = fs.readFileSync(indexFilePath);
+      const br = zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 6 } });
+      const gzip = zlib.gzipSync(raw, { level: 7 });
+      cachedIndexAsset = {
+        mtimeMs: stat.mtimeMs,
+        raw,
+        br,
+        gzip,
+        etag: `W/"ptx-${stat.mtimeMs.toString(36)}-${raw.length.toString(36)}"`
+      };
+    }
+  } catch (err) {
+    console.warn('Error leyendo index.html:', err.message);
+  }
+  return cachedIndexAsset;
+}
+
+function sendOptimizedIndexHtml(req, res) {
+  const asset = getCompressedIndexAsset();
+  if (!asset.raw) {
+    return res.sendFile(indexFilePath);
+  }
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  res.setHeader('ETag', asset.etag);
+  res.setHeader('Vary', 'Accept-Encoding');
+
+  if (req.headers['if-none-match'] === asset.etag) {
+    return res.status(304).end();
+  }
+
+  const ae = String(req.headers['accept-encoding'] || '');
+  if (/\bbr\b/i.test(ae) && asset.br) {
+    res.setHeader('Content-Encoding', 'br');
+    res.setHeader('Content-Length', asset.br.length);
+    return res.send(asset.br);
+  }
+  if (/\bgzip\b/i.test(ae) && asset.gzip) {
+    res.setHeader('Content-Encoding', 'gzip');
+    res.setHeader('Content-Length', asset.gzip.length);
+    return res.send(asset.gzip);
+  }
+  res.setHeader('Content-Length', asset.raw.length);
+  return res.send(asset.raw);
+}
+
+app.get(['/', '/index.html'], sendOptimizedIndexHtml);
+
 // Cabeceras PWA estrictas para Service Worker y Web App Manifest
 app.get('/sw.js', (req, res) => {
   res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
@@ -41,7 +204,18 @@ app.get('/manifest.json', (req, res) => {
   res.sendFile(path.join(__dirname, 'manifest.json'));
 });
 
-app.use(express.static(__dirname));
+app.use(express.static(__dirname, {
+  etag: true,
+  lastModified: true,
+  index: false,
+  setHeaders: (res, filePath) => {
+    if (/\.(?:png|jpg|jpeg|webp|svg|ico|woff2?)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    } else if (/\.html$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    }
+  }
+}));
 
 // Endpoint de verificación de estado y conectividad
 app.get('/api/health', (req, res) => {
@@ -50,6 +224,7 @@ app.get('/api/health', (req, res) => {
     version: APP_VERSION,
     timestamp: Date.now(),
     server: 'PRINTIX Cloud Sync',
+    compression: true,
     capabilities: {
       aiGemini: Boolean(process.env.GEMINI_API_KEY),
       webPush: true,
@@ -69,13 +244,35 @@ try {
   console.warn('Iniciando syncRooms en memoria:', e.message);
 }
 
-function persistRooms() {
+let persistRoomsTimer = null;
+let persistRoomsDirty = false;
+function flushRoomsSync() {
+  if (persistRoomsTimer) {
+    clearTimeout(persistRoomsTimer);
+    persistRoomsTimer = null;
+  }
+  if (!persistRoomsDirty) return;
+  persistRoomsDirty = false;
   try {
-    fs.writeFileSync(roomsFile, JSON.stringify(syncRooms, null, 2));
+    fs.writeFileSync(roomsFile, JSON.stringify(syncRooms));
   } catch (e) {
     console.warn('Error persistiendo sync rooms:', e.message);
   }
 }
+function persistRooms() {
+  persistRoomsDirty = true;
+  if (persistRoomsTimer) return;
+  persistRoomsTimer = setTimeout(() => {
+    persistRoomsTimer = null;
+    if (!persistRoomsDirty) return;
+    persistRoomsDirty = false;
+    fs.writeFile(roomsFile, JSON.stringify(syncRooms), (err) => {
+      if (err) console.warn('Error persistiendo sync rooms:', err.message);
+    });
+  }, 180);
+}
+process.once('SIGINT', () => { flushRoomsSync(); process.exit(0); });
+process.once('SIGTERM', () => { flushRoomsSync(); process.exit(0); });
 
 // Mapa de conexiones SSE activas por código de sala: normCode -> Set<Response>
 const sseConnections = new Map();

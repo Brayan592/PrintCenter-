@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>PRINTIX Adaptive Interface 2.0 · V20.27.01.100</title>
-    <meta name="description" content="Plataforma punto de venta y gestión integral PRINTIX Adaptive Interface 2.0 V20.27.01.100: impresión, papelería, pedidos, finanzas e inteligencia operativa.">
-    <meta property="og:title" content="PRINTIX Adaptive Interface 2.0 · V20.27.01.100">
-    <meta property="og:description" content="Plataforma punto de venta y gestión integral PRINTIX Adaptive Interface 2.0 V20.27.01.100: impresión, papelería, pedidos, finanzas e inteligencia operativa.">
+    <title>PRINTIX Ultra Performance 2.0 · V20.27.02.000</title>
+    <meta name="description" content="Plataforma punto de venta y gestión integral PRINTIX Ultra Performance 2.0 V20.27.02.000: impresión, papelería, pedidos, finanzas e inteligencia operativa.">
+    <meta property="og:title" content="PRINTIX Ultra Performance 2.0 · V20.27.02.000">
+    <meta property="og:description" content="Plataforma punto de venta y gestión integral PRINTIX Ultra Performance 2.0 V20.27.02.000: impresión, papelería, pedidos, finanzas e inteligencia operativa.">
     <meta name="theme-color" content="#F7F8FC">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,20 +16,185 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23101B33'/%3E%3Cstop offset='100%25' stop-color='%231677F2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='13' fill='url(%23g)'/%3E%3Cpath d='M13 13h14c6.1 0 10 3.5 10 9s-3.9 9-10 9h-6.5v6.5H13V13zm7.5 6v6H26c2.6 0 4.2-1.2 4.2-3s-1.6-3-4.2-3h-5.5z' fill='%23ffffff'/%3E%3Crect x='27' y='31' width='9' height='6.5' rx='2.2' fill='%23EAF1FF'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Bibliotecas externas -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <!-- React 18 + ReactDOM + Recharts para visualización de tendencias semanales -->
-    <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.min.js"></script>
-    <!-- MQTT para enlace multi-dispositivo en tiempo real (P2P y Nube universal) -->
-    <script src="https://cdn.jsdelivr.net/npm/mqtt@5.3.4/dist/mqtt.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <!-- Ultra Performance 2.0: Bootstrap ligero + carga bajo demanda (0 bloqueos en <head>) -->
+    <script>
+        (function() {
+            const perfStart = performance.now();
+            window.__PTX_PERF_METRICS = {
+                bootStart: perfStart,
+                firstPaintMs: null,
+                lcpMs: null,
+                cls: 0,
+                inpMaxMs: 0,
+                loadedLibs: {}
+            };
+            if ('PerformanceObserver' in window) {
+                try {
+                    new PerformanceObserver(list => {
+                        const entries = list.getEntries();
+                        if (entries.length) {
+                            window.__PTX_PERF_METRICS.lcpMs = Math.round(entries[entries.length - 1].startTime);
+                        }
+                    }).observe({ type: 'largest-contentful-paint', buffered: true });
+                } catch (_) {}
+                try {
+                    new PerformanceObserver(list => {
+                        for (const entry of list.getEntries()) {
+                            if (!entry.hadRecentInput) window.__PTX_PERF_METRICS.cls += entry.value || 0;
+                        }
+                    }).observe({ type: 'layout-shift', buffered: true });
+                } catch (_) {}
+                try {
+                    new PerformanceObserver(list => {
+                        for (const entry of list.getEntries()) {
+                            if (entry.duration > window.__PTX_PERF_METRICS.inpMaxMs) {
+                                window.__PTX_PERF_METRICS.inpMaxMs = Math.round(entry.duration);
+                            }
+                        }
+                    }).observe({ type: 'event', durationThreshold: 40, buffered: true });
+                } catch (_) {}
+            }
+
+            function detectDeviceProfile() {
+                const ram = Number(navigator.deviceMemory) || 0;
+                const cores = Number(navigator.hardwareConcurrency) || 0;
+                const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+                const saveData = Boolean(conn && conn.saveData);
+                const slowNet = Boolean(conn && /2g/i.test(conn.effectiveType || ''));
+                const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+                if (reducedMotion || saveData || slowNet || (ram > 0 && ram <= 2) || (cores > 0 && cores <= 2)) {
+                    return 'light';
+                }
+                if ((ram > 0 && ram <= 4) || (cores > 0 && cores <= 4) || window.innerWidth <= 768) {
+                    return 'balanced';
+                }
+                return 'full';
+            }
+
+            let savedMode = 'auto';
+            try { savedMode = localStorage.getItem('pos_perf_profile') || 'auto'; } catch (_) {}
+            if (!['auto', 'light', 'balanced', 'full'].includes(savedMode)) savedMode = 'auto';
+            const detected = detectDeviceProfile();
+            const active = savedMode === 'auto' ? detected : savedMode;
+
+            window.PTX_PERF = {
+                mode: savedMode,
+                detected,
+                active,
+                ram: Number(navigator.deviceMemory) || null,
+                cores: Number(navigator.hardwareConcurrency) || null,
+                isLight: active === 'light',
+                isBalanced: active === 'balanced',
+                isFull: active === 'full',
+                getPaginationLimits() {
+                    if (this.active === 'light') return { products: 40, inventory: 28, history: 20, orders: 25, clients: 25, chat: 18 };
+                    if (this.active === 'balanced') return { products: 60, inventory: 48, history: 35, orders: 40, clients: 40, chat: 30 };
+                    return { products: 80, inventory: 64, history: 45, orders: 50, clients: 50, chat: 40 };
+                },
+                applyBodyClasses() {
+                    if (!document.body) return;
+                    document.body.classList.remove('perf-light', 'perf-balanced', 'perf-full');
+                    document.body.classList.add('perf-' + this.active);
+                },
+                setMode(nextMode) {
+                    const normalized = ['auto', 'light', 'balanced', 'full'].includes(nextMode) ? nextMode : 'auto';
+                    this.mode = normalized;
+                    this.detected = detectDeviceProfile();
+                    this.active = normalized === 'auto' ? this.detected : normalized;
+                    this.isLight = this.active === 'light';
+                    this.isBalanced = this.active === 'balanced';
+                    this.isFull = this.active === 'full';
+                    try { localStorage.setItem('pos_perf_profile', normalized); } catch (_) {}
+                    this.applyBodyClasses();
+                    return this.active;
+                }
+            };
+            document.addEventListener('DOMContentLoaded', () => window.PTX_PERF.applyBodyClasses());
+
+            const libPromises = {};
+            function loadScriptUrl(src) {
+                return new Promise((resolve, reject) => {
+                    const existing = document.querySelector(`script[data-ptx-src="${src}"]`);
+                    if (existing && existing.dataset.loaded === '1') return resolve();
+                    const s = document.createElement('script');
+                    s.src = src;
+                    s.async = true;
+                    s.dataset.ptxSrc = src;
+                    s.onload = () => { s.dataset.loaded = '1'; resolve(); };
+                    s.onerror = () => reject(new Error('Failed: ' + src));
+                    document.head.appendChild(s);
+                });
+            }
+
+            window.ensurePtxLib = function(name) {
+                if (name === 'chart' && typeof window.Chart !== 'undefined') return Promise.resolve(window.Chart);
+                if (name === 'lucide' && typeof window.lucide !== 'undefined') return Promise.resolve(window.lucide);
+                if (name === 'sortable' && typeof window.Sortable !== 'undefined') return Promise.resolve(window.Sortable);
+                if (name === 'html2canvas' && typeof window.html2canvas !== 'undefined') return Promise.resolve(window.html2canvas);
+                if (name === 'mqtt' && typeof window.mqtt !== 'undefined') return Promise.resolve(window.mqtt);
+                if (name === 'recharts' && window.React && window.ReactDOM && window.Recharts) return Promise.resolve(window.Recharts);
+
+                if (libPromises[name]) return libPromises[name];
+
+                let p;
+                if (name === 'chart') {
+                    p = loadScriptUrl('https://cdn.jsdelivr.net/npm/chart.js').then(() => {
+                        window.__PTX_PERF_METRICS.loadedLibs.chart = true;
+                        if (typeof Chart !== 'undefined' && Chart.defaults) {
+                            const isDark = document.body?.classList.contains('theme-dark');
+                            Chart.defaults.color = isDark ? '#cbd5e1' : '#5E677A';
+                            Chart.defaults.borderColor = isDark ? 'rgba(148, 163, 184, 0.14)' : '#E9EDF4';
+                        }
+                        return window.Chart;
+                    });
+                } else if (name === 'lucide') {
+                    p = loadScriptUrl('https://unpkg.com/lucide@latest').then(() => {
+                        window.__PTX_PERF_METRICS.loadedLibs.lucide = true;
+                        return window.lucide;
+                    });
+                } else if (name === 'sortable') {
+                    p = loadScriptUrl('https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js').then(() => {
+                        window.__PTX_PERF_METRICS.loadedLibs.sortable = true;
+                        return window.Sortable;
+                    });
+                } else if (name === 'html2canvas') {
+                    p = loadScriptUrl('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js').then(() => {
+                        window.__PTX_PERF_METRICS.loadedLibs.html2canvas = true;
+                        return window.html2canvas;
+                    });
+                } else if (name === 'mqtt') {
+                    p = loadScriptUrl('https://cdn.jsdelivr.net/npm/mqtt@5.3.4/dist/mqtt.min.js').then(() => {
+                        window.__PTX_PERF_METRICS.loadedLibs.mqtt = true;
+                        return window.mqtt;
+                    });
+                } else if (name === 'recharts') {
+                    p = loadScriptUrl('https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js')
+                        .then(() => Promise.all([
+                            loadScriptUrl('https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js'),
+                            loadScriptUrl('https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js')
+                        ]))
+                        .then(() => loadScriptUrl('https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.min.js'))
+                        .then(() => {
+                            window.__PTX_PERF_METRICS.loadedLibs.recharts = true;
+                            return window.Recharts;
+                        });
+                } else {
+                    return Promise.resolve(null);
+                }
+
+                libPromises[name] = p.catch(err => {
+                    delete libPromises[name];
+                    console.warn('Lazy lib load warning (' + name + '):', err.message);
+                    return null;
+                });
+                return libPromises[name];
+            };
+        })();
+    </script>
+    <script defer src="https://unpkg.com/lucide@latest" onload="if(window.__PTX_PERF_METRICS) window.__PTX_PERF_METRICS.loadedLibs.lucide=true; if(typeof renderIcons==='function') renderIcons(document);"></script>
     
     <style>
         /* FIX DE TOUCH PARA TABLETS */
@@ -7606,6 +7771,93 @@
             .dash-quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
             .dash-qa-btn { padding: 14px 10px !important; font-size: 13px !important; }
         }
+        /* =========================================================
+           PRINTIX ULTRA PERFORMANCE 2.0 — RENDER & PERFILES GPU
+        ========================================================= */
+        .product-card, .inv-card, .history-card, .timeline-item, .client-list-item, .orders-ops-table tbody tr {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 115px;
+        }
+        body.perf-balanced {
+            --blur-surface: blur(12px) saturate(140%);
+        }
+        body.perf-balanced .kpi-dash-card,
+        body.perf-balanced .bento-box,
+        body.perf-balanced .product-card,
+        body.perf-balanced .inv-card,
+        body.perf-balanced .history-card,
+        body.perf-balanced .client-list-item,
+        body.perf-balanced .finanzas-apartado-card,
+        body.perf-balanced .finanzas-bank-hero,
+        body.perf-balanced .cart-sidebar,
+        body.perf-balanced .dash-quick-drawer {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        body.perf-light {
+            --blur-surface: none;
+            --shadow-sm: 0 1px 3px rgba(16, 27, 51, 0.06);
+            --shadow-md: 0 4px 12px rgba(16, 27, 51, 0.08);
+            --shadow-lg: 0 10px 24px rgba(16, 27, 51, 0.12);
+        }
+        body.perf-light *,
+        body.perf-light *::before,
+        body.perf-light *::after {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        body.perf-light .low-stock-pulse,
+        body.perf-light .sync-pulse-dot,
+        body.perf-light .pulse-anim {
+            animation: none !important;
+        }
+        body.perf-light .fade-in,
+        body.perf-light .stagger-item {
+            animation: none !important;
+        }
+        body.perf-light .tab-content.active,
+        body.perf-light .tab-content.leaving {
+            animation-duration: 0.01ms !important;
+        }
+        body.perf-light .sidebar,
+        body.perf-light .dynamic-island,
+        body.perf-light .ios-modal,
+        body.perf-light .glass-panel,
+        body.perf-light .kpi-dash-card,
+        body.perf-light .product-card {
+            background: var(--card-bg) !important;
+        }
+        .ptx-show-more-wrap {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 14px 10px 4px;
+        }
+        .ptx-perf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+        }
+        .ptx-perf-option {
+            text-align: left;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 13px 14px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .ptx-perf-option.is-active {
+            border-color: var(--accent-color);
+            background: var(--accent-soft);
+        }
     </style>
 </head>
 <body>
@@ -8520,7 +8772,7 @@
                                     <div style="display: flex; gap: 15px; margin-bottom: 18px;">
                                         <div class="search-container" style="flex: 1; margin:0;">
                                             <i data-lucide="search" size="20"></i>
-                                            <input type="text" id="search-product" placeholder="Buscar producto en inventario..." oninput="filterProducts(); toggleClear(this, 'clear-ventas')">
+                                            <input type="text" id="search-product" placeholder="Buscar producto en inventario..." oninput="ptxDebounceSearch('products', filterProducts, 90); toggleClear(this, 'clear-ventas')">
                                             <span id="clear-ventas" class="clear-icon" onclick="clearSearch('search-product', 'clear-ventas', filterProducts)">&times;</span>
                                         </div>
                                     </div>
@@ -8934,7 +9186,7 @@
                     <div class="kanban-toolbar">
                         <div class="search-container" style="flex:1 1 240px; margin:0;">
                             <i data-lucide="search" size="20"></i>
-                            <input type="text" id="search-pedidos" placeholder="Buscar pedidos por cliente, #ID o producto..." oninput="renderPedidos(); toggleClear(this, 'clear-pedidos')">
+                            <input type="text" id="search-pedidos" placeholder="Buscar pedidos por cliente, #ID o producto..." oninput="ptxDebounceSearch('pedidos', renderPedidos, 90); toggleClear(this, 'clear-pedidos')">
                             <span id="clear-pedidos" class="clear-icon" onclick="clearSearch('search-pedidos', 'clear-pedidos', renderPedidos)">&times;</span>
                         </div>
                         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -9025,7 +9277,7 @@
                         <div class="orders-ops-toolbar">
                             <div class="search-container" style="flex:2 1 240px; margin:0;">
                                 <i data-lucide="search" size="18"></i>
-                                <input type="text" id="search-pedidos-lista" placeholder="Buscar por #ID, cliente o producto..." oninput="renderPedidosLista()">
+                                <input type="text" id="search-pedidos-lista" placeholder="Buscar por #ID, cliente o producto..." oninput="ptxDebounceSearch('pedidos-lista', () => renderPedidosLista(true), 90)">
                             </div>
                             <button type="button" class="ptx-filter-toggle-btn" id="pedidos-lista-filters-toggle-btn" onclick="togglePtxFilters('pedidos-lista-filters-drawer', this)" aria-expanded="false">
                                 <i data-lucide="sliders-horizontal" size="15"></i> Filtros
@@ -9074,7 +9326,7 @@
                     <div class="history-toolbar-row">
                         <div class="search-container" style="flex:1 1 240px; margin:0;">
                             <i data-lucide="search" size="20"></i>
-                            <input type="text" id="search-history" placeholder="Buscar por producto, cliente, descripción o ID..." oninput="renderHistory(); toggleClear(this, 'clear-historial')">
+                            <input type="text" id="search-history" placeholder="Buscar por producto, cliente, descripción o ID..." oninput="ptxDebounceSearch('history', () => renderHistory(true), 95); toggleClear(this, 'clear-historial')">
                             <span id="clear-historial" class="clear-icon" onclick="clearSearch('search-history', 'clear-historial', renderHistory)">&times;</span>
                         </div>
                         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -9449,7 +9701,7 @@
                     <div style="display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap; align-items:center;" class="stagger-item">
                         <div class="search-container" style="flex:2 1 240px; margin:0;">
                             <i data-lucide="search" size="20"></i>
-                            <input type="text" id="search-inventory" placeholder="Buscar producto en inventario por nombre o categoría..." oninput="renderInventory(); toggleClear(this, 'clear-inventario')">
+                            <input type="text" id="search-inventory" placeholder="Buscar producto en inventario por nombre o categoría..." oninput="ptxDebounceSearch('inventory', () => renderInventory(true), 95); toggleClear(this, 'clear-inventario')">
                             <span id="clear-inventario" class="clear-icon" onclick="clearSearch('search-inventory', 'clear-inventario', renderInventory)">&times;</span>
                         </div>
                         <button type="button" class="ptx-filter-toggle-btn" id="inv-filters-toggle-btn" onclick="togglePtxFilters('inv-filters-drawer', this)" aria-expanded="false">
@@ -9505,7 +9757,7 @@
                         <button class="btn btn-primary" style="flex:1 1 190px;" onclick="openClienteModal()"><i data-lucide="user-plus" size="20"></i> Nuevo Cliente</button>
                         <div class="search-container" style="flex:2 1 250px; margin:0;">
                             <i data-lucide="search" size="20"></i>
-                            <input type="text" id="search-clientes" placeholder="Buscar cliente por nombre o número..." oninput="renderClientesTab(); toggleClear(this, 'clear-clientes')">
+                            <input type="text" id="search-clientes" placeholder="Buscar cliente por nombre o número..." oninput="ptxDebounceSearch('clientes', () => renderClientesTab(true), 90); toggleClear(this, 'clear-clientes')">
                             <span id="clear-clientes" class="clear-icon" onclick="clearSearch('search-clientes', 'clear-clientes', renderClientesTab)">&times;</span>
                         </div>
                     </div>
@@ -9575,6 +9827,34 @@
                                 <select id="grid-cols-select" onchange="changeGridCols(this.value)" style="padding:12px 16px; border-radius:10px; border:1px solid var(--border-color); background:var(--card-bg); font-weight:800; font-size:14px; outline:none; cursor:pointer; color:var(--text-primary);">
                                     <option value="auto">Automático</option><option value="2">2 Col</option><option value="3">3 Col</option><option value="4">4 Col</option><option value="5">5 Col</option>
                                 </select>
+                            </div>
+
+                            <div style="background:var(--input-bg); padding:22px; border-radius:var(--radius-md); border:1px solid var(--border-color); margin-bottom:20px;">
+                                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                                    <div>
+                                        <h4 style="font-size:15px; font-weight:800; margin-bottom:4px;"><i data-lucide="gauge" size="16" style="vertical-align:middle; color:var(--accent-color); margin-right:6px;"></i>Perfil de Rendimiento (Ultra Performance 2.0)</h4>
+                                        <p style="color:var(--text-secondary); font-size:13px; font-weight:600; margin:0;">Ajusta efectos visuales, animaciones y paginación según la memoria y potencia de este dispositivo.</p>
+                                    </div>
+                                    <span id="cfg-perf-detected-badge" style="font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:99px; background:var(--card-bg); border:1px solid var(--border-color); color:var(--accent-color);">Detectando...</span>
+                                </div>
+                                <div class="ptx-perf-grid">
+                                    <button type="button" class="ptx-perf-option" data-perf-mode="auto" onclick="setPerfProfile('auto')">
+                                        <span style="font-weight:900; font-size:13.5px;">Automático (Recomendado)</span>
+                                        <span style="font-size:11.5px; color:var(--text-secondary); font-weight:600;">Detecta RAM, CPU y red para elegir el mejor balance.</span>
+                                    </button>
+                                    <button type="button" class="ptx-perf-option" data-perf-mode="light" onclick="setPerfProfile('light')">
+                                        <span style="font-weight:900; font-size:13.5px;">Ligero (Ahorro Máximo)</span>
+                                        <span style="font-size:11.5px; color:var(--text-secondary); font-weight:600;">Sin blur GPU ni animaciones pesadas. Ideal para equipos básicos.</span>
+                                    </button>
+                                    <button type="button" class="ptx-perf-option" data-perf-mode="balanced" onclick="setPerfProfile('balanced')">
+                                        <span style="font-weight:900; font-size:13.5px;">Equilibrado</span>
+                                        <span style="font-size:11.5px; color:var(--text-secondary); font-weight:600;">Glass en barra y modales, tarjetas rápidas y fluidas.</span>
+                                    </button>
+                                    <button type="button" class="ptx-perf-option" data-perf-mode="full" onclick="setPerfProfile('full')">
+                                        <span style="font-weight:900; font-size:13.5px;">Completo (Premium Glass)</span>
+                                        <span style="font-size:11.5px; color:var(--text-secondary); font-weight:600;">Efectos visuales y transiciones completas.</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <div style="background:var(--input-bg); padding:22px; border-radius:var(--radius-md); border:1px solid var(--border-color); margin-bottom:20px;">
@@ -9894,25 +10174,25 @@
                                     </svg>
                                     <div>
                                         <div style="font-family:var(--font-display); font-size:22px; font-weight:800;">PRINTIX 2.0 <span style="font-weight:600; color:var(--text-secondary);">by PRINT CENTER</span></div>
-                                        <div style="font-size:13px; font-weight:800; color:var(--accent-color);">PRINTIX Adaptive Interface 2.0 · V20.27.01.100</div>
+                                        <div style="font-size:13px; font-weight:800; color:var(--accent-color);">PRINTIX Ultra Performance 2.0 · V20.27.02.000</div>
                                     </div>
                                 </div>
                                 <p style="font-size:13.5px; color:var(--text-secondary); font-weight:600; line-height:1.55; margin:0 0 16px 0;">
-                                    12 módulos unificados con diseño Premium Glass en blanco humo y azul PRINTIX, carrito fijo POS, cobranza e historial con resúmenes en vivo, Fondos Definitivos sincronizados y asistentes especializados para administración y mostrador.
+                                    12 módulos unificados con arquitectura Ultra Performance 2.0: compresión HTTP nativa, carga progresiva bajo demanda, paginación inteligente de listas, perfiles adaptativos de RAM/GPU, Fondos Definitivos sincronizados y asistentes especializados.
                                 </p>
                                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:10px;" id="cfg-diagnostics-grid"></div>
                             </div>
 
                             <div style="background:var(--input-bg); padding:20px 24px; border-radius:var(--radius-md); border:1px solid var(--border-color);">
                                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
-                                    <h4 style="margin:0; font-size:15px; font-weight:900;">Novedades de PRINTIX 2.0</h4>
+                                    <h4 style="margin:0; font-size:15px; font-weight:900;">Novedades de PRINTIX Ultra Performance 2.0</h4>
                                     <button type="button" class="btn btn-secondary" style="padding:7px 12px; font-size:12px;" onclick="updateDiagnosticsPanel()"><i data-lucide="refresh-cw" size="13"></i> Actualizar Estado</button>
                                 </div>
                                 <ul style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:13px; font-weight:600; line-height:1.7;">
-                                    <li>Centro de mando en Inicio con filtro Hoy/Semana/Mes, KPIs personalizables y Productos Estrella.</li>
-                                    <li>Punto de Venta en pantalla dividida con carrito fijo, descuentos (% / $) y 4 métodos de cobro claros.</li>
-                                    <li>Impresión directa de tickets con formato térmico limpio y confirmación integrada sin diálogos nativos.</li>
-                                    <li>Clientes con alertas de saldo pendiente y botón rápido de Abono, además de búsqueda y stock visual en Inventario.</li>
+                                    <li>Inicio rápido sin scripts externos bloqueantes y carga bajo demanda de gráficas, Kanban drag-and-drop, MQTT y exportación PNG.</li>
+                                    <li>Perfiles de rendimiento Automático, Ligero, Equilibrado y Completo + renderizado exclusivo de la pestaña activa y paginación progresiva.</li>
+                                    <li>Centro de mando en Inicio, Punto de Venta dividido, tickets térmicos, Finanzas sincronizadas y PRINTIX IA con contexto optimizado.</li>
+                                    <li>Compresión Brotli/Gzip, Service Worker depurado y persistencia inteligente que evita reescrituras innecesarias en dispositivos modestos.</li>
                                 </ul>
                             </div>
                         </div>
@@ -10680,7 +10960,17 @@
         let mqttBrokerIdx = 0;
 
         function initMqttSync(roomCode, requestSnapshotOnJoin = false) {
-            if (!roomCode || typeof window === 'undefined' || !window.mqtt) return;
+            if (!roomCode || typeof window === 'undefined') return;
+            if (!window.mqtt) {
+                if (typeof window.ensurePtxLib === 'function') {
+                    window.ensurePtxLib('mqtt').then(() => {
+                        if (syncRoomCode && window.mqtt && !isMqttConnected) {
+                            initMqttSync(syncRoomCode, requestSnapshotOnJoin);
+                        }
+                    });
+                }
+                return;
+            }
             const norm = String(roomCode).trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
             if (!norm) return;
 
@@ -11509,21 +11799,57 @@
             } catch(e) {}
         }
 
+        let __ptxSyncPollTimer = null;
+        let __ptxPollInFlight = false;
+        function getAdaptiveSyncPollDelay() {
+            if (document.hidden) return 25000;
+            if (typeof sseSource !== 'undefined' && sseSource && sseSource.readyState === 1) return 15000;
+            return 2800;
+        }
+        function scheduleNextSyncPoll() {
+            if (__ptxSyncPollTimer) {
+                clearTimeout(__ptxSyncPollTimer);
+                __ptxSyncPollTimer = null;
+            }
+            if (!syncRoomCode) return;
+            __ptxSyncPollTimer = setTimeout(async () => {
+                await pollSyncUpdates();
+                if (syncRoomCode) scheduleNextSyncPoll();
+            }, getAdaptiveSyncPollDelay());
+            syncPollInterval = __ptxSyncPollTimer;
+        }
         function startSyncPolling() {
             stopSyncPolling();
-            pollSyncUpdates();
-            syncPollInterval = setInterval(pollSyncUpdates, 1800);
+            pollSyncUpdates().finally(() => {
+                if (syncRoomCode) scheduleNextSyncPoll();
+            });
+            if (!window.__ptxSyncVisibilityBound) {
+                window.__ptxSyncVisibilityBound = true;
+                document.addEventListener('visibilitychange', () => {
+                    if (!document.hidden && syncRoomCode) {
+                        pollSyncUpdates().finally(() => {
+                            if (syncRoomCode) scheduleNextSyncPoll();
+                        });
+                    }
+                });
+            }
         }
 
         function stopSyncPolling() {
+            if (__ptxSyncPollTimer) {
+                clearTimeout(__ptxSyncPollTimer);
+                __ptxSyncPollTimer = null;
+            }
             if (syncPollInterval) {
+                clearTimeout(syncPollInterval);
                 clearInterval(syncPollInterval);
                 syncPollInterval = null;
             }
         }
 
         async function pollSyncUpdates() {
-            if (!syncRoomCode || isSyncProcessing) return;
+            if (!syncRoomCode || isSyncProcessing || __ptxPollInFlight) return;
+            __ptxPollInFlight = true;
             try {
                 const endpoint = getSyncApiUrl(`/api/sync/poll?code=${encodeURIComponent(syncRoomCode)}&version=${syncVersion}&deviceId=${encodeURIComponent(syncDeviceId)}&deviceName=${encodeURIComponent(syncDeviceName)}`);
                 const resp = await fetch(endpoint, { cache: 'no-store' }).catch(() => null);
@@ -11568,6 +11894,8 @@
                 }
             } catch(e) {
                 isSyncProcessing = false;
+            } finally {
+                __ptxPollInFlight = false;
             }
         }
 
@@ -12255,7 +12583,122 @@
             }, 0);
         }
 
-        let iconSyncTimer; function renderIcons() { clearTimeout(iconSyncTimer); iconSyncTimer = setTimeout(() => { lucide.createIcons(); }, 15); }
+        const __ptxDebounceTimers = {};
+        function ptxDebounceSearch(key, fn, delayMs = 90) {
+            clearTimeout(__ptxDebounceTimers[key]);
+            __ptxDebounceTimers[key] = setTimeout(() => { try { fn(); } catch (_) {} }, delayMs);
+        }
+
+        const __ptxBaseLimits = (window.PTX_PERF && window.PTX_PERF.getPaginationLimits()) || { products: 60, inventory: 48, history: 35, orders: 40, clients: 40, chat: 30 };
+        const ptxListLimits = {
+            products: __ptxBaseLimits.products,
+            inventory: __ptxBaseLimits.inventory,
+            history: __ptxBaseLimits.history,
+            orders: __ptxBaseLimits.orders,
+            clients: __ptxBaseLimits.clients,
+            chat: __ptxBaseLimits.chat
+        };
+        function resetPtxListLimit(key) {
+            const base = (window.PTX_PERF && window.PTX_PERF.getPaginationLimits()) || __ptxBaseLimits;
+            if (base[key] !== undefined) ptxListLimits[key] = base[key];
+        }
+        function loadMorePtxList(key) {
+            const base = (window.PTX_PERF && window.PTX_PERF.getPaginationLimits()) || __ptxBaseLimits;
+            ptxListLimits[key] = (ptxListLimits[key] || base[key] || 40) + (base[key] || 40);
+            if (key === 'products') renderProducts($('search-product')?.value || '', false);
+            else if (key === 'inventory') renderInventory(false);
+            else if (key === 'history') renderHistory(false);
+            else if (key === 'orders') renderPedidosLista(false);
+            else if (key === 'clients') renderClientesTab(false);
+        }
+
+        let __ptxRechartsUpgradeInFlight = false;
+        window.__ptxScheduleRechartsUpgrade = function() {
+            if (!navigator.onLine || (window.React && window.ReactDOM && window.Recharts)) return;
+            if (__ptxRechartsUpgradeInFlight || typeof window.ensurePtxLib !== 'function') return;
+            __ptxRechartsUpgradeInFlight = true;
+            window.ensurePtxLib('recharts').then((lib) => {
+                __ptxRechartsUpgradeInFlight = false;
+                if (!lib) return;
+                window.__syncSilentMode = true;
+                try {
+                    if ($('dashboard')?.classList.contains('active') && typeof renderDashboard === 'function') renderDashboard();
+                    else if ($('reportes')?.classList.contains('active') && typeof renderReports === 'function') renderReports();
+                } finally {
+                    window.__syncSilentMode = false;
+                }
+            }).catch(() => { __ptxRechartsUpgradeInFlight = false; });
+        };
+
+        let __ptxChartJsUpgradeInFlight = false;
+        window.__ptxScheduleChartJsUpgrade = function() {
+            if (!navigator.onLine || typeof Chart !== 'undefined') return;
+            if (__ptxChartJsUpgradeInFlight || typeof window.ensurePtxLib !== 'function') return;
+            __ptxChartJsUpgradeInFlight = true;
+            window.ensurePtxLib('chart').then((lib) => {
+                __ptxChartJsUpgradeInFlight = false;
+                if (!lib) return;
+                window.__syncSilentMode = true;
+                try {
+                    if ($('dashboard')?.classList.contains('active') && typeof renderDashboard === 'function') renderDashboard();
+                    if ($('reportes')?.classList.contains('active') && typeof renderReports === 'function') renderReports();
+                    if ($('recursos')?.classList.contains('active') && typeof renderFinanzas === 'function') renderFinanzas();
+                } finally {
+                    window.__syncSilentMode = false;
+                }
+            }).catch(() => { __ptxChartJsUpgradeInFlight = false; });
+        };
+
+        let iconSyncTimer;
+        let __ptxIconNeedsFull = false;
+        const __ptxIconRoots = new Set();
+        function renderIcons(rootEl = null) {
+            if (rootEl && rootEl !== document) __ptxIconRoots.add(rootEl);
+            else __ptxIconNeedsFull = true;
+            clearTimeout(iconSyncTimer);
+            iconSyncTimer = setTimeout(() => {
+                if (typeof window.lucide === 'undefined' || typeof window.lucide.createIcons !== 'function') {
+                    if (typeof window.ensurePtxLib === 'function') {
+                        window.ensurePtxLib('lucide').then(() => {
+                            if (typeof window.lucide !== 'undefined') renderIcons();
+                        });
+                    }
+                    return;
+                }
+                const runHydrate = () => {
+                    try {
+                        if (__ptxIconNeedsFull || __ptxIconRoots.size === 0) {
+                            __ptxIconNeedsFull = false;
+                            __ptxIconRoots.clear();
+                            if (window.__ptxBootIconsHydrated) {
+                                const scopeRoots = [
+                                    document.querySelector('.tab-content.active'),
+                                    document.querySelector('.modal-overlay.active'),
+                                    $('dynamic-island-shell'),
+                                    $('header-bar')
+                                ].filter(Boolean);
+                                if (scopeRoots.length > 0) {
+                                    scopeRoots.forEach(r => window.lucide.createIcons({ root: r }));
+                                    return;
+                                }
+                            }
+                            window.__ptxBootIconsHydrated = true;
+                            window.lucide.createIcons();
+                        } else {
+                            const roots = Array.from(__ptxIconRoots);
+                            __ptxIconRoots.clear();
+                            roots.forEach(r => {
+                                if (r && r.isConnected) window.lucide.createIcons({ root: r });
+                            });
+                        }
+                    } catch (_) {
+                        try { window.lucide.createIcons(); } catch (__) {}
+                    }
+                };
+                if (typeof requestAnimationFrame === 'function') requestAnimationFrame(runHydrate);
+                else runHydrate();
+            }, 16);
+        }
         function triggerError(modalId) { playSynthSound('error'); const el = document.querySelector(`#${modalId} .ios-modal`) || document.querySelector(`#${modalId} .cart-sidebar`) || document.querySelector(`#${modalId}`); if(el) { el.classList.remove('shake-error'); void el.offsetWidth; el.classList.add('shake-error'); setTimeout(()=>el.classList.remove('shake-error'), 400); } }
 
         /* =======================================================
@@ -12469,13 +12912,15 @@
             }, 680);
         }
 
-        function playStartupSplash(durationMs = 2050) {
+        function playStartupSplash(durationMs = 1100) {
             const splash = document.getElementById('intro-splash');
             if (!splash) return;
             clearTimeout(introSplashHideTimer);
             clearTimeout(introSplashRemoveTimer);
             const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            introSplashHideTimer = setTimeout(dismissIntroSplash, reduced ? 300 : durationMs);
+            const perf = window.PTX_PERF ? window.PTX_PERF.active : 'balanced';
+            const adaptiveMs = reduced || perf === 'light' ? 320 : (perf === 'balanced' ? 680 : durationMs);
+            introSplashHideTimer = setTimeout(dismissIntroSplash, adaptiveMs);
         }
 
         window.addEventListener('keydown', (e) => {
@@ -12486,8 +12931,9 @@
         });
 
         window.addEventListener('load', () => {
+            if (window.PTX_PERF) window.PTX_PERF.applyBodyClasses();
             initThemeMode();
-            playStartupSplash(2050);
+            playStartupSplash(1100);
 
             try {
                 requestWakeLock();
@@ -12514,7 +12960,6 @@
                 if(savedCols && savedCols !== 'auto') { document.documentElement.style.setProperty('--user-grid-cols', savedCols); if(document.getElementById('grid-cols-select')) document.getElementById('grid-cols-select').value = savedCols; }
                 
                 if(document.getElementById('cfg-meta-mensual')) document.getElementById('cfg-meta-mensual').value = metaMensual;
-                if (typeof validateMetaMensualUI === 'function') validateMetaMensualUI();
                 if(document.getElementById('cfg-user-name')) document.getElementById('cfg-user-name').value = userName;
                 applyDefaultDashDrawerResponsiveState();
 
@@ -12530,31 +12975,46 @@
                 }
                 if (!window.__autoMonthRolloverBound) {
                     window.__autoMonthRolloverBound = true;
-                    setInterval(() => ensureAutoMonthRollover(false), 60000);
+                    setInterval(() => { if (!document.hidden) ensureAutoMonthRollover(false); }, 60000);
                     window.addEventListener('focus', () => ensureAutoMonthRollover(false));
                     document.addEventListener('visibilitychange', () => {
                         if (document.visibilityState === 'visible') ensureAutoMonthRollover(false);
                     });
                 }
                 
-                updateGastosDropdown(); updateAjustesDropdown(); renderAll(); renderConfigInputs(); renderConfigInputsJuguetes(); initKanbanSortable(); 
-                
-                renderAIConfigQuestions();
-                renderAIMostradorBar();
-
-                $$('.client-name').forEach(el => el.addEventListener('blur', () => { setTimeout(() => { $$('.client-suggestions').forEach(s => s.style.display = 'none'); }, 250); }));
-                initMarginCalculator();
-                initDeviceSync();
-                registerServiceWorkerAndPWA();
-                loadPushSettingsToUI();
-                renderPushAlertHistory();
-                loadAIVoices();
-                syncTTSToggleButtonsUI();
-                if (typeof initIA2Workspace === 'function') initIA2Workspace();
-                initDynamicIslandSystem();
-                if (typeof initCrossDeviceInteractivity === 'function') initCrossDeviceInteractivity();
+                // Carga crítica inmediata: solo pestaña activa + barra + caja
+                renderAll(true);
+                if (typeof syncPerfProfileUI === 'function') syncPerfProfileUI();
                 if (typeof initAdaptiveInterface2 === 'function') initAdaptiveInterface2();
                 renderIcons();
+
+                // Carga diferida en segundo plano para no bloquear primer render ni TTI
+                const scheduleIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 80));
+                scheduleIdle(() => {
+                    try {
+                        updateGastosDropdown();
+                        updateAjustesDropdown();
+                        if (typeof validateMetaMensualUI === 'function') validateMetaMensualUI();
+                        renderConfigInputs();
+                        renderConfigInputsJuguetes();
+                        renderAIConfigQuestions();
+                        renderAIMostradorBar();
+                        $$('.client-name').forEach(el => el.addEventListener('blur', () => { setTimeout(() => { $$('.client-suggestions').forEach(s => s.style.display = 'none'); }, 250); }));
+                        initMarginCalculator();
+                        initDeviceSync();
+                        registerServiceWorkerAndPWA();
+                        loadPushSettingsToUI();
+                        renderPushAlertHistory();
+                        loadAIVoices();
+                        syncTTSToggleButtonsUI();
+                        if (typeof initIA2Workspace === 'function') initIA2Workspace();
+                        initDynamicIslandSystem();
+                        if (typeof initCrossDeviceInteractivity === 'function') initCrossDeviceInteractivity();
+                        if (getActiveTabIdForSync() === 'pedidos') initKanbanSortable();
+                    } catch (err) {
+                        console.warn('Deferred startup task note:', err);
+                    }
+                });
 
             } catch (error) {
                 console.error("Error interno:", error);
@@ -13557,14 +14017,26 @@
             });
         }
 
-        function renderAll() { 
+        function renderAll(forceOnlyActive = true) { 
             if(!currentRole) return; 
-            renderDailyVentasUI();
-            renderDashboard(); renderSmartInsights(); renderProducts($('search-product')?.value || ''); renderHistory(); 
-            renderReports(); renderFinanzas();
-            renderInventory(); renderPedidos();
-            if (typeof renderPedidosLista === 'function') renderPedidosLista();
-            renderClientesTab(); calcCaja(); 
+            const activeTab = typeof getActiveTabIdForSync === 'function' ? getActiveTabIdForSync() : 'dashboard';
+            if (forceOnlyActive) {
+                const syncableTabs = ['dashboard', 'ventas', 'pedidos', 'pedidos-lista', 'historial', 'reportes', 'recursos', 'inventario', 'clientes', 'configuracion'];
+                syncableTabs.forEach(t => {
+                    if (t === activeTab) dirtySyncTabs.delete(t);
+                    else dirtySyncTabs.add(t);
+                });
+                if (typeof refreshSingleTabForSync === 'function') refreshSingleTabForSync(activeTab);
+            } else {
+                dirtySyncTabs.clear();
+                renderDailyVentasUI();
+                renderDashboard(); renderSmartInsights(); renderProducts($('search-product')?.value || ''); renderHistory(); 
+                renderReports(); renderFinanzas();
+                renderInventory(); renderPedidos();
+                if (typeof renderPedidosLista === 'function') renderPedidosLista();
+                renderClientesTab();
+            }
+            calcCaja(); 
             renderNotas();
             checkLowStock(); 
             applySidebarFavorites();
@@ -13656,7 +14128,7 @@
             if(tabId === 'dashboard' || tabId === 'reportes' || tabId === 'recursos' || tabId === 'configuracion') {
                 if (typeof ensureAutoMonthRollover === 'function') ensureAutoMonthRollover(false);
             }
-            if(tabId === 'pedidos') { dirtySyncTabs.delete('pedidos'); renderPedidos(); }
+            if(tabId === 'pedidos') { dirtySyncTabs.delete('pedidos'); renderPedidos(); initKanbanSortable(); }
             if(tabId === 'pedidos-lista') { dirtySyncTabs.delete('pedidos-lista'); if (typeof renderPedidosLista === 'function') renderPedidosLista(); }
             if(tabId === 'historial') { dirtySyncTabs.delete('historial'); renderHistory(); }
             if(tabId === 'recursos') { dirtySyncTabs.delete('recursos'); renderFinanzas(); setTimeout(resizeActiveCharts, 60); }
@@ -13670,11 +14142,12 @@
                     if (fr) fr.innerText = 'Actualizado ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
                 }
             }
-            if(tabId === 'configuracion') { dirtySyncTabs.delete('configuracion'); renderConfigInputs(); if (typeof renderConfigInputsJuguetes === 'function') renderConfigInputsJuguetes(); updateMonthDeletePreview(); updateSyncUI(); if (typeof validateMetaMensualUI === 'function') validateMetaMensualUI(); }
+            if(tabId === 'configuracion') { dirtySyncTabs.delete('configuracion'); renderConfigInputs(); if (typeof renderConfigInputsJuguetes === 'function') renderConfigInputsJuguetes(); updateMonthDeletePreview(); updateSyncUI(); if (typeof validateMetaMensualUI === 'function') validateMetaMensualUI(); if (typeof syncPerfProfileUI === 'function') syncPerfProfileUI(); }
             const mainScrollArea = $('main-scroll-area');
             if (mainScrollArea) mainScrollArea.classList.toggle('in-printcenter-ia', tabId === 'ai-tab');
             if (typeof refreshTabAICopilot === 'function') refreshTabAICopilot(tabId);
             if (typeof refreshDynamicIslandTelemetry === 'function') refreshDynamicIslandTelemetry();
+            renderIcons(targetTab || document);
         }
 
         function setThemeMode(mode, silent = false) {
@@ -15028,12 +15501,12 @@
                     imprimiendo: pends.impList.length,
                     esperandoCliente: pends.espList.length,
                     montoPorCobrar: Number(pends.totalAmount.toFixed(2)),
-                    detalle: pends.active.slice(0, 10).map(p => ({ cliente: p.cliente, estado: p.estado, total: p.total, nota: p.nota || '' }))
+                    detalle: pends.active.slice(0, 8).map(p => ({ cliente: p.cliente, estado: p.estado, total: p.total, nota: p.nota || '' }))
                 },
-                stockCritico: stockAlerts.slice(0, 15).map(a => ({ nombre: a.p.nombre, stock: a.p.stock, categoria: a.p.categoria, alerta: a.msg })),
+                stockCritico: stockAlerts.slice(0, 10).map(a => ({ nombre: a.p.nombre, stock: a.p.stock, categoria: a.p.categoria, alerta: a.msg })),
                 productosAgotadosCount: agotados.length,
-                mensajeriaInterna: notasInternas.slice(0, 10).map(n => ({ autor: n.autor, tipo: n.tipo || 'mensaje', texto: n.texto, fecha: n.fecha })),
-                catalogoResumen: productos.slice(0, 40).map(p => ({ nombre: p.nombre, precioVenta: p.precioVenta, stock: p.stock, categoria: p.categoria }))
+                mensajeriaInterna: notasInternas.slice(0, 6).map(n => ({ autor: n.autor, tipo: n.tipo || 'mensaje', texto: String(n.texto || '').slice(0, 120), fecha: n.fecha })),
+                catalogoResumen: productos.slice(0, 25).map(p => ({ nombre: p.nombre, precioVenta: p.precioVenta, stock: p.stock, categoria: p.categoria }))
             };
 
             if (mode === 'admin') {
@@ -16072,6 +16545,7 @@
 
             if (dynamicIslandTickerTimer) clearInterval(dynamicIslandTickerTimer);
             dynamicIslandTickerTimer = setInterval(() => {
+                if (document.hidden) return;
                 dynamicIslandTelemetryIdx++;
                 refreshDynamicIslandTelemetry();
             }, 5000);
@@ -16105,7 +16579,12 @@
             }, delay); 
         }
 
+        let __ptxAiMostradorBusy = false;
         async function processAIMostradorQuery(query, explicitQuestionId = null) {
+            if (__ptxAiMostradorBusy) {
+                showToast('La IA está respondiendo tu consulta anterior...');
+                return;
+            }
             playSynthSound('click_tab');
             const chat = $('ai-mostrador-chat-history');
             const safeUserMsg = escapeAIFaqHtml(query);
@@ -16129,12 +16608,18 @@
                 return;
             }
 
-            // Intentar respuesta con Gemini 4 Hydrogen para consultas abiertas de mostrador
+            // Intentar respuesta con Gemini para consultas abiertas de mostrador
             const typingId = 'typing-mostrador-live-' + Date.now();
             chat.insertAdjacentHTML('beforeend', `<div class="ai-bubble ai-mostrador-bubble" id="${typingId}"><div class="ai-typing-indicator"><span></span><span></span><span></span></div></div>`);
             chat.scrollTop = chat.scrollHeight;
 
-            const geminiData = await queryGeminiBackend(query, 'mostrador');
+            __ptxAiMostradorBusy = true;
+            let geminiData = null;
+            try {
+                geminiData = await queryGeminiBackend(query, 'mostrador');
+            } finally {
+                __ptxAiMostradorBusy = false;
+            }
             const liveTarget = $(typingId);
             if (geminiData) {
                 let html = renderAIStructuredHTML(geminiData);
@@ -16149,7 +16634,7 @@
                 }
                 if (liveTarget) liveTarget.innerHTML = wrapAIBubbleWithListenButton(html);
                 chat.scrollTop = chat.scrollHeight;
-                playSynthSound('modal'); renderIcons();
+                playSynthSound('modal'); renderIcons(liveTarget || chat);
                 speakText(html, { mode: 'mostrador', buttonEl: liveTarget ? liveTarget.querySelector('.ai-bubble-listen-btn') : null });
                 return;
             }
@@ -16525,7 +17010,14 @@
             return Boolean(msgId && ia2SavedResponses.some(s => s.msgId === msgId));
         }
 
-        function renderIA2ActiveConversation() {
+        const ptxChatConvLimits = {};
+        function loadMoreIA2Messages(convId) {
+            const base = (window.PTX_PERF && window.PTX_PERF.getPaginationLimits().chat) || 30;
+            ptxChatConvLimits[convId] = (ptxChatConvLimits[convId] || base) + base;
+            renderIA2ActiveConversation(true);
+        }
+
+        function renderIA2ActiveConversation(preserveTop = false) {
             const chat = $('ai-tab-chat-history');
             if (!chat) return;
             const conv = getActiveIA2Conversation();
@@ -16534,11 +17026,21 @@
 
             if (!Array.isArray(conv.messages) || conv.messages.length === 0) {
                 chat.innerHTML = `<div class="ia2-chat-column" id="ia2-chat-column">${buildIA2StarterPromptsHTML()}</div>`;
-                renderIcons();
+                renderIcons(chat);
                 return;
             }
 
-            const columnHtml = conv.messages.map(m => {
+            const baseChatLimit = (window.PTX_PERF && window.PTX_PERF.getPaginationLimits().chat) || 30;
+            const visibleLimit = ptxChatConvLimits[conv.id] || baseChatLimit;
+            const totalMsgs = conv.messages.length;
+            const visibleMsgs = totalMsgs > visibleLimit ? conv.messages.slice(-visibleLimit) : conv.messages;
+            const hiddenCount = Math.max(0, totalMsgs - visibleMsgs.length);
+
+            const olderBtnHtml = hiddenCount > 0
+                ? `<div class="ptx-show-more-wrap" style="margin-bottom:8px;"><button type="button" class="btn-ptx-more" onclick="loadMoreIA2Messages('${escapeAIFaqHtml(conv.id)}')"><i data-lucide="history" size="14"></i> Ver ${Math.min(baseChatLimit, hiddenCount)} mensajes anteriores (${hiddenCount} ocultos)</button></div>`
+                : '';
+
+            const columnHtml = visibleMsgs.map(m => {
                 if (m.role === 'user') {
                     return `<div class="user-bubble">${escapeAIFaqHtml(m.text || '')}</div>`;
                 }
@@ -16546,9 +17048,9 @@
                 return `<div class="ai-bubble" data-msg-id="${escapeAIFaqHtml(m.id)}">${wrapAIBubbleWithListenButton(m.html || '', { isIA2: true, msgId: m.id, saved })}</div>`;
             }).join('');
 
-            chat.innerHTML = `<div class="ia2-chat-column" id="ia2-chat-column">${columnHtml}</div>`;
-            chat.scrollTop = chat.scrollHeight;
-            renderIcons();
+            chat.innerHTML = `<div class="ia2-chat-column" id="ia2-chat-column">${olderBtnHtml}${columnHtml}</div>`;
+            if (!preserveTop) chat.scrollTop = chat.scrollHeight;
+            renderIcons(chat);
         }
 
         function appendMessageToIA2Conversation(role, payload) {
@@ -17111,9 +17613,13 @@
                 isCompare ? 'Comparativa semanal' : 'Tendencia 7 días',
                 isCompare ? 'Semana actual vs semana anterior' : 'Ingresos diarios reales',
                 html,
-                () => {
+                async () => {
                     const canvas = document.getElementById(canvasId);
-                    if (!canvas || typeof Chart === 'undefined') return;
+                    if (!canvas) return;
+                    if (typeof Chart === 'undefined' && typeof window.ensurePtxLib === 'function') {
+                        await window.ensurePtxLib('chart');
+                    }
+                    if (!document.getElementById(canvasId) || typeof Chart === 'undefined') return;
                     destroyIA2ContextChart();
                     const isDark = document.body.classList.contains('theme-dark');
                     const tickColor = isDark ? '#94a3b8' : '#7C8496';
@@ -17237,7 +17743,12 @@
             }, delay);
         }
 
+        let __ptxAiTabBusy = false;
         async function processAITabQuery(query) {
+            if (__ptxAiTabBusy) {
+                showToast('PRINTIX IA está procesando la consulta actual...');
+                return;
+            }
             playSynthSound('click_tab');
             syncIA2OnlineStatus();
             const chat = $('ai-tab-chat-history');
@@ -17532,9 +18043,13 @@
                         <button type="button" class="ia2-inline-btn primary" onclick="switchTab('reportes')"><i data-lucide="bar-chart-3" size="13"></i> Más detalles en Métricas</button>
                     </div>
                 </div>`;
-                typeAITabResponse(html, () => {
+                typeAITabResponse(html, async () => {
                     const el = document.getElementById(chartId);
-                    if (!el || typeof Chart === 'undefined') return;
+                    if (!el) return;
+                    if (typeof Chart === 'undefined' && typeof window.ensurePtxLib === 'function') {
+                        await window.ensurePtxLib('chart');
+                    }
+                    if (!document.getElementById(chartId) || typeof Chart === 'undefined') return;
                     new Chart(el.getContext('2d'), {
                         type: 'doughnut',
                         data: {
@@ -17915,7 +18430,13 @@
             col.insertAdjacentHTML('beforeend', `<div class="ai-bubble" id="${typingId}"><div class="ai-typing-indicator"><span></span><span></span><span></span></div></div>`);
             chat.scrollTop = chat.scrollHeight;
 
-            const geminiData = await queryGeminiBackend(query, 'admin');
+            __ptxAiTabBusy = true;
+            let geminiData = null;
+            try {
+                geminiData = await queryGeminiBackend(query, 'admin');
+            } finally {
+                __ptxAiTabBusy = false;
+            }
             const liveTarget = $(typingId);
             if (geminiData) {
                 const html = renderAIStructuredHTML(geminiData, { isIA2: true });
@@ -18870,6 +19391,7 @@
                     ${actualPts ? `<polyline points="${actualPts}" fill="none" stroke="#1677F2" stroke-width="3" />` : ''}
                 </svg>
             `;
+            if (window.__ptxScheduleRechartsUpgrade) window.__ptxScheduleRechartsUpgrade();
         }
 
         /* ========================================================
@@ -19336,6 +19858,7 @@
                 </svg>
             `;
             renderIcons();
+            if (window.__ptxScheduleRechartsUpgrade) window.__ptxScheduleRechartsUpgrade();
         }
 
         /* ========================================================
@@ -19711,10 +20234,16 @@
                     ${polylines}
                 </svg>
             `;
+            if (window.__ptxScheduleRechartsUpgrade) window.__ptxScheduleRechartsUpgrade();
         }
 
         function renderDashboardChart(vHoy, vAyer) { 
-            const canvas = $('dashMainChart'); if(!canvas) return; const ctx = canvas.getContext('2d'); 
+            const canvas = $('dashMainChart'); if(!canvas) return;
+            if (typeof Chart === 'undefined') {
+                if (window.__ptxScheduleChartJsUpgrade) window.__ptxScheduleChartJsUpgrade();
+                return;
+            }
+            const ctx = canvas.getContext('2d'); 
             let datosHoy = new Array(24).fill(0), datosAyer = new Array(24).fill(0); 
             vHoy.forEach(v => { const h = new Date(v.fecha).getHours(); datosHoy[h] += v.total; }); 
             vAyer.forEach(v => { const h = new Date(v.fecha).getHours(); datosAyer[h] += v.total; }); 
@@ -19758,7 +20287,37 @@
         }
 
         function initMarginCalculator() { const iCost = $('prod-costo'), iPrice = $('prod-venta'), iMargin = $('margen-ganancia-auto'); const calc = () => { const c = parseFloat(iCost.value) || 0, p = parseFloat(iPrice.value) || 0; if(p > 0 && p > c) { iMargin.value = (((p - c) / p) * 100).toFixed(2) + '%'; iMargin.style.color = 'var(--success-color)'; } else if (p > 0 && p <= c) { iMargin.value = (((p - c) / p) * 100).toFixed(2) + '%'; iMargin.style.color = 'var(--danger-color)'; } else { iMargin.value = '0.00%'; iMargin.style.color = 'var(--text-secondary)'; } }; iCost.addEventListener('input', calc); iPrice.addEventListener('input', calc); }
-        function initKanbanSortable() { if(typeof Sortable !== 'undefined') { $$('.kanban-cards-area').forEach(el => { new Sortable(el, { group: 'kanban', animation: 150, ghostClass: 'kanban-ghost', dragClass: 'kanban-drag', onEnd: function(evt) { const itemEl = evt.item; const id = parseInt(itemEl.id.replace('card-ped-', '')); const colMap = { 'kb-col-pendiente': 'Pendiente', 'kb-col-impreso': 'Impreso', 'kb-col-esperando': 'Esperando Cliente', 'kb-col-entregado': 'Entregado' }; const newState = colMap[evt.to.id]; const p = pedidos.find(x => x.id === id); if(p && newState && p.estado !== newState) { p.estado = newState; saveToStorage(); broadcastSyncEvent({ type: 'ORDER_SAVED', pedido: p }); renderPedidos(); if(newState === 'Impreso') { showToast('Movido a En Proceso'); } renderDashboard(); } } }); }); } }
+        async function initKanbanSortable() {
+            if (typeof Sortable === 'undefined') {
+                if (typeof window.ensurePtxLib === 'function') await window.ensurePtxLib('sortable');
+            }
+            if (typeof Sortable === 'undefined') return;
+            $$('.kanban-cards-area').forEach(el => {
+                if (el.dataset.sortableInit === '1') return;
+                el.dataset.sortableInit = '1';
+                new Sortable(el, {
+                    group: 'kanban',
+                    animation: (window.PTX_PERF && window.PTX_PERF.isLight) ? 0 : 150,
+                    ghostClass: 'kanban-ghost',
+                    dragClass: 'kanban-drag',
+                    onEnd: function(evt) {
+                        const itemEl = evt.item;
+                        const id = parseInt(itemEl.id.replace('card-ped-', ''));
+                        const colMap = { 'kb-col-pendiente': 'Pendiente', 'kb-col-impreso': 'Impreso', 'kb-col-esperando': 'Esperando Cliente', 'kb-col-entregado': 'Entregado' };
+                        const newState = colMap[evt.to.id];
+                        const p = pedidos.find(x => x.id === id);
+                        if (p && newState && p.estado !== newState) {
+                            p.estado = newState;
+                            saveToStorage();
+                            broadcastSyncEvent({ type: 'ORDER_SAVED', pedido: p });
+                            renderPedidos();
+                            if (newState === 'Impreso') showToast('Movido a En Proceso');
+                            renderDashboard();
+                        }
+                    }
+                });
+            });
+        }
 
         function toggleCalculadoraCambio() { const method = $('cart-payment-method').value; const calc = $('calculadora-cambio'); if(calc) calc.style.display = method === 'Efectivo' ? 'block' : 'none'; const liveBox = $('live-cambio-box'); if(liveBox) liveBox.style.display = method === 'Efectivo' ? 'flex' : 'none'; if(method !== 'Efectivo') { if($('efectivo-recibido')) $('efectivo-recibido').value = ''; if($('live-efectivo-recibido')) $('live-efectivo-recibido').value = ''; } calcularCambio(); }
         function calcularCambio() {
@@ -19812,7 +20371,37 @@
         }
 
         function undoDelete() { if (lastDeletedProduct && lastDeletedIndex !== -1) { const restoredProd = lastDeletedProduct; productos.splice(lastDeletedIndex, 0, restoredProd); saveToStorage(); broadcastSyncEvent({ type: 'PRODUCT_SAVED', producto: restoredProd }); renderAll(); playSynthSound('save'); showToast('Producto recuperado'); lastDeletedProduct = null; lastDeletedIndex = -1; } }
-        function saveToStorage() { localStorage.setItem('pos_p_pro', JSON.stringify(productos)); localStorage.setItem('pos_v_pro', JSON.stringify(ventas)); localStorage.setItem('pos_pe_pro', JSON.stringify(pedidos)); localStorage.setItem('pos_g_pro', JSON.stringify(gastos)); localStorage.setItem('pos_ajustes_saldo', JSON.stringify(ajustesSaldo)); localStorage.setItem('pos_distrib', JSON.stringify(distribuciones)); localStorage.setItem('pos_distrib_diaria', JSON.stringify(distribucionesDiarias)); localStorage.setItem('pos_distrib_jug', JSON.stringify(distribucionesJuguetes)); localStorage.setItem('pos_clientes_dir', JSON.stringify(clientesDirectorio)); localStorage.setItem('pos_restock_history', JSON.stringify(restockHistory)); localStorage.setItem('pos_access_window_mode', accessWindowMode); }
+        const __ptxStorageCache = {};
+        function saveToStorage() {
+            const entries = [
+                ['pos_p_pro', JSON.stringify(productos)],
+                ['pos_v_pro', JSON.stringify(ventas)],
+                ['pos_pe_pro', JSON.stringify(pedidos)],
+                ['pos_g_pro', JSON.stringify(gastos)],
+                ['pos_ajustes_saldo', JSON.stringify(ajustesSaldo)],
+                ['pos_distrib', JSON.stringify(distribuciones)],
+                ['pos_distrib_diaria', JSON.stringify(distribucionesDiarias)],
+                ['pos_distrib_jug', JSON.stringify(distribucionesJuguetes)],
+                ['pos_clientes_dir', JSON.stringify(clientesDirectorio)],
+                ['pos_restock_history', JSON.stringify(restockHistory)],
+                ['pos_access_window_mode', String(accessWindowMode || '')]
+            ];
+            let quotaWarned = false;
+            entries.forEach(([k, serialized]) => {
+                if (__ptxStorageCache[k] === serialized) return;
+                try {
+                    localStorage.setItem(k, serialized);
+                    __ptxStorageCache[k] = serialized;
+                } catch (err) {
+                    if (!quotaWarned && !window.__ptxQuotaToastShown) {
+                        quotaWarned = true;
+                        window.__ptxQuotaToastShown = true;
+                        setTimeout(() => { window.__ptxQuotaToastShown = false; }, 12000);
+                        showToast('Almacenamiento lleno: exporta un respaldo en Ajustes para liberar espacio');
+                    }
+                }
+            });
+        }
         function saveCliente(nombre, telefono) { if(!nombre || nombre.trim() === '') return; const existing = clientesDirectorio.find(c => c.nombre.toLowerCase() === nombre.toLowerCase()); if(!existing) { const nuevoCli = {id: Date.now(), nombre, telefono}; clientesDirectorio.push(nuevoCli); localStorage.setItem('pos_clientes_dir', JSON.stringify(clientesDirectorio)); broadcastSyncEvent({ type: 'CLIENT_ADDED', cliente: nuevoCli }); if($('clientes').classList.contains('active')) renderClientesTab(); } else if (telefono && existing.telefono !== telefono) { existing.telefono = telefono; localStorage.setItem('pos_clientes_dir', JSON.stringify(clientesDirectorio)); broadcastSyncEvent({ type: 'CLIENT_ADDED', cliente: existing }); if($('clientes').classList.contains('active')) renderClientesTab(); } }
         function showClientSuggestions(val, el) { const container = el.nextElementSibling; container.innerHTML = ''; const matches = clientesDirectorio.filter(c => c.nombre.toLowerCase().includes(val.toLowerCase())); if (matches.length === 0 || !val.trim()) { container.style.display = 'none'; return; } matches.forEach(c => { const div = document.createElement('div'); div.style.padding = '14px 18px'; div.style.borderBottom = '1px solid var(--border-color)'; div.style.cursor = 'pointer'; div.style.fontWeight = '700'; div.style.fontSize = '15px'; div.innerHTML = `${c.nombre} <span style="color:var(--accent-color); font-size:13px; float:right;">${c.telefono || ''}</span>`; div.onmousedown = (e) => { e.preventDefault(); el.value = c.nombre; const telInput = el.parentElement.nextElementSibling.querySelector('.cart-tel'); if(telInput) telInput.value = c.telefono || ''; container.style.display = 'none'; }; container.appendChild(div); }); container.style.display = 'block'; }
         
@@ -19893,21 +20482,51 @@
                 pane.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
-        function renderClientesTab() {
-            const list = $('client-list-container'); if(!list) return; list.innerHTML = '';
-            const search = $('search-clientes').value.toLowerCase();
+        function renderClientesTab(resetLimit = false) {
+            const list = $('client-list-container'); if(!list) return;
+            if (resetLimit) resetPtxListLimit('clients');
+            const search = ($('search-clientes')?.value || '').toLowerCase();
             const filtered = clientesDirectorio.filter(c => c.nombre.toLowerCase().includes(search) || (c.telefono && c.telefono.includes(search)));
             if(filtered.length === 0) { list.innerHTML = '<p style="color:var(--text-secondary); text-align:center; padding:20px; font-weight:700; font-size:15px;">No se encontraron clientes.</p>'; return; }
-            filtered.forEach(c => {
+
+            // Pre-indexación O(V + P) en un solo recorrido (evita complejidad cuadrática O(C*(V+P)))
+            const visitasMap = new Map();
+            const deudaMap = new Map();
+            for (let i = 0; i < ventas.length; i++) {
+                const v = ventas[i];
+                if (v && v.cliente) {
+                    const key = v.cliente.toLowerCase();
+                    visitasMap.set(key, (visitasMap.get(key) || 0) + 1);
+                }
+            }
+            for (let i = 0; i < pedidos.length; i++) {
+                const p = pedidos[i];
+                if (p && p.cliente) {
+                    const key = p.cliente.toLowerCase();
+                    visitasMap.set(key, (visitasMap.get(key) || 0) + 1);
+                    if (p.estado !== 'Entregado') {
+                        const pend = Math.max(0, (p.total || 0) - (p.abonos || 0));
+                        if (pend > 0) deudaMap.set(key, (deudaMap.get(key) || 0) + pend);
+                    }
+                }
+            }
+
+            const limit = ptxListLimits.clients || 40;
+            const visible = filtered.slice(0, limit);
+            const isLight = Boolean(window.PTX_PERF && window.PTX_PERF.isLight);
+            const htmlParts = visible.map(c => {
                 const iniciales = c.nombre.substring(0,2).toUpperCase();
                 const nameTarget = c.nombre.toLowerCase();
-                const visitas = ventas.filter(v => v.cliente && v.cliente.toLowerCase() === nameTarget).length + pedidos.filter(p => p.cliente && p.cliente.toLowerCase() === nameTarget).length;
-                const pendCliente = pedidos
-                    .filter(p => p.cliente && p.cliente.toLowerCase() === nameTarget && p.estado !== 'Entregado')
-                    .reduce((sum, p) => sum + Math.max(0, (p.total || 0) - (p.abonos || 0)), 0);
-                list.innerHTML += `<div class="client-list-item fade-in" id="client-list-${c.id}" onclick="showClientDetails(${c.id})"><div class="client-avatar">${iniciales}</div><div style="flex:1; min-width:0;"><div style="display:flex; align-items:center; justify-content:space-between; gap:6px;"><span style="font-weight:800; font-size:15.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${c.nombre}</span><div style="display:flex; gap:4px; flex-shrink:0;">${pendCliente > 0 ? `<span class="status-badge status-esperando" style="font-size:10px; padding:2px 7px;">Pend. $${pendCliente.toFixed(0)}</span>` : ''}${visitas >= 3 ? `<span class="status-badge status-pagado" style="font-size:10px; padding:2px 7px;">Frecuente</span>` : ''}</div></div><div style="color:var(--text-secondary); font-size:12.5px;"><i data-lucide="phone" size="12"></i> ${c.telefono || 'Sin número'} · ${visitas} vis.</div></div></div>`;
+                const visitas = visitasMap.get(nameTarget) || 0;
+                const pendCliente = deudaMap.get(nameTarget) || 0;
+                return `<div class="client-list-item ${isLight ? '' : 'fade-in'}" id="client-list-${c.id}" onclick="showClientDetails(${c.id})"><div class="client-avatar">${iniciales}</div><div style="flex:1; min-width:0;"><div style="display:flex; align-items:center; justify-content:space-between; gap:6px;"><span style="font-weight:800; font-size:15.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${c.nombre}</span><div style="display:flex; gap:4px; flex-shrink:0;">${pendCliente > 0 ? `<span class="status-badge status-esperando" style="font-size:10px; padding:2px 7px;">Pend. $${pendCliente.toFixed(0)}</span>` : ''}${visitas >= 3 ? `<span class="status-badge status-pagado" style="font-size:10px; padding:2px 7px;">Frecuente</span>` : ''}</div></div><div style="color:var(--text-secondary); font-size:12.5px;"><i data-lucide="phone" size="12"></i> ${c.telefono || 'Sin número'} · ${visitas} vis.</div></div></div>`;
             });
-            renderIcons();
+            if (filtered.length > visible.length) {
+                const rem = filtered.length - visible.length;
+                htmlParts.push(`<div class="ptx-show-more-wrap"><button type="button" class="btn btn-secondary" style="padding:10px 18px; font-size:13px;" onclick="loadMorePtxList('clients')">Mostrar más clientes (${rem} restantes)</button></div>`);
+            }
+            list.innerHTML = htmlParts.join('');
+            renderIcons(list);
         }
         function openClienteModal(id = null) { playSynthSound('modal'); $('cliente-modal').classList.add('active'); if (id) { const c = clientesDirectorio.find(client => client.id === id); $('cliente-modal-title').innerHTML = "<i data-lucide='edit-3' size='24' style='vertical-align:middle; color:var(--purple-color);'></i> Editar Cliente"; $('cliente-id').value = c.id; $('cliente-nombre').value = c.nombre; $('cliente-telefono').value = c.telefono || ''; $('btn-delete-cliente').style.display = currentRole === 'admin' ? "block" : "none"; } else { $('cliente-modal-title').innerHTML = "<i data-lucide='user-plus' size='24' style='vertical-align:middle; color:var(--purple-color);'></i> Nuevo Cliente"; $('cliente-id').value = ''; $('cliente-nombre').value = ''; $('cliente-telefono').value = ''; $('btn-delete-cliente').style.display = "none"; } renderIcons(); }
         function closeClienteModal() { $('cliente-modal').classList.remove('active'); }
@@ -19943,16 +20562,40 @@
         }
 
         function calcCaja() { const today = getLocalISO().slice(0, 10); $('pill-caja-efectivo').innerText = `Caja: $${ventas.filter(v => v.fecha.startsWith(today)).reduce((sum, v) => sum + v.total, 0).toFixed(2)}`; $('pill-caja-cotizacion').innerText = `Cotizado: $${pedidos.filter(p => ['Pendiente','Impreso'].includes(p.estado)).reduce((sum, p) => sum + p.total, 0).toFixed(2)}`; updateVentasHeaderSummary(); }
-        function filterCategory(category, el) { playSynthSound('click_tab'); $$('#ventas .categories-chips .chip').forEach(c => c.classList.remove('active')); el.classList.add('active'); currentCategoryFilter = category; filterProducts(); }
-        let cachedTopIds = null, lastVentasLength = -1; function getTopSellingIds() { if(cachedTopIds && ventas.length === lastVentasLength) return cachedTopIds; const counts = {}; ventas.forEach(v => { v.productos.forEach(p => { const op = productos.find(x => x.id === p.id), cat = op ? op.categoria : (p.categoria || 'Otros'); if(!counts[cat]) counts[cat] = {}; counts[cat][p.id] = (counts[cat][p.id] || 0) + p.qty; }); }); let topIds = []; for (let cat in counts) { topIds = topIds.concat(Object.entries(counts[cat]).sort((a,b) => b[1] - a[1]).slice(0,3).map(e => parseInt(e[0]))); } lastVentasLength = ventas.length; cachedTopIds = topIds; return topIds; }
-        function filterProducts() { renderProducts($('search-product').value); }
+        function filterCategory(category, el) { playSynthSound('click_tab'); $$('#ventas .categories-chips .chip').forEach(c => c.classList.remove('active')); el.classList.add('active'); currentCategoryFilter = category; filterProducts(true); }
+        let cachedTopIds = null, lastVentasSig = '';
+        function getTopSellingIds() {
+            const sig = `${ventas.length}_${ventas[0]?.id || 0}_${ventas[0]?.total || 0}_${productos.length}`;
+            if (cachedTopIds && sig === lastVentasSig) return cachedTopIds;
+            const prodCatMap = new Map();
+            for (let i = 0; i < productos.length; i++) prodCatMap.set(productos[i].id, productos[i].categoria || 'Otros');
+            const counts = {};
+            for (let i = 0; i < ventas.length; i++) {
+                const prods = ventas[i].productos || [];
+                for (let j = 0; j < prods.length; j++) {
+                    const p = prods[j];
+                    const cat = prodCatMap.get(p.id) || p.categoria || 'Otros';
+                    if (!counts[cat]) counts[cat] = {};
+                    counts[cat][p.id] = (counts[cat][p.id] || 0) + (p.qty || 0);
+                }
+            }
+            let topIds = [];
+            for (const cat in counts) {
+                topIds = topIds.concat(Object.entries(counts[cat]).sort((a,b) => b[1] - a[1]).slice(0,3).map(e => parseInt(e[0])));
+            }
+            lastVentasSig = sig;
+            cachedTopIds = new Set(topIds);
+            return cachedTopIds;
+        }
+        function filterProducts(resetLimit = true) { renderProducts($('search-product')?.value || '', resetLimit); }
         
-        function renderProducts(searchQuery = '') { 
+        function renderProducts(searchQuery = '', resetLimit = false) { 
             const list = $('products-list');
             if (!list) return;
+            if (resetLimit) resetPtxListLimit('products');
             const topIds = getTopSellingIds();
             const q = String(searchQuery || '').toLowerCase();
-            const isSilent = Boolean(window.__syncSilentMode);
+            const isSilent = Boolean(window.__syncSilentMode) || Boolean(window.PTX_PERF && window.PTX_PERF.isLight);
             const frag = document.createDocumentFragment();
             const catArt = {
                 'Papelería': { icon: 'pen-tool', cls: 'cat-papeleria' },
@@ -19960,9 +20603,10 @@
                 'Servicios': { icon: 'layers', cls: 'cat-servicios' },
                 'Juguetes': { icon: 'gamepad-2', cls: 'cat-juguetes' }
             };
-            productos
-                .filter(p => p.nombre.toLowerCase().includes(q) && (currentCategoryFilter === 'Todas' || p.categoria === currentCategoryFilter) && !(p.stock <= 0 && !q))
-                .forEach(p => { 
+            const matched = productos.filter(p => p.nombre.toLowerCase().includes(q) && (currentCategoryFilter === 'Todas' || p.categoria === currentCategoryFilter) && !(p.stock <= 0 && !q));
+            const limit = ptxListLimits.products || 60;
+            const visible = matched.slice(0, limit);
+            visible.forEach(p => { 
                     const div = document.createElement('div'), isArch = p.stock <= 0; 
                     const art = catArt[p.categoria] || { icon: 'package', cls: 'cat-papeleria' };
                     div.className = `product-card ${isSilent ? '' : 'fade-in'} ${p.stock <= 5 && !isArch ? 'low-stock-pulse' : ''}`.trim(); 
@@ -19970,7 +20614,7 @@
                     if(isArch) div.style.opacity = '0.5'; 
                     div.onclick = (e) => addToCart(p.id, e); 
                     div.oncontextmenu = (e) => { e.preventDefault(); openQtyModal(p.id); return false; }; 
-                    div.innerHTML = `${topIds.includes(p.id) && !isArch ? `<div class="bestseller-badge"><i data-lucide="star" size="12" style="vertical-align:text-top;"></i> TOP</div>` : ''}
+                    div.innerHTML = `${topIds.has(p.id) && !isArch ? `<div class="bestseller-badge"><i data-lucide="star" size="12" style="vertical-align:text-top;"></i> TOP</div>` : ''}
                     <div class="product-art-thumb ${art.cls}"><i data-lucide="${art.icon}" size="20"></i></div>
                     <div class="product-info-wrap">
                         <span class="product-category-label">${p.categoria || 'General'}</span>
@@ -19982,8 +20626,14 @@
                     </div>`; 
                     frag.appendChild(div); 
                 });
+            if (matched.length > visible.length) {
+                const moreWrap = document.createElement('div');
+                moreWrap.className = 'ptx-show-more-wrap';
+                moreWrap.innerHTML = `<button type="button" class="btn btn-secondary" style="padding:10px 20px; font-size:13px;" onclick="loadMorePtxList('products')">Mostrar más productos (${matched.length - visible.length} restantes)</button>`;
+                frag.appendChild(moreWrap);
+            }
             list.replaceChildren(frag);
-            renderIcons(); 
+            renderIcons(list); 
         }
 
         function openQtyModal(id) { 
@@ -20082,25 +20732,35 @@
 
         function fireConfetti() {
             const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
+            const count = (window.PTX_PERF && window.PTX_PERF.isLight) ? 24 : (window.PTX_PERF && window.PTX_PERF.isBalanced ? 45 : 75);
             let particles = [];
+            let rafId = 0;
             const colors = ['#1677F2', '#3B82F6', '#16A34A', '#F59E0B', '#101B33'];
-            for(let i=0; i<80; i++) {
+            for (let i = 0; i < count; i++) {
                 particles.push({ x: canvas.width / 2, y: canvas.height / 2, r: Math.random() * 5 + 2, dx: Math.random() * 12 - 6, dy: Math.random() * -15 - 5, color: colors[Math.floor(Math.random() * colors.length)] });
             }
             function animate() {
-                if(particles.length === 0) return;
-                requestAnimationFrame(animate);
-                ctx.clearRect(0,0,canvas.width,canvas.height);
-                particles.forEach(p => {
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fillStyle = p.color; ctx.fill();
-                    p.x += p.dx; p.y += p.dy; p.dy += 0.3; 
-                });
+                if (particles.length === 0) return;
+                rafId = requestAnimationFrame(animate);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.color; ctx.fill();
+                    p.x += p.dx; p.y += p.dy; p.dy += 0.3;
+                }
             }
             animate();
-            setTimeout(() => { particles=[]; ctx.clearRect(0,0,canvas.width,canvas.height); }, 2500);
+            setTimeout(() => {
+                particles = [];
+                if (rafId) cancelAnimationFrame(rafId);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                canvas.width = 0;
+                canvas.height = 0;
+            }, 2200);
         }
 
         function playSuccessAnimation(total) {
@@ -20242,10 +20902,9 @@
 
             const listContainer = $('modern-cart-list');
             if(listContainer) {
-                listContainer.innerHTML = '';
-                carrito.forEach(i => {
+                listContainer.innerHTML = carrito.map(i => {
                     const iconName = i.categoria === 'Impresiones' ? 'printer' : (i.categoria === 'Juguetes' ? 'gamepad-2' : 'package');
-                    listContainer.innerHTML += `
+                    return `
                     <div class="swipe-container fade-in">
                         <div class="swipe-action-left" onclick="eliminarDelCarrito(${i.id})"><i data-lucide="trash" size="24"></i></div>
                         <div class="swipe-action-right" onclick="openQtyModal(${i.id}); this.parentElement.querySelector('.swipe-content').style.transform='translateX(0)'"><i data-lucide="edit-3" size="24"></i></div>
@@ -20268,8 +20927,9 @@
                             </div>
                         </div>
                     </div>`;
-                });
+                }).join('');
                 attachSwipeEvents();
+                renderIcons(listContainer);
             }
 
             const liveList = $('ventas-live-cart-list');
@@ -20292,10 +20952,11 @@
                         </div>
                     `).join('');
                 }
+                renderIcons(liveList);
             }
 
             calcularCambio();
-            renderIcons();
+            if (!listContainer && !liveList) renderIcons();
         }
 
         function attachSwipeEvents() { 
@@ -20571,7 +21232,8 @@
             renderIcons();
         }
 
-        function renderPedidosLista() {
+        function renderPedidosLista(resetLimit = false) {
+            if (resetLimit) resetPtxListLimit('orders');
             const activosCount = pedidos.filter(p => p.estado !== 'Entregado').length;
             const procesoCount = pedidos.filter(p => p.estado === 'Impreso').length;
             const cobrarTotal = pedidos.filter(p => p.estado !== 'Entregado').reduce((sum, p) => sum + Math.max(0, (p.total || 0) - (p.abonos || 0)), 0);
@@ -20616,7 +21278,9 @@
                 return;
             }
 
-            tbody.innerHTML = filtered.map(p => {
+            const limit = ptxListLimits.orders || 40;
+            const visible = filtered.slice(0, limit);
+            let rowsHtml = visible.map(p => {
                 const shortId = String(p.id || '').slice(-4);
                 const d = new Date(p.fecha);
                 const recDate = d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }) + ' ' + d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
@@ -20641,7 +21305,11 @@
                     </td>
                 </tr>`;
             }).join('');
-            renderIcons();
+            if (filtered.length > visible.length) {
+                rowsHtml += `<tr><td colspan="8" style="text-align:center; padding:14px;"><button type="button" class="btn btn-secondary" style="padding:9px 18px; font-size:13px;" onclick="loadMorePtxList('orders')">Mostrar más pedidos (${filtered.length - visible.length} restantes)</button></td></tr>`;
+            }
+            tbody.innerHTML = rowsHtml;
+            renderIcons(tbody);
         }
         let tempPedidoItems = []; let tempPedidoId = null;
         function openEditPedido(event, id) { event.stopPropagation(); playSynthSound('modal'); const p = pedidos.find(x => x.id === id); if(!p) return; tempPedidoId = id; tempPedidoItems = JSON.parse(JSON.stringify(p.productos || [])); const dl = $('edit-pedido-prod-list'); if (dl) { dl.innerHTML = ''; productos.forEach(prod => { const opt = document.createElement('option'); opt.value = prod.nombre; dl.appendChild(opt); }); } $('edit-pedido-modal').classList.add('active'); renderEditPedidoItems(); }
@@ -20681,7 +21349,7 @@
             });
         }
         let lastFilteredHistoryItems = [];
-        function filterHistory(filterType, el) { playSynthSound('click_tab'); $$('#historial .categories-chips .chip').forEach(c => c.classList.remove('active')); el.classList.add('active'); currentHistoryFilter = filterType; renderHistory(); }
+        function filterHistory(filterType, el) { playSynthSound('click_tab'); $$('#historial .categories-chips .chip').forEach(c => c.classList.remove('active')); el.classList.add('active'); currentHistoryFilter = filterType; renderHistory(true); }
         function getHistoryPeriodCutoffIso() {
             const period = $('history-period-filter')?.value || '30d';
             if (period === 'todo') return '';
@@ -20719,19 +21387,19 @@
             link.click();
             showToast('Historial exportado a CSV');
         }
-        function renderHistory() {
+        function renderHistory(resetLimit = false) {
     const list = $('history-list');
+    if (!list) return;
+    if (resetLimit) resetPtxListLimit('history');
     const search = ($('search-history')?.value || '').toLowerCase();
     const todayStr = getLocalISO().slice(0, 10);
-    list.innerHTML = '<div class="timeline" id="timeline-container"></div>';
-    const timeline = $('timeline-container');
     const limitIso = getHistoryPeriodCutoffIso();
 
     let combined = [];
-    ventas.forEach(v => combined.push({ ...v, _isVenta: true }));
-    gastos.forEach(g => combined.push({ ...g, _isGasto: true }));
+    for (let i = 0; i < ventas.length; i++) combined.push({ ...ventas[i], _isVenta: true });
+    for (let i = 0; i < gastos.length; i++) combined.push({ ...gastos[i], _isGasto: true });
     if (Array.isArray(restockHistory)) {
-        restockHistory.forEach(r => combined.push({ ...r, _isCompra: true }));
+        for (let i = 0; i < restockHistory.length; i++) combined.push({ ...restockHistory[i], _isCompra: true });
     }
 
     combined.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
@@ -20771,7 +21439,8 @@
     if (strip) {
         let histIngresos = 0;
         let histEgresos = 0;
-        filtered.forEach(item => {
+        for (let i = 0; i < filtered.length; i++) {
+            const item = filtered[i];
             if (item._isVenta) {
                 histIngresos += Number(item.total) || 0;
             } else if (item._isGasto) {
@@ -20781,7 +21450,7 @@
             } else if (item._isCompra) {
                 histEgresos += Number(item.totalCost) || 0;
             }
-        });
+        }
         const histNeto = histIngresos - histEgresos;
         strip.style.display = 'grid';
         strip.innerHTML = `
@@ -20811,17 +21480,20 @@
         return;
     }
 
-    filtered.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'timeline-item fade-in';
-        div.id = `hist-${item.id}`;
+    const limit = ptxListLimits.history || 35;
+    const visible = filtered.slice(0, limit);
+    const isLight = Boolean(window.PTX_PERF && window.PTX_PERF.isLight);
+    const htmlParts = [];
+
+    for (let i = 0; i < visible.length; i++) {
+        const item = visible[i];
         const dateObj = new Date(item.fecha);
         const dateStr = dateObj.toLocaleDateString() + ' ' + dateObj.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
 
         if (item._isVenta) {
             const distItem = getVentaDistribucion(item);
             const isDiario = item.tipoRegistro === 'diario';
-            div.innerHTML = `
+            htmlParts.push(`<div class="timeline-item ${isLight ? '' : 'fade-in'}" id="hist-${item.id}">
             <div style="font-weight:800; color:var(--text-secondary); margin-bottom:8px; font-size:13px; text-transform:uppercase; letter-spacing:0.5px;">${dateStr}</div>
             <div class="history-card" style="${isDiario ? 'border-color: rgba(22, 119, 242, 0.30);' : ''}">
                 <div class="history-header" style="cursor:pointer;" onclick="toggleHistoryDetails('${item.id}')">
@@ -20859,7 +21531,7 @@
                         </div>
                     </div>
                 </div>
-            </div>`;
+            </div></div>`);
         } else if (item._isGasto) {
             const isIncome = item.monto < 0; 
             const displayMonto = Math.abs(item.monto).toFixed(2);
@@ -20868,7 +21540,7 @@
             const sign = isIncome ? '+' : '-';
             const iconName = item.tipo === 'Ajuste' ? 'sliders-horizontal' : 'minus-circle';
 
-            div.innerHTML = `
+            htmlParts.push(`<div class="timeline-item ${isLight ? '' : 'fade-in'}" id="hist-${item.id}">
             <div style="font-weight:800; color:var(--text-secondary); margin-bottom:8px; font-size:13px; text-transform:uppercase; letter-spacing:0.5px;">${dateStr}</div>
             <div class="history-card" style="border-color: ${isIncome ? 'rgba(52, 199, 89, 0.30)' : 'rgba(255, 59, 48, 0.28)'}; cursor: default;">
                 <div class="history-header">
@@ -20882,10 +21554,10 @@
                         <button class="btn btn-secondary admin-only" style="font-size:12px; padding:8px 12px; color:var(--danger-color);" onclick="event.stopPropagation(); borrarGasto(${item.id})"><i data-lucide="trash" size="14"></i> Borrar</button>
                     </div>
                 </div>
-            </div>`;
+            </div></div>`);
         } else if (item._isCompra) {
             const costTotal = Number(item.totalCost || 0).toFixed(2);
-            div.innerHTML = `
+            htmlParts.push(`<div class="timeline-item ${isLight ? '' : 'fade-in'}" id="hist-${item.id}">
             <div style="font-weight:800; color:var(--text-secondary); margin-bottom:8px; font-size:13px; text-transform:uppercase; letter-spacing:0.5px;">${dateStr}</div>
             <div class="history-card" style="border-color: rgba(217, 119, 6, 0.30); cursor: default;">
                 <div class="history-header">
@@ -20896,13 +21568,16 @@
                         <p style="font-size:12.5px; font-weight:600; color:var(--text-secondary); margin-top:2px;">${item.note || 'Entrada de inventario'}</p>
                     </div>
                 </div>
-            </div>`;
+            </div></div>`);
         }
-        
-        timeline.appendChild(div);
-    });
-    
-    renderIcons();
+    }
+
+    if (filtered.length > visible.length) {
+        htmlParts.push(`<div class="ptx-show-more-wrap"><button type="button" class="btn btn-secondary" style="padding:10px 20px; font-size:13px;" onclick="loadMorePtxList('history')">Mostrar más movimientos (${filtered.length - visible.length} restantes)</button></div>`);
+    }
+
+    list.innerHTML = `<div class="timeline" id="timeline-container">${htmlParts.join('')}</div>`;
+    renderIcons(list);
 } function toggleHistoryDetails(id) { playSynthSound('click_tab'); const detailEl = $(`details-${id}`); if(detailEl) detailEl.classList.toggle('active'); } function reprintTicketFromHistory(id) { const venta = ventas.find(v => v.id === id); if(venta) showTicket(venta); } function cloneSale(id) { const venta = ventas.find(v => v.id === id); if(!venta) return; carrito = JSON.parse(JSON.stringify(venta.productos)); updateCartUI(); playSynthSound('save'); showToast('Copiados al carrito'); } function openEditSaleModal(saleId) { playSynthSound('modal'); const venta = ventas.find(v => v.id === saleId); if (!venta) return; $('edit-sale-id').value = saleId; $('edit-sale-date-hist').value = venta.fecha ? venta.fecha.slice(0, 16) : getLocalISO().slice(0, 16); const itemsContainer = $('edit-sale-items'); itemsContainer.innerHTML = ''; if (venta.productos && venta.productos.length > 0 && !(venta.productos.length === 1 && venta.productos[0].id === 999999)) { venta.productos.forEach((p, index) => { itemsContainer.innerHTML += `<div class="form-group" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px;"><label style="margin:0; font-weight:700; flex:1;">${p.nombre} <small style="color:var(--text-secondary); font-size:12px;">($${p.precioVenta.toFixed(2)} c/u)</small></label><div style="display:flex; align-items:center; gap:8px;"><input type="number" id="edit-prod-qty-${index}" value="${p.qty}" min="0" style="width:75px; text-align:center; padding:8px; font-size:15px; font-weight:800; border-radius:8px; border:1px solid var(--border-color); background:var(--card-bg);"><span style="font-size:12px; font-weight:700; color:var(--text-secondary);">uds</span></div></div>`; }); } else { itemsContainer.innerHTML = `<div class="form-group"><label style="font-weight:800; margin-bottom:8px; display:block;">Monto Total de la Venta ($)</label><input type="number" id="edit-sale-total-direct" value="${venta.total}" step="0.01" min="0" style="font-size:22px; font-weight:900; padding:14px; width:100%; border-radius:10px; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary);"></div>`; } $('edit-sale-modal').classList.add('active'); } function closeEditSaleModal(e) { const m = $('edit-sale-modal'); if (m) m.classList.remove('active'); } function saveEditedSale() { const saleId = parseInt($('edit-sale-id').value), venta = ventas.find(v => v.id === saleId); if (!venta) return; const inputFecha = $('edit-sale-date-hist').value; venta.fecha = inputFecha ? getLocalISO(new Date(inputFecha)) : venta.fecha; let totalNuevo = 0, costoNuevo = 0; if (venta.productos && venta.productos.length > 0 && !(venta.productos.length === 1 && venta.productos[0].id === 999999)) { venta.productos.forEach((p, index) => { const inputQty = parseInt($(`edit-prod-qty-${index}`)?.value) || 0, originalProd = productos.find(prod => prod.id === p.id); if (originalProd) { originalProd.stock += p.qty; originalProd.stock -= inputQty; } p.qty = inputQty; totalNuevo += (p.precioVenta * p.qty); costoNuevo += (p.precioCosto * p.qty); }); } else { const directTotal = parseFloat($('edit-sale-total-direct')?.value); if (!isNaN(directTotal) && directTotal >= 0) { totalNuevo = directTotal; costoNuevo = venta.costoMaterial || 0; if (venta.productos && venta.productos.length > 0) { venta.productos[0].precioVenta = totalNuevo; } } } venta.total = totalNuevo; venta.costoMaterial = costoNuevo; venta.ganancia = totalNuevo - costoNuevo; if (venta.tipoRegistro === 'diario') { const montos = calcularDistribucion(venta.total, distribucionesDiarias); venta.distribucion = { costo: montos[0], servicio: montos[1], mejora: montos[2], emergencia: montos[3], ganancia: montos[4] }; venta.desgloseDistribucion = distribucionesDiarias.map((d, i) => ({ label: d.label, pct: d.pct, monto: montos[i] })); } if(totalNuevo === 0) ventas = ventas.filter(v => v.id !== saleId); saveToStorage(); broadcastSyncEvent({ type: totalNuevo === 0 ? 'SALE_DELETED' : 'SALE_MODIFIED', saleId, venta }); closeEditSaleModal(null); onDailyFechaChange(); renderAll(); playSynthSound('save'); showToast('Venta modificada y métricas actualizadas'); } function deleteSale(saleId) { openAppConfirm({ title: 'Eliminar venta', message: '¿Eliminar esta venta definitivamente y regresar stock al inventario?', confirmText: 'Eliminar', tone: 'danger', onConfirm: () => { const el = $(`hist-${saleId}`); if(el) el.classList.add('disintegrate-anim'); setTimeout(()=>{ const venta = ventas.find(v => v.id === saleId); if (venta && venta.productos) { venta.productos.forEach(p => { if (p.id !== 999999) { const originalProd = productos.find(prod => prod.id === p.id); if (originalProd) originalProd.stock += p.qty; } }); } ventas = ventas.filter(v => v.id !== saleId); if (editingDailySaleId === saleId) cancelarEdicionDiaria(); saveToStorage(); broadcastSyncEvent({ type: 'SALE_DELETED', saleId: saleId }); onDailyFechaChange(); renderAll(); playSynthSound('delete'); showToast('Venta eliminada y métricas actualizadas'); }, 300); } }); }
         function renderCfgKpiPrefsList() {
             const list = $('cfg-kpi-prefs-list');
@@ -20948,6 +21623,38 @@
             }).join('');
         }
 
+        function syncPerfProfileUI() {
+            const perf = window.PTX_PERF;
+            if (!perf) return;
+            document.querySelectorAll('.ptx-perf-option[data-perf-mode]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.perfMode === perf.mode);
+            });
+            const badge = $('cfg-perf-detected-badge');
+            if (badge) {
+                const labels = { light: 'Ligero', balanced: 'Equilibrado', full: 'Completo' };
+                const hw = [perf.ram ? `${perf.ram}GB RAM` : null, perf.cores ? `${perf.cores} núcleos` : null].filter(Boolean).join(' · ');
+                badge.textContent = `Activo: ${labels[perf.active] || perf.active}${hw ? ` (${hw})` : ''}`;
+            }
+        }
+
+        function setPerfProfile(nextMode) {
+            if (!window.PTX_PERF) return;
+            const active = window.PTX_PERF.setMode(nextMode);
+            resetPtxListLimit('products');
+            resetPtxListLimit('inventory');
+            resetPtxListLimit('history');
+            resetPtxListLimit('orders');
+            resetPtxListLimit('clients');
+            syncPerfProfileUI();
+            if (typeof refreshSingleTabForSync === 'function' && typeof getActiveTabIdForSync === 'function') {
+                refreshSingleTabForSync(getActiveTabIdForSync());
+            }
+            if ($('cfg-acerca')?.classList.contains('active')) updateDiagnosticsPanel();
+            playSynthSound('click_tab');
+            const labels = { light: 'Ligero', balanced: 'Equilibrado', full: 'Completo' };
+            showToast(`Perfil de rendimiento: ${labels[active] || active}`);
+        }
+
         async function updateDiagnosticsPanel() {
             const grid = $('cfg-diagnostics-grid');
             if (!grid) return;
@@ -20968,10 +21675,28 @@
                     swState = reg && reg.active ? 'Activo (Offline listo)' : 'Registrando...';
                 } catch (_) { swState = 'Sin acceso'; }
             }
+            const perf = window.PTX_PERF || { active: 'balanced' };
+            const perfNames = { light: 'Ligero', balanced: 'Equilibrado', full: 'Completo' };
+            const metrics = window.__PTX_PERF_METRICS || {};
+            const domCount = document.getElementsByTagName('*').length;
+            const heapMem = performance && performance.memory ? `${(performance.memory.usedJSHeapSize / (1024 * 1024)).toFixed(1)} MB` : 'Estándar';
+            const lcpStr = metrics.lcpMs ? `${metrics.lcpMs} ms` : 'Medido al cargar';
             grid.innerHTML = `
                 <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Versión Activa</div>
-                    <div style="font-size:14px; font-weight:900; color:var(--accent-color); margin-top:4px;">V20.27.01.100</div>
+                    <div style="font-size:14px; font-weight:900; color:var(--accent-color); margin-top:4px;">V20.27.02.000</div>
+                </div>
+                <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
+                    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Perfil Rendimiento</div>
+                    <div style="font-size:13.5px; font-weight:900; color:var(--accent-color); margin-top:4px;">${perfNames[perf.active] || perf.active} (${perf.mode === 'auto' ? 'Auto' : 'Manual'})</div>
+                </div>
+                <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
+                    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Nodos DOM / RAM JS</div>
+                    <div style="font-size:13.5px; font-weight:800; color:var(--text-primary); margin-top:4px; font-variant-numeric:tabular-nums;">${domCount} nodos · ${heapMem}</div>
+                </div>
+                <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
+                    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">LCP / CLS</div>
+                    <div style="font-size:13.5px; font-weight:800; color:var(--success-color); margin-top:4px; font-variant-numeric:tabular-nums;">${lcpStr} · ${(metrics.cls || 0).toFixed(3)}</div>
                 </div>
                 <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Service Worker</div>
@@ -20985,7 +21710,7 @@
                     <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Uso LocalStorage</div>
                     <div style="font-size:13.5px; font-weight:800; color:var(--text-primary); margin-top:4px; font-variant-numeric:tabular-nums;">${kbLabel} · ${productos.length} prod / ${ventas.length} vtas</div>
                 </div>`;
-            renderIcons();
+            renderIcons(grid);
         }
 
         function switchSettingsPane(paneId, btn) {
@@ -21007,6 +21732,7 @@
                 const isDark = document.body.classList.contains('theme-dark');
                 if ($('cfg-theme-light-btn')) $('cfg-theme-light-btn').classList.toggle('is-active', !isDark);
                 if ($('cfg-theme-dark-btn')) $('cfg-theme-dark-btn').classList.toggle('is-active', isDark);
+                syncPerfProfileUI();
                 renderCfgKpiPrefsList();
                 renderFavTabsChecklist();
             }
@@ -22511,7 +23237,11 @@
         function changeMetricsPeriod(period, el) { playSynthSound('click_tab'); $$('#reportes .categories-chips .chip').forEach(c => c.classList.remove('active')); el.classList.add('active'); currentPeriodMetrics = period; renderReports(); }
         
         function upsertReportChart(instanceKey, canvasEl, config) {
-            if (!canvasEl || typeof Chart === 'undefined') return null;
+            if (!canvasEl) return null;
+            if (typeof Chart === 'undefined') {
+                if (window.__ptxScheduleChartJsUpgrade) window.__ptxScheduleChartJsUpgrade();
+                return null;
+            }
             const existing = window[instanceKey];
             if (existing && existing.canvas === canvasEl && existing.config && existing.config.type === config.type) {
                 existing.data.labels = config.data.labels;
@@ -23359,6 +24089,7 @@
                 <text x="6" y="${padT + 8}" font-size="11" font-weight="700" fill="#64748b">$${maxVal.toFixed(0)}</text>
                 <text x="6" y="${h - padB}" font-size="11" font-weight="700" fill="#64748b">$${minVal.toFixed(0)}</text>
             </svg>`;
+            if (window.__ptxScheduleRechartsUpgrade) window.__ptxScheduleRechartsUpgrade();
         }
 
         /* ========================================================
@@ -24048,6 +24779,7 @@
                     ${lineHtml}
                 </svg>
             `;
+            if (window.__ptxScheduleRechartsUpgrade) window.__ptxScheduleRechartsUpgrade();
         }
 
         function openDailySummaryModal() { 
@@ -24804,7 +25536,12 @@
                 return;
             }
 
-            // Fallback SVG limpio si Chart.js no está disponible offline
+            // Fallback SVG limpio y carga bajo demanda de Chart.js
+            if (typeof Chart === 'undefined' && navigator.onLine && typeof window.ensurePtxLib === 'function') {
+                window.ensurePtxLib('chart').then((lib) => {
+                    if (lib && $('low-stock-consumption-canvas')?.isConnected) renderLowStockConsumptionChart(prod, stats);
+                });
+            }
             canvas.style.display = 'none';
             if (fallbackBox) {
                 fallbackBox.style.display = 'block';
@@ -25414,12 +26151,11 @@
             renderInventory();
         }
 
-        function renderInventory() { 
+        function renderInventory(resetLimit = false) { 
             const list = document.getElementById('inventory-list'); 
             const archList = document.getElementById('inventory-archived-list'); 
             if(!list || !archList) return; 
-            list.innerHTML = ''; 
-            archList.innerHTML = ''; 
+            if (resetLimit) resetPtxListLimit('inventory');
 
             $$('.inv-view-btn').forEach(b => b.classList.toggle('active', b.dataset.invView === invViewMode));
             list.className = invViewMode === 'table' ? 'stagger-item' : 'inv-grid stagger-item';
@@ -25449,31 +26185,39 @@
 
             const sumBadge = document.getElementById('inv-summary-badge');
             if (sumBadge) {
-                const lowC = sorted.filter(p => p.stock > 0 && p.stock <= 5).length;
-                const outC = sorted.filter(p => p.stock <= 0).length;
+                let lowC = 0, outC = 0;
+                for (let i = 0; i < sorted.length; i++) {
+                    if (sorted[i].stock <= 0) outC++;
+                    else if (sorted[i].stock <= 5) lowC++;
+                }
                 sumBadge.innerText = `${sorted.length} productos · ${lowC} bajo stock · ${outC} agotados`;
             }
             
             const isManual = (sortMode === 'manual') && (invCategoryFilter === 'Todas') && !invSearch; 
+            const isLight = Boolean(window.PTX_PERF && window.PTX_PERF.isLight);
             let hasArchived = false; 
 
-            const categorias = ['Papelería', 'Impresiones', 'Servicios', 'Juguetes', 'Otros'];
-            const grouped = {};
-            categorias.forEach(c => grouped[c] = { active: [], archived: [] });
+            const activeItemsAll = [];
+            const archivedItemsAll = [];
+            const catOrder = ['Papelería', 'Impresiones', 'Servicios', 'Juguetes', 'Otros'];
+            const catRank = (cat) => { const idx = catOrder.indexOf(cat || 'Otros'); return idx === -1 ? 99 : idx; };
 
-            sorted.forEach(p => {
-                const cat = p.categoria || 'Otros';
-                if (!grouped[cat]) grouped[cat] = { active: [], archived: [] };
+            for (let i = 0; i < sorted.length; i++) {
+                const p = sorted[i];
                 if (p.stock <= 0) {
-                    grouped[cat].archived.push(p);
+                    archivedItemsAll.push(p);
                     hasArchived = true;
                 } else {
-                    grouped[cat].active.push(p);
+                    activeItemsAll.push(p);
                 }
-            });
+            }
+            if (sortMode === 'manual') {
+                activeItemsAll.sort((a, b) => catRank(a.categoria) - catRank(b.categoria));
+                archivedItemsAll.sort((a, b) => catRank(a.categoria) - catRank(b.categoria));
+            }
 
             const createCardHTML = (p) => {
-                let cardClass = 'inv-card fade-in'; 
+                let cardClass = isLight ? 'inv-card' : 'inv-card fade-in'; 
                 let stockBadge = ''; 
                 let meterColor = 'var(--success-color)';
                 if (p.stock <= 0) { 
@@ -25496,14 +26240,11 @@
                 const margen = (Number(p.precioVenta) || 0) - (Number(p.precioCosto) || 0);
                 const margenPct = Number(p.precioCosto) > 0 ? Math.round((margen / Number(p.precioCosto)) * 100) : (margen > 0 ? 100 : 0);
                 
-                let orderButtons = ''; 
-                if(isManual) { 
-                    orderButtons = ` 
+                const orderButtons = isManual ? ` 
                     <div style="position:absolute; top:10px; right:10px; display:flex; gap:6px; z-index: 10;"> 
                         <button class="order-arrows-btn" onclick="moveProd(${p.id}, -1)" title="Mover arriba"><i data-lucide="arrow-up" size="16"></i></button> 
                         <button class="order-arrows-btn" onclick="moveProd(${p.id}, 1)" title="Mover abajo"><i data-lucide="arrow-down" size="16"></i></button> 
-                    </div>`; 
-                } 
+                    </div>` : ''; 
                 
                 return ` 
                 <div class="${cardClass}" id="inv-card-${p.id}">
@@ -25567,58 +26308,74 @@
             };
 
             const catIcons = { 'Papelería': 'paperclip', 'Impresiones': 'printer', 'Servicios': 'zap', 'Juguetes': 'gamepad-2', 'Otros': 'package' };
-
-            const activeItemsAll = [];
-            const archivedItemsAll = [];
-            Object.keys(grouped).forEach(cat => {
-                activeItemsAll.push(...grouped[cat].active);
-                archivedItemsAll.push(...grouped[cat].archived);
-            });
+            const limit = ptxListLimits.inventory || 48;
+            const visibleActive = activeItemsAll.slice(0, limit);
 
             if (activeItemsAll.length === 0) {
                 list.innerHTML = `<div style="grid-column:1 / -1; text-align:center; padding:36px 20px; background:var(--card-bg); border:1px solid var(--border-color); border-radius:var(--radius-md); color:var(--text-secondary); font-weight:700;">No hay productos con stock que coincidan con el filtro seleccionado.</div>`;
             } else if (invViewMode === 'table') {
-                list.innerHTML = renderTableBlock(activeItemsAll, false);
+                let html = renderTableBlock(visibleActive, false);
+                if (activeItemsAll.length > visibleActive.length) {
+                    html += `<div class="ptx-show-more-wrap"><button type="button" class="btn btn-secondary" style="padding:10px 20px; font-size:13px;" onclick="loadMorePtxList('inventory')">Mostrar más productos (${activeItemsAll.length - visibleActive.length} restantes)</button></div>`;
+                }
+                list.innerHTML = html;
             } else {
-                Object.keys(grouped).forEach(cat => {
-                    if (grouped[cat].active.length > 0) {
+                const htmlParts = [];
+                let currentCat = null;
+                for (let i = 0; i < visibleActive.length; i++) {
+                    const p = visibleActive[i];
+                    const cat = p.categoria || 'Otros';
+                    if (cat !== currentCat) {
+                        currentCat = cat;
                         const icon = catIcons[cat] || 'folder';
-                        list.innerHTML += `
+                        htmlParts.push(`
                             <div style="grid-column: 1 / -1; margin-top: 15px; margin-bottom: 5px;">
                                 <h3 style="font-size: 18px; font-weight: 900; color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 8px; display:flex; align-items:center; gap:8px;">
                                     <i data-lucide="${icon}"></i> ${cat}
                                 </h3>
                             </div>
-                        `;
-                        grouped[cat].active.forEach(p => { list.innerHTML += createCardHTML(p); });
+                        `);
                     }
-                });
+                    htmlParts.push(createCardHTML(p));
+                }
+                if (activeItemsAll.length > visibleActive.length) {
+                    htmlParts.push(`<div class="ptx-show-more-wrap"><button type="button" class="btn btn-secondary" style="padding:10px 20px; font-size:13px;" onclick="loadMorePtxList('inventory')">Mostrar más productos (${activeItemsAll.length - visibleActive.length} restantes)</button></div>`);
+                }
+                list.innerHTML = htmlParts.join('');
             }
 
             if (archivedItemsAll.length > 0) {
+                const visibleArch = archivedItemsAll.slice(0, Math.min(limit, archivedItemsAll.length));
                 if (invViewMode === 'table') {
-                    archList.innerHTML = renderTableBlock(archivedItemsAll, true);
+                    archList.innerHTML = renderTableBlock(visibleArch, true);
                 } else {
-                    Object.keys(grouped).forEach(cat => {
-                        if (grouped[cat].archived.length > 0) {
-                            archList.innerHTML += `
+                    const archParts = [];
+                    let archCat = null;
+                    for (let i = 0; i < visibleArch.length; i++) {
+                        const p = visibleArch[i];
+                        const cat = p.categoria || 'Otros';
+                        if (cat !== archCat) {
+                            archCat = cat;
+                            archParts.push(`
                                 <div style="grid-column: 1 / -1; margin-top: 15px; margin-bottom: 5px;">
-                                    <h4 style="font-size: 15px; font-weight: 800; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
-                                        ${cat}
-                                    </h4>
+                                    <h4 style="font-size: 15px; font-weight: 800; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">${cat}</h4>
                                 </div>
-                            `;
-                            grouped[cat].archived.forEach(p => { archList.innerHTML += createCardHTML(p); });
+                            `);
                         }
-                    });
+                        archParts.push(createCardHTML(p));
+                    }
+                    archList.innerHTML = archParts.join('');
                 }
+            } else {
+                archList.innerHTML = '';
             }
             
             const archHeader = document.getElementById('archived-header'); 
             if (archHeader) archHeader.style.display = hasArchived ? 'block' : 'none';
             const archWrap = document.getElementById('inv-archived-collapsible');
             if (archWrap) archWrap.style.display = hasArchived ? 'block' : 'none';
-            renderIcons(); 
+            renderIcons(list); 
+            if (hasArchived) renderIcons(archList);
         }
 
         function openProductModal(id = null) { 
@@ -25653,7 +26410,7 @@
                     $('calc-piezas').value = ''; 
                 } 
                 $('prod-costo').dispatchEvent(new Event('input')); 
-                renderIcons(); 
+                renderIcons($('product-modal')); 
             };
 
             if (id) {
@@ -25699,7 +26456,23 @@
                 }
             });
         }
-        async function downloadTableAsPNG(elId, name) { if(typeof html2canvas === 'undefined') { showToast('Herramienta de exportación no cargada'); return; } const targetEl = document.getElementById(elId); if(!targetEl) { showToast('No se encontró el área'); return; } showToast('Generando imagen...'); try { const canvas = await html2canvas(targetEl, { backgroundColor: getComputedStyle(document.body).getPropertyValue('--bg-color') }); const link = document.createElement('a'); link.download = `${name}_PRINTIX_${new Date().getTime()}.png`; link.href = canvas.toDataURL(); link.click(); } catch(e) { showToast('Error al exportar'); } }
+        async function downloadTableAsPNG(elId, name) {
+            if (typeof html2canvas === 'undefined') {
+                showToast('Preparando exportador PNG...');
+                if (typeof window.ensurePtxLib === 'function') await window.ensurePtxLib('html2canvas');
+            }
+            if (typeof html2canvas === 'undefined') { showToast('Herramienta de exportación no disponible sin conexión'); return; }
+            const targetEl = document.getElementById(elId);
+            if (!targetEl) { showToast('No se encontró el área'); return; }
+            showToast('Generando imagen...');
+            try {
+                const canvas = await html2canvas(targetEl, { backgroundColor: getComputedStyle(document.body).getPropertyValue('--bg-color') });
+                const link = document.createElement('a');
+                link.download = `${name}_PRINTIX_${new Date().getTime()}.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+            } catch (e) { showToast('Error al exportar'); }
+        }
         
         function exportData() { const data = { productos, ventas, pedidos, gastos, clientesDirectorio, ajustesSaldo, distribuciones, distribucionesDiarias, distribucionesJuguetes, aiMostradorQuestions, restockHistory, accessWindowMode }; const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `PRINTIX_Backup_${new Date().getTime()}.json`; link.click(); showToast('Respaldo descargado'); }
 
@@ -26225,12 +26998,16 @@
             playSynthSound('click_tab');
         }
 
-        function openExpandedChartModal(canvasId, title) {
+        async function openExpandedChartModal(canvasId, title) {
             const srcCanvas = $(canvasId);
             const modal = $('chart-expand-modal');
             const dstCanvas = $('chart-expand-canvas');
             const titleEl = $('chart-expand-title');
-            if (!srcCanvas || !modal || !dstCanvas || typeof Chart === 'undefined') return;
+            if (!srcCanvas || !modal || !dstCanvas) return;
+            if (typeof Chart === 'undefined' && typeof window.ensurePtxLib === 'function') {
+                await window.ensurePtxLib('chart');
+            }
+            if (typeof Chart === 'undefined') return;
             const srcChart = Chart.getChart(srcCanvas);
             if (!srcChart || !srcChart.config) {
                 showToast('Gráfica aún sin datos disponibles para ampliar');

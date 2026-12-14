@@ -1,14 +1,27 @@
-// PRINTIX Adaptive Interface 2.0 · V20.27.01.100 Service Worker
-const CACHE_NAME = 'printix-center-v20-27-01-100';
+// PRINTIX Ultra Performance 2.0 · V20.27.02.000 Service Worker
+const CACHE_NAME = 'printix-ultra-v20-27-02-000';
+const MAX_RUNTIME_CACHE_ENTRIES = 45;
 const APP_SHELL_ASSETS = [
   '/',
-  '/index.html',
   '/manifest.json',
   '/icon.svg',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/apple-touch-icon.png'
 ];
+
+async function trimRuntimeCache(cacheName, maxEntries) {
+  try {
+    const cache = await caches.open(cacheName);
+    const keys = await cache.keys();
+    if (keys.length > maxEntries) {
+      const excess = keys.length - maxEntries;
+      for (let i = 0; i < excess; i++) {
+        await cache.delete(keys[i]);
+      }
+    }
+  } catch (e) {}
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -48,11 +61,13 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('/', clone)).catch(() => {});
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('/', clone)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match('/') || caches.match('/index.html'))
+        .catch(() => caches.match('/').then(m => m || caches.match('/index.html')))
     );
     return;
   }
@@ -61,9 +76,12 @@ self.addEventListener('fetch', (event) => {
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && res.status === 200 && res.type === 'basic') {
             const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+            caches.open(CACHE_NAME).then(async (cache) => {
+              await cache.put(req, clone);
+              await trimRuntimeCache(CACHE_NAME, MAX_RUNTIME_CACHE_ENTRIES);
+            }).catch(() => {});
           }
           return res;
         })
