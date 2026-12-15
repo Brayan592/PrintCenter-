@@ -5845,7 +5845,7 @@
             cursor: pointer;
         }
 
-        /* COPILOTO IA CONTEXTUAL POR PESTAÑA (LOGO COMPACTO + MINI VENTANA DESGLOSABLE) */
+        /* COPILOTO IA CONTEXTUAL POR PESTAÑA (BOTÓN COMPACTO + DESPLIEGUE ANIMADO) */
         .ai-context-ribbon {
             position: relative;
             overflow: hidden;
@@ -5855,17 +5855,17 @@
             backdrop-filter: var(--blur-surface);
             -webkit-backdrop-filter: var(--blur-surface);
             border: 1px solid var(--glass-border);
-            border-radius: 22px;
-            padding: 16px 18px;
-            margin-bottom: 22px;
+            border-radius: 20px;
+            padding: 15px 18px;
+            margin-bottom: 16px;
             box-shadow: var(--shadow-sm), var(--glass-highlight);
-            transition: border-color 0.22s var(--ease-fluid), box-shadow 0.22s var(--ease-fluid), transform 0.22s var(--ease-fluid);
+            transition: border-color 0.28s var(--ease-fluid), box-shadow 0.34s var(--ease-fluid), background 0.34s var(--ease-fluid), border-radius 0.28s var(--ease-fluid);
         }
         .ai-context-ribbon.is-collapsed {
             background: transparent;
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
-            border: none;
+            border-color: transparent;
             border-radius: 0;
             padding: 0;
             margin-bottom: 12px;
@@ -5876,19 +5876,56 @@
             border-color: transparent;
             box-shadow: none;
         }
-        .ai-context-ribbon.is-expanded {
-            animation: aiPanelUnfold 0.24s var(--ease-fluid) forwards;
+        .ai-context-ribbon.is-closing {
+            padding-top: 0;
+            padding-bottom: 0;
+            border-color: transparent;
+            box-shadow: none;
+            opacity: 0.2;
+            pointer-events: none;
+            transition:
+                padding 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.28s ease,
+                border-color 0.26s ease,
+                box-shadow 0.3s ease;
         }
-        @keyframes aiPanelUnfold {
-            from { opacity: 0; transform: translateY(-6px) scale(0.985); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        .ai-mini-expand-track {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .ai-context-ribbon.is-expanded .ai-mini-expand-track {
+            grid-template-rows: 1fr;
+        }
+        .ai-mini-expand-inner {
+            overflow: hidden;
+            min-height: 0;
+        }
+        .ai-mini-expand-content {
+            opacity: 0;
+            transform: translateY(-10px) scale(0.985);
+            filter: blur(5px);
+            transition: opacity 0.28s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), filter 0.32s ease;
+        }
+        .ai-context-ribbon.is-expanded .ai-mini-expand-content {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+        .ai-context-ribbon.is-opening .ai-mini-prompts .ai-ctx-btn {
+            animation: ptxBiItemRise 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .ai-context-ribbon.is-opening .ai-mini-prompts .ai-ctx-btn:nth-child(1) { animation-delay: 0.05s; }
+        .ai-context-ribbon.is-opening .ai-mini-prompts .ai-ctx-btn:nth-child(2) { animation-delay: 0.1s; }
+        .ai-context-ribbon.is-opening .ai-mini-prompts .ai-ctx-btn:nth-child(3) { animation-delay: 0.15s; }
         .ai-logo-launcher-row {
             display: flex;
             align-items: center;
             justify-content: flex-start;
         }
         .ai-logo-trigger {
+            position: relative;
+            overflow: hidden;
             appearance: none;
             -webkit-appearance: none;
             display: inline-flex;
@@ -5903,11 +5940,23 @@
             box-shadow: var(--shadow-sm), var(--glass-highlight);
             color: var(--text-primary);
             cursor: pointer;
-            transition: transform 0.2s var(--ease-fluid), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease;
+        }
+        .ai-logo-trigger::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.42) 50%, transparent 78%);
+            transform: translateX(-120%);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .ai-logo-trigger:hover::after {
+            transform: translateX(120%);
         }
         .ai-logo-trigger:hover {
-            transform: translateY(-1px);
-            border-color: rgba(22, 119, 242, 0.36);
+            transform: translateY(-1.5px);
+            border-color: rgba(22, 119, 242, 0.38);
             background: var(--surface-elevated);
             box-shadow: var(--shadow-md);
         }
@@ -5926,6 +5975,10 @@
             justify-content: center;
             flex-shrink: 0;
             box-shadow: 0 6px 14px rgba(22, 119, 242, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .ai-logo-trigger:hover .ai-logo-emblem {
+            transform: scale(1.06) rotate(-3deg);
         }
         .ai-context-ribbon.tone-warning .ai-logo-emblem {
             background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
@@ -7993,18 +8046,270 @@
             border-color: var(--accent-color);
             background: var(--accent-soft);
         }
-        /* === PRINTIX BUSINESS INTELLIGENCE 3.0 === */
+        /* === PRINTIX BUSINESS INTELLIGENCE 3.0 (COLAPSABLE CON ANIMACIONES FLUIDAS) === */
+        @keyframes ptxBiItemRise {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.965);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
         .ptx-bi-panel {
-            background: var(--glass-bg);
-            border: 1px solid var(--border-color);
+            position: relative;
+            background: var(--card-bg);
+            backdrop-filter: var(--blur-surface);
+            -webkit-backdrop-filter: var(--blur-surface);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 0;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm), var(--glass-highlight);
+            overflow: hidden;
+            transition:
+                border-radius 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s ease,
+                box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.34s ease,
+                margin-bottom 0.28s ease;
+        }
+        .ptx-bi-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 0% 0%, rgba(22, 119, 242, 0.09) 0%, transparent 56%);
+            opacity: 0;
+            transition: opacity 0.38s ease;
+            pointer-events: none;
+        }
+        .ptx-bi-panel.is-open {
             border-radius: 20px;
-            padding: 18px 20px;
+            border-color: rgba(22, 119, 242, 0.22);
+            box-shadow: var(--shadow-md), var(--glass-highlight);
             margin-bottom: 18px;
-            box-shadow: var(--shadow-sm);
+        }
+        .ptx-bi-panel.is-open::before {
+            opacity: 1;
+        }
+        .ptx-bi-panel.ptx-bi-smart-host {
+            display: block;
+            width: 100%;
+            overflow: hidden;
+        }
+        .ptx-bi-panel.ptx-bi-smart-host .smart-insights-wrapper {
+            margin-bottom: 0;
+            padding-bottom: 6px;
         }
         body.theme-dark .ptx-bi-panel {
             background: rgba(15, 23, 42, 0.78);
             border-color: rgba(148, 163, 184, 0.16);
+        }
+        body.theme-dark .ptx-bi-panel.is-open {
+            border-color: rgba(56, 189, 248, 0.26);
+        }
+        .ptx-bi-trigger {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 9px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            text-align: left;
+            color: var(--text-primary);
+            overflow: hidden;
+            transition: background 0.22s ease;
+        }
+        .ptx-bi-trigger::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.38) 50%, transparent 75%);
+            transform: translateX(-115%);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .ptx-bi-trigger:hover::after {
+            transform: translateX(115%);
+        }
+        .ptx-bi-trigger:hover {
+            background: rgba(22, 119, 242, 0.04);
+        }
+        .ptx-bi-panel.is-open .ptx-bi-trigger {
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .ptx-bi-trigger-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+        .ptx-bi-emblem {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1677F2 0%, #2563EB 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px rgba(22, 119, 242, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .ptx-bi-trigger:hover .ptx-bi-emblem,
+        .ptx-bi-panel.is-open .ptx-bi-emblem {
+            transform: scale(1.06);
+        }
+        .ptx-bi-emblem.is-warning {
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+            box-shadow: 0 6px 14px rgba(217, 119, 6, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+        .ptx-bi-emblem.is-danger {
+            background: linear-gradient(135deg, #dc2626 0%, #e11d48 100%);
+            box-shadow: 0 6px 14px rgba(220, 38, 38, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+        .ptx-bi-trigger-copy {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+        .ptx-bi-trigger-name {
+            font-family: var(--font-display);
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.15px;
+            white-space: nowrap;
+        }
+        .ptx-bi-trigger-teaser {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 520px;
+            font-variant-numeric: tabular-nums;
+        }
+        .ptx-bi-trigger-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--accent-color);
+        }
+        .ptx-bi-chevron {
+            color: var(--accent-color);
+            transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+            flex-shrink: 0;
+        }
+        .ptx-bi-panel.is-open .ptx-bi-chevron {
+            transform: rotate(180deg);
+        }
+        .ptx-bi-collapse-track {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .ptx-bi-panel.is-open .ptx-bi-collapse-track {
+            grid-template-rows: 1fr;
+        }
+        .ptx-bi-collapse-inner {
+            overflow: hidden;
+            min-height: 0;
+        }
+        .ptx-bi-body {
+            padding: 16px 18px 18px;
+            opacity: 0;
+            transform: translateY(-10px) scale(0.985);
+            filter: blur(5px);
+            transition:
+                opacity 0.28s ease,
+                transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.34s ease;
+        }
+        .ptx-bi-panel.is-open .ptx-bi-body {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+        .ptx-bi-panel.is-opening .ptx-bi-kpi-box,
+        .ptx-bi-panel.is-opening .ptx-bi-finding,
+        .ptx-bi-panel.is-opening .ptx-bi-alert-item,
+        .ptx-bi-panel.is-opening .ptx-bi-two-col > div,
+        .ptx-bi-panel.is-opening .insight-card {
+            animation: ptxBiItemRise 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .ptx-bi-panel.is-opening .ptx-bi-kpi-box:nth-child(1),
+        .ptx-bi-panel.is-opening .ptx-bi-finding:nth-child(1),
+        .ptx-bi-panel.is-opening .ptx-bi-alert-item:nth-child(1),
+        .ptx-bi-panel.is-opening .ptx-bi-two-col > div:nth-child(1),
+        .ptx-bi-panel.is-opening .insight-card:nth-child(1) { animation-delay: 0.04s; }
+        .ptx-bi-panel.is-opening .ptx-bi-kpi-box:nth-child(2),
+        .ptx-bi-panel.is-opening .ptx-bi-finding:nth-child(2),
+        .ptx-bi-panel.is-opening .ptx-bi-alert-item:nth-child(2),
+        .ptx-bi-panel.is-opening .ptx-bi-two-col > div:nth-child(2),
+        .ptx-bi-panel.is-opening .insight-card:nth-child(2) { animation-delay: 0.08s; }
+        .ptx-bi-panel.is-opening .ptx-bi-kpi-box:nth-child(3),
+        .ptx-bi-panel.is-opening .ptx-bi-finding:nth-child(3),
+        .ptx-bi-panel.is-opening .ptx-bi-alert-item:nth-child(3),
+        .ptx-bi-panel.is-opening .insight-card:nth-child(3) { animation-delay: 0.12s; }
+        .ptx-bi-panel.is-opening .ptx-bi-kpi-box:nth-child(4),
+        .ptx-bi-panel.is-opening .ptx-bi-finding:nth-child(4),
+        .ptx-bi-panel.is-opening .ptx-bi-alert-item:nth-child(4),
+        .ptx-bi-panel.is-opening .insight-card:nth-child(4) { animation-delay: 0.16s; }
+        .ptx-bi-panel.is-opening .insight-card:nth-child(5) { animation-delay: 0.2s; }
+        .ptx-bi-subhead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 640px) {
+            .ptx-bi-trigger { padding: 9px 12px; }
+            .ptx-bi-panel.is-open .ptx-bi-trigger { padding: 11px 14px; }
+            .ptx-bi-trigger-teaser { display: none; }
+            .ptx-bi-body { padding: 12px 14px 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ptx-bi-panel, .ptx-bi-collapse-track, .ptx-bi-body, .ptx-bi-chevron, .ptx-bi-trigger::after,
+            .ai-context-ribbon, .ai-mini-expand-track, .ai-mini-expand-content, .ai-logo-trigger::after {
+                transition: none !important;
+                animation: none !important;
+                filter: none !important;
+            }
+        }
+        body.perf-low .ptx-bi-panel,
+        body.perf-low .ptx-bi-collapse-track,
+        body.perf-low .ptx-bi-body,
+        body.perf-low .ai-mini-expand-track,
+        body.perf-low .ai-mini-expand-content {
+            transition-duration: 0.14s !important;
+            filter: none !important;
+        }
+        body.perf-low .ptx-bi-panel.is-opening *,
+        body.perf-low .ai-context-ribbon.is-opening * {
+            animation: none !important;
         }
         .ptx-bi-head {
             display: flex;
@@ -8242,7 +8547,7 @@
             color: var(--accent-color);
         }
         @media (max-width: 640px) {
-            .ptx-bi-panel { padding: 14px 14px; border-radius: 16px; }
+            .ptx-bi-panel.is-open { border-radius: 16px; }
             .ptx-bi-findings-grid, .ptx-bi-alerts-grid, .ptx-bi-two-col { grid-template-columns: 1fr; }
         }
     </style>
@@ -8696,7 +9001,7 @@
                         </div>
                     </div>
 
-                    <div class="smart-insights-wrapper stagger-item admin-only" id="smart-insights-container" style="animation-delay: 0.05s;"></div>
+                    <div class="ptx-bi-panel ptx-bi-smart-host stagger-item admin-only" id="smart-insights-container" style="animation-delay: 0.05s;"></div>
                     <div id="ptx-bi-dashboard-digest" class="ptx-bi-panel stagger-item admin-only" style="animation-delay: 0.06s;"></div>
                     <div id="ai-copilot-dashboard" class="ai-context-ribbon stagger-item" style="animation-delay: 0.08s;"></div>
 
@@ -15882,6 +16187,83 @@
         }
 
         /* =========================================================
+           SISTEMA COLAPSABLE ANIMADO PARA INTELIGENCIAS (BI 3.0)
+        ========================================================= */
+        const ptxBiExpandedState = {};
+        const ptxBiOpeningTimers = {};
+        window.ptxBiExpandedState = ptxBiExpandedState;
+
+        function togglePtxBiPanel(containerId, forceState = null) {
+            const container = typeof $ === 'function' ? $(containerId) : document.getElementById(containerId);
+            if (!container) return;
+            const willOpen = forceState !== null ? Boolean(forceState) : !Boolean(ptxBiExpandedState[containerId]);
+            ptxBiExpandedState[containerId] = willOpen;
+
+            clearTimeout(ptxBiOpeningTimers[containerId]);
+            container.classList.remove('is-opening');
+
+            if (willOpen) {
+                container.classList.add('is-open');
+                container.classList.add('is-opening');
+                ptxBiOpeningTimers[containerId] = setTimeout(() => {
+                    container.classList.remove('is-opening');
+                }, 560);
+            } else {
+                container.classList.remove('is-open');
+            }
+
+            const trig = container.querySelector('.ptx-bi-trigger');
+            if (trig) trig.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            const lbl = container.querySelector('.ptx-bi-toggle-label');
+            if (lbl) lbl.textContent = willOpen ? 'Ocultar' : 'Desplegar';
+
+            if (willOpen) {
+                if (typeof renderIcons === 'function') renderIcons(container);
+                if (containerId === 'smart-insights-container' && typeof enableMouseDragScroll === 'function') {
+                    enableMouseDragScroll('.smart-insights-wrapper');
+                }
+            }
+            if (typeof playSynthSound === 'function') playSynthSound('click_tab');
+        }
+        window.togglePtxBiPanel = togglePtxBiPanel;
+
+        function renderPtxBiCollapsibleShell(container, cfg) {
+            if (!container || !cfg) return;
+            const id = container.id || '';
+            const isOpen = Boolean(ptxBiExpandedState[id]);
+            const escFn = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            const toneClass = cfg.tone === 'danger' ? 'is-danger' : (cfg.tone === 'warning' ? 'is-warning' : '');
+            const iconName = cfg.icon || 'sparkles';
+
+            container.classList.toggle('is-open', isOpen);
+            container.innerHTML = `
+                <button type="button" class="ptx-bi-trigger" onclick="togglePtxBiPanel('${escFn(id)}')" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="${escFn(id)}-body">
+                    <span class="ptx-bi-trigger-left">
+                        <span class="ptx-bi-emblem ${toneClass}">
+                            <i data-lucide="${escFn(iconName)}" size="15"></i>
+                        </span>
+                        <span class="ptx-bi-trigger-copy">
+                            <span class="ptx-bi-trigger-name">${escFn(cfg.title)}</span>
+                            ${cfg.teaser ? `<span class="ptx-bi-trigger-teaser">· ${escFn(cfg.teaser)}</span>` : ''}
+                        </span>
+                    </span>
+                    <span class="ptx-bi-trigger-right">
+                        <span class="ptx-bi-toggle-label">${isOpen ? 'Ocultar' : 'Desplegar'}</span>
+                        <i data-lucide="chevron-down" size="15" class="ptx-bi-chevron"></i>
+                    </span>
+                </button>
+                <div class="ptx-bi-collapse-track" id="${escFn(id)}-body">
+                    <div class="ptx-bi-collapse-inner">
+                        <div class="ptx-bi-body">
+                            ${cfg.subheadHtml || ''}
+                            ${cfg.bodyHtml || ''}
+                        </div>
+                    </div>
+                </div>`;
+            if (typeof renderIcons === 'function') renderIcons(container);
+        }
+
+        /* =========================================================
            PRINTIX BUSINESS INTELLIGENCE ENGINE (BI 3.0)
            Capa analítica de solo lectura · Caché por huella de datos
         ========================================================= */
@@ -17468,21 +17850,29 @@
                 const periodNote = fin.isPartialPeriod
                     ? `Mes parcial (día ${fin.elapsedDays} de ${fin.daysInMonth}) · Confianza ${fin.confidence}`
                     : `Cierre ${fin.periodKey} · Confianza ${fin.confidence}`;
+                const digestTone = alerts.some(a => a.severity === 'critical') ? 'danger' : (alerts.length > 0 ? 'warning' : '');
+                const teaserTxt = alerts.length > 0
+                    ? `${alerts.length} alerta(s) · ${periodNote}`
+                    : periodNote;
 
-                container.innerHTML = `
-                    <div class="ptx-bi-head">
-                        <div>
-                            <div class="ptx-bi-kicker"><i data-lucide="radar" size="13"></i> Business Intelligence 3.0 · Resumen Ejecutivo</div>
-                            <h3 class="ptx-bi-title">Hallazgos y Alertas Prioritarias</h3>
-                        </div>
-                        <div class="ptx-bi-meta">
-                            <span>${esc(periodNote)}</span>
-                            <span aria-hidden="true">·</span>
-                            <button type="button" class="btn btn-secondary" style="padding:6px 11px; font-size:11.5px;" onclick="switchTab('ai-tab')"><i data-lucide="sparkles" size="13"></i> Preguntar a PRINTIX IA</button>
-                        </div>
-                    </div>
-                    <div class="ptx-bi-findings-grid">${findingsHtml}</div>
-                    ${alertsHtml}`;
+                renderPtxBiCollapsibleShell(container, {
+                    title: 'Resumen Ejecutivo BI',
+                    teaser: teaserTxt,
+                    icon: 'radar',
+                    tone: digestTone,
+                    subheadHtml: `
+                        <div class="ptx-bi-subhead">
+                            <div class="ptx-bi-kicker"><i data-lucide="radar" size="13"></i> Hallazgos y Alertas Prioritarias</div>
+                            <div class="ptx-bi-meta">
+                                <span>${esc(periodNote)}</span>
+                                <span aria-hidden="true">·</span>
+                                <button type="button" class="btn btn-secondary" style="padding:5px 11px; font-size:11.5px;" onclick="switchTab('ai-tab')"><i data-lucide="sparkles" size="13"></i> Preguntar a PRINTIX IA</button>
+                            </div>
+                        </div>`,
+                    bodyHtml: `
+                        <div class="ptx-bi-findings-grid">${findingsHtml}</div>
+                        ${alertsHtml}`
+                });
             }
 
             function renderFinanzasInsights(monthKey) {
@@ -17501,55 +17891,59 @@
                     }</tbody></table>`
                     : `<div style="font-size:12.5px; color:var(--text-secondary); font-weight:600; padding:8px 0;">Sin gastos operativos registrados en ${esc(fin.periodKey)}.</div>`;
 
-                container.innerHTML = `
-                    <div class="ptx-bi-head">
-                        <div>
-                            <div class="ptx-bi-kicker"><i data-lucide="trending-up" size="13"></i> Inteligencia Financiera · ${esc(fin.periodKey)}</div>
-                            <h3 class="ptx-bi-title">Rentabilidad Real, Flujo de Caja y Control de Egresos</h3>
-                        </div>
-                        <div class="ptx-bi-meta">
-                            <span>${fin.isPartialPeriod ? `Corte parcial día ${fin.elapsedDays}/${fin.daysInMonth}` : 'Mes completo'}</span>
-                            <span aria-hidden="true">·</span>
-                            <span>Cobertura POS ${fin.posSharePct}%</span>
-                            <span aria-hidden="true">·</span>
-                            <span>Confianza ${esc(fin.confidence)}</span>
-                        </div>
-                    </div>
-                    <div class="ptx-bi-kpi-row">
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Margen Bruto</div>
-                            <div class="ptx-bi-kpi-num" style="color:var(--accent-color);">${fin.margenBrutoPct}%</div>
-                            <div class="ptx-bi-kpi-note">Utilidad bruta: ${fmtMX(fin.utilidadBrutaOperativa)}</div>
-                        </div>
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Margen Neto Real</div>
-                            <div class="ptx-bi-kpi-num" style="color:${fin.utilidadNetaReal >= 0 ? 'var(--success-color)' : 'var(--danger-color)'};">${fin.margenNetoPct}%</div>
-                            <div class="ptx-bi-kpi-note">Neta: ${fmtMX(fin.utilidadNetaReal)} · ${esc(deltaNetTxt)}</div>
-                        </div>
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Flujo de Efectivo Neto</div>
-                            <div class="ptx-bi-kpi-num" style="color:${fin.flujoEfectivoNeto >= 0 ? 'var(--success-color)' : 'var(--danger-color)'};">${fmtMX(fin.flujoEfectivoNeto)}</div>
-                            <div class="ptx-bi-kpi-note">Cobrado: ${fmtMX(fin.cobradoRealTotal)} - Gastos: ${fmtMX(fin.gastosOperativos)}</div>
-                        </div>
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Por Cobrar (Pedidos)</div>
-                            <div class="ptx-bi-kpi-num" style="color:${fin.porCobrarGlobal > 0 ? 'var(--warning-color)' : 'var(--text-secondary)'};">${fmtMX(fin.porCobrarGlobal)}</div>
-                            <div class="ptx-bi-kpi-note">${fin.pedidosActivosCount} pedido(s) activos · no sumado a caja</div>
-                        </div>
-                    </div>
-                    <div class="ptx-bi-two-col">
-                        <div>
-                            <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary); letter-spacing:0.04em; margin-bottom:6px;">Gastos que más impactan la rentabilidad</div>
-                            ${expRows}
-                        </div>
-                        <div style="background:var(--input-bg); border:1px solid var(--border-color); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; justify-content:center;">
-                            <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--accent-color); letter-spacing:0.04em;">Lectura Ejecutiva de Finanzas</div>
-                            <div style="font-size:12.5px; line-height:1.5; color:var(--text-primary); font-weight:600;">
-                                Vendimos <b>${fmtMX(fin.ingresosBrutos)}</b> (${fin.sampleSize} ops.), descontando costos directos/asignados quedan <b>${fmtMX(fin.utilidadBrutaOperativa)}</b> brutos y tras <b>${fmtMX(fin.gastosOperativos)}</b> de gastos operativos quedan <b>${fmtMX(fin.utilidadNetaReal)}</b> de ganancia neta real.
+                renderPtxBiCollapsibleShell(container, {
+                    title: 'Inteligencia Financiera',
+                    teaser: `${fin.periodKey} · Margen neto ${fin.margenNetoPct}% (${fmtMX(fin.utilidadNetaReal)})`,
+                    icon: 'trending-up',
+                    tone: fin.utilidadNetaReal < 0 ? 'danger' : '',
+                    subheadHtml: `
+                        <div class="ptx-bi-subhead">
+                            <div class="ptx-bi-kicker"><i data-lucide="trending-up" size="13"></i> Rentabilidad Real, Flujo de Caja y Control de Egresos</div>
+                            <div class="ptx-bi-meta">
+                                <span>${fin.isPartialPeriod ? `Corte parcial día ${fin.elapsedDays}/${fin.daysInMonth}` : 'Mes completo'}</span>
+                                <span aria-hidden="true">·</span>
+                                <span>Cobertura POS ${fin.posSharePct}%</span>
+                                <span aria-hidden="true">·</span>
+                                <span>Confianza ${esc(fin.confidence)}</span>
                             </div>
-                            ${fin.limitationReason ? `<div style="font-size:11.5px; color:var(--text-secondary); font-weight:600;">Nota: ${esc(fin.limitationReason)}</div>` : ''}
+                        </div>`,
+                    bodyHtml: `
+                        <div class="ptx-bi-kpi-row">
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Margen Bruto</div>
+                                <div class="ptx-bi-kpi-num" style="color:var(--accent-color);">${fin.margenBrutoPct}%</div>
+                                <div class="ptx-bi-kpi-note">Utilidad bruta: ${fmtMX(fin.utilidadBrutaOperativa)}</div>
+                            </div>
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Margen Neto Real</div>
+                                <div class="ptx-bi-kpi-num" style="color:${fin.utilidadNetaReal >= 0 ? 'var(--success-color)' : 'var(--danger-color)'};">${fin.margenNetoPct}%</div>
+                                <div class="ptx-bi-kpi-note">Neta: ${fmtMX(fin.utilidadNetaReal)} · ${esc(deltaNetTxt)}</div>
+                            </div>
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Flujo de Efectivo Neto</div>
+                                <div class="ptx-bi-kpi-num" style="color:${fin.flujoEfectivoNeto >= 0 ? 'var(--success-color)' : 'var(--danger-color)'};">${fmtMX(fin.flujoEfectivoNeto)}</div>
+                                <div class="ptx-bi-kpi-note">Cobrado: ${fmtMX(fin.cobradoRealTotal)} - Gastos: ${fmtMX(fin.gastosOperativos)}</div>
+                            </div>
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Por Cobrar (Pedidos)</div>
+                                <div class="ptx-bi-kpi-num" style="color:${fin.porCobrarGlobal > 0 ? 'var(--warning-color)' : 'var(--text-secondary)'};">${fmtMX(fin.porCobrarGlobal)}</div>
+                                <div class="ptx-bi-kpi-note">${fin.pedidosActivosCount} pedido(s) activos · no sumado a caja</div>
+                            </div>
                         </div>
-                    </div>`;
+                        <div class="ptx-bi-two-col">
+                            <div>
+                                <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary); letter-spacing:0.04em; margin-bottom:6px;">Gastos que más impactan la rentabilidad</div>
+                                ${expRows}
+                            </div>
+                            <div style="background:var(--input-bg); border:1px solid var(--border-color); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; justify-content:center;">
+                                <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--accent-color); letter-spacing:0.04em;">Lectura Ejecutiva de Finanzas</div>
+                                <div style="font-size:12.5px; line-height:1.5; color:var(--text-primary); font-weight:600;">
+                                    Vendimos <b>${fmtMX(fin.ingresosBrutos)}</b> (${fin.sampleSize} ops.), descontando costos directos/asignados quedan <b>${fmtMX(fin.utilidadBrutaOperativa)}</b> brutos y tras <b>${fmtMX(fin.gastosOperativos)}</b> de gastos operativos quedan <b>${fmtMX(fin.utilidadNetaReal)}</b> de ganancia neta real.
+                                </div>
+                                ${fin.limitationReason ? `<div style="font-size:11.5px; color:var(--text-secondary); font-weight:600;">Nota: ${esc(fin.limitationReason)}</div>` : ''}
+                            </div>
+                        </div>`
+                });
             }
 
             function renderReportsBI(periodKey = 'mes') {
@@ -17562,40 +17956,43 @@
                     const payTotal = com.ingresos || 1;
                     const efecPct = round1((com.payMix.Efectivo / payTotal) * 100);
                     const digPct = round1(((com.payMix.Tarjeta + com.payMix.Transferencia) / payTotal) * 100);
-                    sumEl.innerHTML = `
-                        <div class="ptx-bi-head">
-                            <div>
-                                <div class="ptx-bi-kicker"><i data-lucide="activity" size="13"></i> Inteligencia Comercial · ${esc(com.periodLabel)}</div>
-                                <h3 class="ptx-bi-title">Calidad de Venta, Horario Pico y Desempeño Equivalente</h3>
-                            </div>
-                            <div class="ptx-bi-meta">
-                                <span>${com.activeDays}/${com.expectedDays} días con ventas</span>
-                                <span aria-hidden="true">·</span>
-                                <span>Confianza ${esc(com.confidence)}</span>
-                            </div>
-                        </div>
-                        <div class="ptx-bi-kpi-row">
-                            <div class="ptx-bi-kpi-box">
-                                <div class="ptx-bi-kpi-lbl">Ticket Promedio</div>
-                                <div class="ptx-bi-kpi-num">${fmtMX(com.avgTicket)}</div>
-                                <div class="ptx-bi-kpi-note">${com.tickets} tickets · ${com.itemsPerTicket} pzas/ticket</div>
-                            </div>
-                            <div class="ptx-bi-kpi-box">
-                                <div class="ptx-bi-kpi-lbl">Margen Operativo</div>
-                                <div class="ptx-bi-kpi-num" style="color:var(--success-color);">${com.margenBrutoPct}%</div>
-                                <div class="ptx-bi-kpi-note">Descuentos: ${fmtMX(com.descuentosTotal)}</div>
-                            </div>
-                            <div class="ptx-bi-kpi-box">
-                                <div class="ptx-bi-kpi-lbl">Hora Pico y Mejor Día</div>
-                                <div class="ptx-bi-kpi-num">${com.peakHour ? esc(com.peakHour.label) : '--'}</div>
-                                <div class="ptx-bi-kpi-note">${com.bestDayOfWeek ? `Mejor día: ${esc(com.bestDayOfWeek.name)}` : 'Sin datos suficientes'}</div>
-                            </div>
-                            <div class="ptx-bi-kpi-box">
-                                <div class="ptx-bi-kpi-lbl">Mezcla de Cobro</div>
-                                <div class="ptx-bi-kpi-num">${efecPct}% / ${digPct}%</div>
-                                <div class="ptx-bi-kpi-note">Efectivo vs Digital · Proy. 7d: ${fcst.next7DaysEstimate !== null ? fmtMX(fcst.next7DaysEstimate) : 'Insuf.'}</div>
-                            </div>
-                        </div>`;
+                    renderPtxBiCollapsibleShell(sumEl, {
+                        title: 'Inteligencia Comercial',
+                        teaser: `${com.periodLabel} · Ticket prom. ${fmtMX(com.avgTicket)} · Margen ${com.margenBrutoPct}%`,
+                        icon: 'activity',
+                        subheadHtml: `
+                            <div class="ptx-bi-subhead">
+                                <div class="ptx-bi-kicker"><i data-lucide="activity" size="13"></i> Calidad de Venta, Horario Pico y Desempeño Equivalente</div>
+                                <div class="ptx-bi-meta">
+                                    <span>${com.activeDays}/${com.expectedDays} días con ventas</span>
+                                    <span aria-hidden="true">·</span>
+                                    <span>Confianza ${esc(com.confidence)}</span>
+                                </div>
+                            </div>`,
+                        bodyHtml: `
+                            <div class="ptx-bi-kpi-row" style="margin-bottom:0;">
+                                <div class="ptx-bi-kpi-box">
+                                    <div class="ptx-bi-kpi-lbl">Ticket Promedio</div>
+                                    <div class="ptx-bi-kpi-num">${fmtMX(com.avgTicket)}</div>
+                                    <div class="ptx-bi-kpi-note">${com.tickets} tickets · ${com.itemsPerTicket} pzas/ticket</div>
+                                </div>
+                                <div class="ptx-bi-kpi-box">
+                                    <div class="ptx-bi-kpi-lbl">Margen Operativo</div>
+                                    <div class="ptx-bi-kpi-num" style="color:var(--success-color);">${com.margenBrutoPct}%</div>
+                                    <div class="ptx-bi-kpi-note">Descuentos: ${fmtMX(com.descuentosTotal)}</div>
+                                </div>
+                                <div class="ptx-bi-kpi-box">
+                                    <div class="ptx-bi-kpi-lbl">Hora Pico y Mejor Día</div>
+                                    <div class="ptx-bi-kpi-num">${com.peakHour ? esc(com.peakHour.label) : '--'}</div>
+                                    <div class="ptx-bi-kpi-note">${com.bestDayOfWeek ? `Mejor día: ${esc(com.bestDayOfWeek.name)}` : 'Sin datos suficientes'}</div>
+                                </div>
+                                <div class="ptx-bi-kpi-box">
+                                    <div class="ptx-bi-kpi-lbl">Mezcla de Cobro</div>
+                                    <div class="ptx-bi-kpi-num">${efecPct}% / ${digPct}%</div>
+                                    <div class="ptx-bi-kpi-note">Efectivo vs Digital · Proy. 7d: ${fcst.next7DaysEstimate !== null ? fmtMX(fcst.next7DaysEstimate) : 'Insuf.'}</div>
+                                </div>
+                            </div>`
+                    });
                 }
 
                 if (prodEl) {
@@ -17615,17 +18012,20 @@
                         }</tbody></table>`
                         : `<div style="font-size:12.5px; color:var(--text-secondary); font-weight:600; padding:10px 0;">Se requieren ventas comparables en el periodo previo para detectar alzas o bajas.</div>`;
 
-                    prodEl.innerHTML = `
-                        <div class="ptx-bi-head">
-                            <div>
-                                <div class="ptx-bi-kicker"><i data-lucide="package" size="13"></i> Inteligencia de Catálogo · ${esc(com.periodLabel)}</div>
-                                <h3 class="ptx-bi-title">Productos con Mayor Utilidad y Evolución de Demanda</h3>
-                            </div>
-                        </div>
-                        <div class="ptx-bi-two-col">
-                            <div>${profitRows}</div>
-                            <div>${trendRows}</div>
-                        </div>`;
+                    renderPtxBiCollapsibleShell(prodEl, {
+                        title: 'Inteligencia de Catálogo',
+                        teaser: `${com.periodLabel} · Productos más rentables y evolución de demanda`,
+                        icon: 'package',
+                        subheadHtml: `
+                            <div class="ptx-bi-subhead">
+                                <div class="ptx-bi-kicker"><i data-lucide="package" size="13"></i> Productos con Mayor Utilidad y Evolución de Demanda</div>
+                            </div>`,
+                        bodyHtml: `
+                            <div class="ptx-bi-two-col">
+                                <div>${profitRows}</div>
+                                <div>${trendRows}</div>
+                            </div>`
+                    });
                 }
             }
 
@@ -17654,50 +18054,55 @@
                         <td class="num" style="color:var(--warning-color);">${fmtMX(s.capitalCosto)}</td>
                     </tr>`).join('');
 
-                container.innerHTML = `
-                    <div class="ptx-bi-head">
-                        <div>
-                            <div class="ptx-bi-kicker"><i data-lucide="boxes" size="13"></i> Inteligencia de Inventario</div>
-                            <h3 class="ptx-bi-title">Rotación, Cobertura y Capital en Stock</h3>
+                const invTone = inv.outOfStockCount > 0 ? 'danger' : (inv.restockSuggestions.length > 0 ? 'warning' : '');
+                renderPtxBiCollapsibleShell(container, {
+                    title: 'Inteligencia de Inventario',
+                    teaser: `Capital ${fmtMX(inv.totalCapitalCosto)} · ${inv.restockSuggestions.length} por resurtir`,
+                    icon: 'boxes',
+                    tone: invTone,
+                    subheadHtml: `
+                        <div class="ptx-bi-subhead">
+                            <div class="ptx-bi-kicker"><i data-lucide="boxes" size="13"></i> Rotación, Cobertura y Capital en Stock</div>
+                            <div class="ptx-bi-meta">
+                                <span>Ventana ${inv.lookbackDays} días</span>
+                                <span aria-hidden="true">·</span>
+                                <span>${esc(inv.sampleNote || 'Sugerencias basadas en velocidad real (sin cambios automáticos)')}</span>
+                            </div>
+                        </div>`,
+                    bodyHtml: `
+                        <div class="ptx-bi-kpi-row">
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Capital Invertido (Costo)</div>
+                                <div class="ptx-bi-kpi-num">${fmtMX(inv.totalCapitalCosto)}</div>
+                                <div class="ptx-bi-kpi-note">Venta est.: ${fmtMX(inv.totalCapitalVenta)} (+${fmtMX(inv.potencialMargen)})</div>
+                            </div>
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Prioridad Resurtido</div>
+                                <div class="ptx-bi-kpi-num" style="color:${inv.restockSuggestions.length > 0 ? 'var(--warning-color)' : 'var(--success-color)'};">${inv.restockSuggestions.length}</div>
+                                <div class="ptx-bi-kpi-note">${inv.outOfStockCount} agotados · ${inv.criticalCount} críticos</div>
+                            </div>
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Capital Estancado (≥21d)</div>
+                                <div class="ptx-bi-kpi-num" style="color:${inv.capitalEstancado > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'};">${fmtMX(inv.capitalEstancado)}</div>
+                                <div class="ptx-bi-kpi-note">${inv.stagnantCount} SKUs sin movimiento reciente</div>
+                            </div>
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Mayor Rotación</div>
+                                <div class="ptx-bi-kpi-num" style="font-size:15px;">${inv.topRotation[0] ? esc(inv.topRotation[0].nombre.slice(0, 22)) : '--'}</div>
+                                <div class="ptx-bi-kpi-note">${inv.topRotation[0] ? `${inv.topRotation[0].qty30} u. en ${inv.lookbackDays}d · Margen ${inv.topRotation[0].marginPct}%` : 'Sin ventas recientes'}</div>
+                            </div>
                         </div>
-                        <div class="ptx-bi-meta">
-                            <span>Ventana ${inv.lookbackDays} días</span>
-                            <span aria-hidden="true">·</span>
-                            <span>${esc(inv.sampleNote || 'Sugerencias basadas en velocidad real (sin cambios automáticos)')}</span>
-                        </div>
-                    </div>
-                    <div class="ptx-bi-kpi-row">
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Capital Invertido (Costo)</div>
-                            <div class="ptx-bi-kpi-num">${fmtMX(inv.totalCapitalCosto)}</div>
-                            <div class="ptx-bi-kpi-note">Venta est.: ${fmtMX(inv.totalCapitalVenta)} (+${fmtMX(inv.potencialMargen)})</div>
-                        </div>
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Prioridad Resurtido</div>
-                            <div class="ptx-bi-kpi-num" style="color:${inv.restockSuggestions.length > 0 ? 'var(--warning-color)' : 'var(--success-color)'};">${inv.restockSuggestions.length}</div>
-                            <div class="ptx-bi-kpi-note">${inv.outOfStockCount} agotados · ${inv.criticalCount} críticos</div>
-                        </div>
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Capital Estancado (≥21d)</div>
-                            <div class="ptx-bi-kpi-num" style="color:${inv.capitalEstancado > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'};">${fmtMX(inv.capitalEstancado)}</div>
-                            <div class="ptx-bi-kpi-note">${inv.stagnantCount} SKUs sin movimiento reciente</div>
-                        </div>
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Mayor Rotación</div>
-                            <div class="ptx-bi-kpi-num" style="font-size:15px;">${inv.topRotation[0] ? esc(inv.topRotation[0].nombre.slice(0, 22)) : '--'}</div>
-                            <div class="ptx-bi-kpi-note">${inv.topRotation[0] ? `${inv.topRotation[0].qty30} u. en ${inv.lookbackDays}d · Margen ${inv.topRotation[0].marginPct}%` : 'Sin ventas recientes'}</div>
-                        </div>
-                    </div>
-                    <div class="ptx-bi-two-col">
-                        <div>
-                            <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary); letter-spacing:0.04em; margin-bottom:6px;">Sugerencia de Resurtido (meta 21 días)</div>
-                            ${restockRows ? `<table class="ptx-bi-list-table"><thead><tr><th>Producto</th><th class="num">Stock</th><th class="num">Cobert.</th><th class="num">Sugerido</th></tr></thead><tbody>${restockRows}</tbody></table>` : `<div style="font-size:12.5px; color:var(--success-color); font-weight:700; padding:8px 0;">Sin faltantes críticos detectados.</div>`}
-                        </div>
-                        <div>
-                            <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary); letter-spacing:0.04em; margin-bottom:6px;">Productos Estancados / Baja Rotación</div>
-                            ${stagnantRows ? `<table class="ptx-bi-list-table"><thead><tr><th>Producto</th><th class="num">Stock</th><th class="num">Inactivo</th><th class="num">Capital</th></tr></thead><tbody>${stagnantRows}</tbody></table>` : `<div style="font-size:12.5px; color:var(--text-secondary); font-weight:600; padding:8px 0;">Sin inventario estancado relevante.</div>`}
-                        </div>
-                    </div>`;
+                        <div class="ptx-bi-two-col">
+                            <div>
+                                <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary); letter-spacing:0.04em; margin-bottom:6px;">Sugerencia de Resurtido (meta 21 días)</div>
+                                ${restockRows ? `<table class="ptx-bi-list-table"><thead><tr><th>Producto</th><th class="num">Stock</th><th class="num">Cobert.</th><th class="num">Sugerido</th></tr></thead><tbody>${restockRows}</tbody></table>` : `<div style="font-size:12.5px; color:var(--success-color); font-weight:700; padding:8px 0;">Sin faltantes críticos detectados.</div>`}
+                            </div>
+                            <div>
+                                <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary); letter-spacing:0.04em; margin-bottom:6px;">Productos Estancados / Baja Rotación</div>
+                                ${stagnantRows ? `<table class="ptx-bi-list-table"><thead><tr><th>Producto</th><th class="num">Stock</th><th class="num">Inactivo</th><th class="num">Capital</th></tr></thead><tbody>${stagnantRows}</tbody></table>` : `<div style="font-size:12.5px; color:var(--text-secondary); font-weight:600; padding:8px 0;">Sin inventario estancado relevante.</div>`}
+                            </div>
+                        </div>`
+                });
             }
 
             function renderClientesBI() {
@@ -17716,40 +18121,44 @@
                     ? `Mayor saldo: ${esc(cli.debtors[0].nombre)} (${fmtMX(cli.debtors[0].pendingBalance)})`
                     : 'Sin cuentas pendientes por cobrar';
 
-                container.innerHTML = `
-                    <div class="ptx-bi-head">
-                        <div>
-                            <div class="ptx-bi-kicker"><i data-lucide="users" size="13"></i> Inteligencia de Clientes</div>
-                            <h3 class="ptx-bi-title">Recurrencia, LTV y Cartera Activa</h3>
-                        </div>
-                        <div class="ptx-bi-meta">
-                            <span>${cli.activeBuyersCount} clientes con historial</span>
-                            <span aria-hidden="true">·</span>
-                            <span>${esc(oppTxt)}</span>
-                        </div>
-                    </div>
-                    <div class="ptx-bi-kpi-row" style="margin-bottom:0;">
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Tasa de Recurrencia</div>
-                            <div class="ptx-bi-kpi-num" style="color:var(--accent-color);">${cli.recurrenceRatePct}%</div>
-                            <div class="ptx-bi-kpi-note">${cli.recurringCount} clientes frecuentes (≥3 vis.)</div>
-                        </div>
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Cliente Principal (LTV)</div>
-                            <div class="ptx-bi-kpi-num" style="font-size:15px;">${cli.topClients[0] ? esc(cli.topClients[0].nombre) : '--'}</div>
-                            <div class="ptx-bi-kpi-note">${cli.topClients[0] ? `${fmtMX(cli.topClients[0].ltv)} acum. · ${cli.topClients[0].visits} visitas` : 'Sin compras asignadas'}</div>
-                        </div>
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Clientes Inactivos (≥30d)</div>
-                            <div class="ptx-bi-kpi-num" style="color:${cli.inactiveCount > 0 ? 'var(--warning-color)' : 'var(--success-color)'};">${cli.inactiveCount}</div>
-                            <div class="ptx-bi-kpi-note">Oportunidad de seguimiento comercial</div>
-                        </div>
-                        <div class="ptx-bi-kpi-box">
-                            <div class="ptx-bi-kpi-lbl">Saldo por Cobrar</div>
-                            <div class="ptx-bi-kpi-num" style="color:${cli.totalReceivables > 0 ? 'var(--danger-color)' : 'var(--success-color)'};">${fmtMX(cli.totalReceivables)}</div>
-                            <div class="ptx-bi-kpi-note">${debtTxt}</div>
-                        </div>
-                    </div>`;
+                renderPtxBiCollapsibleShell(container, {
+                    title: 'Inteligencia de Clientes',
+                    teaser: `Recurrencia ${cli.recurrenceRatePct}% · Por cobrar ${fmtMX(cli.totalReceivables)}`,
+                    icon: 'users',
+                    tone: cli.totalReceivables > 0 ? 'warning' : '',
+                    subheadHtml: `
+                        <div class="ptx-bi-subhead">
+                            <div class="ptx-bi-kicker"><i data-lucide="users" size="13"></i> Recurrencia, LTV y Cartera Activa</div>
+                            <div class="ptx-bi-meta">
+                                <span>${cli.activeBuyersCount} clientes con historial</span>
+                                <span aria-hidden="true">·</span>
+                                <span>${esc(oppTxt)}</span>
+                            </div>
+                        </div>`,
+                    bodyHtml: `
+                        <div class="ptx-bi-kpi-row" style="margin-bottom:0;">
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Tasa de Recurrencia</div>
+                                <div class="ptx-bi-kpi-num" style="color:var(--accent-color);">${cli.recurrenceRatePct}%</div>
+                                <div class="ptx-bi-kpi-note">${cli.recurringCount} clientes frecuentes (≥3 vis.)</div>
+                            </div>
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Cliente Principal (LTV)</div>
+                                <div class="ptx-bi-kpi-num" style="font-size:15px;">${cli.topClients[0] ? esc(cli.topClients[0].nombre) : '--'}</div>
+                                <div class="ptx-bi-kpi-note">${cli.topClients[0] ? `${fmtMX(cli.topClients[0].ltv)} acum. · ${cli.topClients[0].visits} visitas` : 'Sin compras asignadas'}</div>
+                            </div>
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Clientes Inactivos (≥30d)</div>
+                                <div class="ptx-bi-kpi-num" style="color:${cli.inactiveCount > 0 ? 'var(--warning-color)' : 'var(--success-color)'};">${cli.inactiveCount}</div>
+                                <div class="ptx-bi-kpi-note">Oportunidad de seguimiento comercial</div>
+                            </div>
+                            <div class="ptx-bi-kpi-box">
+                                <div class="ptx-bi-kpi-lbl">Saldo por Cobrar</div>
+                                <div class="ptx-bi-kpi-num" style="color:${cli.totalReceivables > 0 ? 'var(--danger-color)' : 'var(--success-color)'};">${fmtMX(cli.totalReceivables)}</div>
+                                <div class="ptx-bi-kpi-note">${debtTxt}</div>
+                            </div>
+                        </div>`
+                });
             }
 
             return {
@@ -18102,6 +18511,8 @@
         const tabMiniAIComposerOpen = {};
         const tabMiniAIReplyState = {};
         const tabMiniVoiceRecs = {};
+        const tabMiniOpenTimers = {};
+        const tabMiniCloseTimers = {};
 
         function buildAILogoSvg(size = 17) {
             return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -18113,9 +18524,36 @@
 
         function toggleTabMiniExpanded(tabId, forceState = null) {
             const nextState = (forceState !== null) ? Boolean(forceState) : !Boolean(tabMiniAIExpanded[tabId]);
-            tabMiniAIExpanded[tabId] = nextState;
-            refreshTabAICopilot(tabId);
-            renderIcons();
+            clearTimeout(tabMiniOpenTimers[tabId]);
+            clearTimeout(tabMiniCloseTimers[tabId]);
+            delete tabMiniOpenTimers[tabId];
+            delete tabMiniCloseTimers[tabId];
+
+            if (nextState) {
+                tabMiniAIExpanded[tabId] = true;
+                refreshTabAICopilot(tabId, { animateOpen: true });
+                playSynthSound('click_tab');
+                return;
+            }
+
+            tabMiniAIExpanded[tabId] = false;
+            tabMiniAIComposerOpen[tabId] = false;
+            delete tabMiniAIReplyState[tabId];
+
+            const target = $('ai-copilot-' + tabId);
+            const isPerfLow = typeof document !== 'undefined' && document.body && document.body.classList.contains('perf-low');
+            if (target && !isPerfLow && target.querySelector('.ai-mini-expand-track')) {
+                target.classList.remove('is-expanded', 'is-opening');
+                target.classList.add('is-closing');
+                tabMiniCloseTimers[tabId] = setTimeout(() => {
+                    delete tabMiniCloseTimers[tabId];
+                    if (!tabMiniAIExpanded[tabId] && !tabMiniAIReplyState[tabId] && !tabMiniAIComposerOpen[tabId]) {
+                        refreshTabAICopilot(tabId);
+                    }
+                }, 360);
+            } else {
+                refreshTabAICopilot(tabId);
+            }
             playSynthSound('click_tab');
         }
 
@@ -18245,10 +18683,10 @@
             if (!query) return;
             if (customQuery === null && inputEl) inputEl.value = '';
 
+            const wasExpanded = Boolean(tabMiniAIExpanded[tabId]);
             tabMiniAIExpanded[tabId] = true;
             tabMiniAIReplyState[tabId] = { loading: true, query };
-            refreshTabAICopilot(tabId);
-            renderIcons();
+            refreshTabAICopilot(tabId, { animateOpen: !wasExpanded });
 
             const mode = currentRole === 'admin' ? 'admin' : 'mostrador';
             let result = await queryGeminiBackend(query, mode, tabId);
@@ -18264,7 +18702,6 @@
                 action: result.action || null
             };
             refreshTabAICopilot(tabId);
-            renderIcons();
             playSynthSound('modal');
 
             const listenBtn = $('ai-mini-reply-listen-' + tabId);
@@ -18273,7 +18710,7 @@
             }
         }
 
-        function refreshTabAICopilot(tabId) {
+        function refreshTabAICopilot(tabId, opts = {}) {
             const target = $('ai-copilot-' + tabId);
             if (!target) return;
             const cfg = getTabAIConfig(tabId);
@@ -18283,11 +18720,15 @@
             const isComposerOpen = Boolean(tabMiniAIComposerOpen[tabId]);
             const isExpanded = Boolean(tabMiniAIExpanded[tabId] || replyState || isComposerOpen);
 
-            target.classList.remove('tone-warning', 'tone-danger', 'tone-success', 'is-collapsed', 'is-expanded');
+            target.classList.remove('tone-warning', 'tone-danger', 'tone-success', 'is-collapsed', 'is-closing');
             if (meta.tone) target.classList.add(meta.tone);
-            target.classList.add(isExpanded ? 'is-expanded' : 'is-collapsed');
 
             if (!isExpanded) {
+                clearTimeout(tabMiniOpenTimers[tabId]);
+                delete tabMiniOpenTimers[tabId];
+                target.classList.remove('is-expanded', 'is-opening');
+                target.classList.add('is-collapsed');
+
                 const showAlertDot = meta.tone === 'tone-warning' || meta.tone === 'tone-danger';
                 let compactHint = meta.tabName;
                 if (tabId === 'inventario' && meta.tone === 'tone-danger') compactHint = 'Alertas stock';
@@ -18309,8 +18750,15 @@
                         </button>
                     </div>
                 `;
-                if (typeof renderIcons === 'function') renderIcons();
+                if (typeof renderIcons === 'function') renderIcons(target);
                 return;
+            }
+
+            const shouldAnimateOpen = Boolean(opts && opts.animateOpen);
+            if (shouldAnimateOpen) {
+                target.classList.remove('is-expanded', 'is-opening');
+            } else {
+                target.classList.add('is-expanded');
             }
 
             const promptsHtml = prompts.slice(0, 3).map((p, idx) => `
@@ -18365,44 +18813,64 @@
             }
 
             target.innerHTML = `
-                <div class="ai-mini-top">
-                    <div class="ai-context-left">
-                        <div class="ai-context-icon is-toggleable ${replyState && replyState.loading ? 'is-thinking' : ''}" onclick="toggleTabMiniExpanded('${escapeDIHtml(tabId)}', false)" title="Minimizar panel IA">
-                            ${buildAILogoSvg(19)}
-                        </div>
-                        <div class="ai-context-copy">
-                            <div class="ai-context-title">
-                                <strong>Copiloto IA</strong>
-                                <span aria-hidden="true">·</span>
-                                <span>${escapeDIHtml(meta.tabName)}</span>
+                <div class="ai-mini-expand-track">
+                    <div class="ai-mini-expand-inner">
+                        <div class="ai-mini-expand-content">
+                            <div class="ai-mini-top">
+                                <div class="ai-context-left">
+                                    <div class="ai-context-icon is-toggleable ${replyState && replyState.loading ? 'is-thinking' : ''}" onclick="toggleTabMiniExpanded('${escapeDIHtml(tabId)}', false)" title="Minimizar panel IA">
+                                        ${buildAILogoSvg(19)}
+                                    </div>
+                                    <div class="ai-context-copy">
+                                        <div class="ai-context-title">
+                                            <strong>Copiloto IA</strong>
+                                            <span aria-hidden="true">·</span>
+                                            <span>${escapeDIHtml(meta.tabName)}</span>
+                                        </div>
+                                        <div class="ai-context-insight">${escapeDIHtml(cfg.insight)}</div>
+                                    </div>
+                                </div>
+                                <div class="ai-context-actions">
+                                    <button type="button" class="ai-ctx-btn ai-mini-listen-btn" onclick="speakTabMiniContext('${escapeDIHtml(tabId)}', this)" title="Escuchar resumen con voz IA">
+                                        <i data-lucide="volume-2" size="13"></i><span>Escuchar ya</span>
+                                    </button>
+                                    <button type="button" class="ai-ctx-btn" onclick="toggleTabMiniComposer('${escapeDIHtml(tabId)}')" title="Escribir pregunta rápida aquí">
+                                        <i data-lucide="message-circle-question" size="13"></i><span>Preguntar</span>
+                                    </button>
+                                    <button type="button" class="ai-ctx-btn primary" onclick="openFullAIChatFromTab('${escapeDIHtml(tabId)}')" title="Ir al chat completo de IA">
+                                        <i data-lucide="brain" size="13"></i><span>Chat IA</span>
+                                    </button>
+                                    <button type="button" class="ai-ctx-btn ai-mini-collapse-btn" onclick="toggleTabMiniExpanded('${escapeDIHtml(tabId)}', false)" title="Contraer a logo IA" aria-label="Contraer Copiloto IA">
+                                        <i data-lucide="chevron-up" size="14"></i>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="ai-context-insight">${escapeDIHtml(cfg.insight)}</div>
+                            ${promptsHtml ? `<div class="ai-mini-prompts">${promptsHtml}</div>` : ''}
+                            <div id="ai-mini-composer-${escapeDIHtml(tabId)}" class="ai-mini-composer ${isComposerOpen ? 'open' : ''}">
+                                <input type="text" id="ai-mini-input-${escapeDIHtml(tabId)}" placeholder="Pregunta rápida sobre ${escapeDIHtml(meta.tabName)}..." autocomplete="off" onkeydown="if(event.key==='Enter') askTabMiniAI('${escapeDIHtml(tabId)}')">
+                                <button type="button" id="ai-mini-mic-${escapeDIHtml(tabId)}" class="ai-mini-composer-btn" onclick="toggleTabMiniVoice('${escapeDIHtml(tabId)}')" title="Dictar por voz"><i data-lucide="mic" size="14"></i></button>
+                                <button type="button" class="ai-mini-composer-btn send" onclick="askTabMiniAI('${escapeDIHtml(tabId)}')" title="Enviar consulta"><i data-lucide="arrow-up" size="15"></i></button>
+                            </div>
+                            ${replyHtml}
                         </div>
                     </div>
-                    <div class="ai-context-actions">
-                        <button type="button" class="ai-ctx-btn ai-mini-listen-btn" onclick="speakTabMiniContext('${escapeDIHtml(tabId)}', this)" title="Escuchar resumen con voz IA">
-                            <i data-lucide="volume-2" size="13"></i><span>Escuchar ya</span>
-                        </button>
-                        <button type="button" class="ai-ctx-btn" onclick="toggleTabMiniComposer('${escapeDIHtml(tabId)}')" title="Escribir pregunta rápida aquí">
-                            <i data-lucide="message-circle-question" size="13"></i><span>Preguntar</span>
-                        </button>
-                        <button type="button" class="ai-ctx-btn primary" onclick="openFullAIChatFromTab('${escapeDIHtml(tabId)}')" title="Ir al chat completo de IA">
-                            <i data-lucide="brain" size="13"></i><span>Chat IA</span>
-                        </button>
-                        <button type="button" class="ai-ctx-btn ai-mini-collapse-btn" onclick="toggleTabMiniExpanded('${escapeDIHtml(tabId)}', false)" title="Contraer a logo IA" aria-label="Contraer Copiloto IA">
-                            <i data-lucide="chevron-up" size="14"></i>
-                        </button>
-                    </div>
                 </div>
-                ${promptsHtml ? `<div class="ai-mini-prompts">${promptsHtml}</div>` : ''}
-                <div id="ai-mini-composer-${escapeDIHtml(tabId)}" class="ai-mini-composer ${isComposerOpen ? 'open' : ''}">
-                    <input type="text" id="ai-mini-input-${escapeDIHtml(tabId)}" placeholder="Pregunta rápida sobre ${escapeDIHtml(meta.tabName)}..." autocomplete="off" onkeydown="if(event.key==='Enter') askTabMiniAI('${escapeDIHtml(tabId)}')">
-                    <button type="button" id="ai-mini-mic-${escapeDIHtml(tabId)}" class="ai-mini-composer-btn" onclick="toggleTabMiniVoice('${escapeDIHtml(tabId)}')" title="Dictar por voz"><i data-lucide="mic" size="14"></i></button>
-                    <button type="button" class="ai-mini-composer-btn send" onclick="askTabMiniAI('${escapeDIHtml(tabId)}')" title="Enviar consulta"><i data-lucide="arrow-up" size="15"></i></button>
-                </div>
-                ${replyHtml}
             `;
-            if (typeof renderIcons === 'function') renderIcons();
+            if (typeof renderIcons === 'function') renderIcons(target);
+
+            if (shouldAnimateOpen) {
+                const track = target.querySelector('.ai-mini-expand-track');
+                if (track && typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+                    void window.getComputedStyle(track).gridTemplateRows;
+                }
+                void target.offsetHeight;
+                target.classList.add('is-expanded', 'is-opening');
+                clearTimeout(tabMiniOpenTimers[tabId]);
+                tabMiniOpenTimers[tabId] = setTimeout(() => {
+                    delete tabMiniOpenTimers[tabId];
+                    target.classList.remove('is-opening');
+                }, 520);
+            }
         }
 
         function refreshAllTabAICopilots() {
@@ -20734,17 +21202,26 @@
         // FUNCIONES CORE DEL SISTEMA
         // ==========================================
         function renderSmartInsights() {
-            const container = $('smart-insights-container'); if (!container) return; container.innerHTML = '';
+            const container = $('smart-insights-container'); if (!container) return;
             const todayStr = getLocalISO().slice(0, 10); const yesterdayDate = new Date(); yesterdayDate.setDate(yesterdayDate.getDate() - 1); const yesterdayStr = getLocalISO(yesterdayDate).slice(0, 10); const weekAgoDate = new Date(); weekAgoDate.setDate(weekAgoDate.getDate() - 7); const weekAgoStr = getLocalISO(weekAgoDate).slice(0, 10); const monthStr = todayStr.slice(0, 7);
             const vHoy = ventas.filter(v => (v.fecha || '').startsWith(todayStr)); const vAyer = ventas.filter(v => (v.fecha || '').startsWith(yesterdayStr));
             const sumVentasHoy = vHoy.reduce((sum, v) => sum + (v.total || 0), 0); const sumVentasAyer = vAyer.reduce((sum, v) => sum + (v.total || 0), 0);
-            let html = '';
-            if (sumVentasAyer > 0) { const diff = sumVentasHoy - sumVentasAyer; const pct = (diff / sumVentasAyer) * 100; if (pct > 0) html += `<div class="insight-card insight-trend-up"><div class="insight-header"><i data-lucide="trending-up" size="16" style="color:var(--success-color);"></i> Crecimiento</div><div class="insight-body">Vendiste <span class="highlight" style="color:var(--success-color);">+${pct.toFixed(0)}%</span> más que ayer.</div></div>`; else if (pct < 0) html += `<div class="insight-card insight-trend-down"><div class="insight-header"><i data-lucide="trending-down" size="16" style="color:var(--danger-color);"></i> Ritmo Lento</div><div class="insight-body">Las ventas van <span class="highlight" style="color:var(--danger-color);">${Math.abs(pct).toFixed(0)}%</span> por debajo de ayer.</div></div>`; }
-            const profitByProd = {}; ventas.filter(v => (v.fecha || '').startsWith(monthStr)).forEach(v => { (v.productos || []).forEach(p => { profitByProd[p.nombre] = (profitByProd[p.nombre] || 0) + (((p.precioVenta || 0) - (p.precioCosto || 0)) * (p.qty || 1)); }); }); let topProfitProd = '', maxProfit = 0; for (let p in profitByProd) { if (profitByProd[p] > maxProfit) { maxProfit = profitByProd[p]; topProfitProd = p; } } if (topProfitProd) html += `<div class="insight-card insight-trend-star"><div class="insight-header"><i data-lucide="award" size="16" style="color:var(--warning-color);"></i> Más Rentable</div><div class="insight-body">Tu producto estrella del mes es <span class="highlight" style="color:var(--warning-color);">${topProfitProd}</span></div></div>`;
-            const salesByClient = {}; ventas.filter(v => (v.fecha || '').startsWith(monthStr) && v.cliente && v.cliente.toLowerCase() !== 'sin nombre').forEach(v => { salesByClient[v.cliente] = (salesByClient[v.cliente] || 0) + (v.total || 0); }); pedidos.filter(p => (p.fecha || '').startsWith(monthStr) && p.cliente).forEach(p => { salesByClient[p.cliente] = (salesByClient[p.cliente] || 0) + (p.total || 0); }); let topClient = '', maxClientTotal = 0; for (let c in salesByClient) { if (salesByClient[c] > maxClientTotal) { maxClientTotal = salesByClient[c]; topClient = c; } } if (topClient) html += `<div class="insight-card insight-trend-up"><div class="insight-header"><i data-lucide="user-check" size="16" style="color:var(--purple-color);"></i> Mejor Cliente</div><div class="insight-body"><span class="highlight" style="color:var(--purple-color);">${topClient}</span> es tu cliente top este mes.</div></div>`;
-            const lastSold = {}; ventas.forEach(v => { (v.productos || []).forEach(p => { if (!lastSold[p.id] || (v.fecha || '') > lastSold[p.id]) lastSold[p.id] = v.fecha || ''; }); }); let stagnantProd = null, oldestDate = todayStr; productos.forEach(p => { if (p.stock > 0) { const soldDate = lastSold[p.id] || '2000-01-01'; if (soldDate < weekAgoStr && soldDate < oldestDate) { oldestDate = soldDate; stagnantProd = p; } } }); if (stagnantProd) { const parsedOld = parseSaleLocalDate(oldestDate); const daysSince = oldestDate === '2000-01-01' || !parsedOld ? 'más de 7' : Math.max(1, Math.floor((new Date() - parsedOld) / (1000*60*60*24))); html += `<div class="insight-card insight-trend-down"><div class="insight-header"><i data-lucide="alert-circle" size="16" style="color:var(--danger-color);"></i> Estancamiento</div><div class="insight-body">Hace <span class="highlight" style="color:var(--danger-color);">${daysSince} días</span> que no vendes ${stagnantProd.nombre}.</div></div>`; }
-            const hoursCount = new Array(24).fill(0); ventas.slice(0, 500).forEach(v => { const d = parseSaleLocalDate(v.fecha); if (d) hoursCount[d.getHours()]++; }); let peakHour = 12, maxSales = 0; hoursCount.forEach((count, h) => { if(count > maxSales) { maxSales = count; peakHour = h; } }); const ampm = peakHour >= 12 ? 'PM' : 'AM'; const h12 = peakHour > 12 ? peakHour - 12 : (peakHour === 0 ? 12 : peakHour); html += `<div class="insight-card insight-trend-neutral"><div class="insight-header"><i data-lucide="clock" size="16" style="color:var(--accent-color);"></i> Hora Pico</div><div class="insight-body">Las <span class="highlight" style="color:var(--accent-color);">${h12}:00 ${ampm}</span> es tu hora de mayor tráfico.</div></div>`;
-            container.innerHTML = html || `<div class="insight-card"><div class="insight-body" style="text-align:center; padding-top:20px;">Vende un poco más para generar tus estadísticas...</div></div>`; renderIcons();
+            let html = ''; let count = 0;
+            if (sumVentasAyer > 0) { const diff = sumVentasHoy - sumVentasAyer; const pct = (diff / sumVentasAyer) * 100; if (pct > 0) { count++; html += `<div class="insight-card insight-trend-up"><div class="insight-header"><i data-lucide="trending-up" size="16" style="color:var(--success-color);"></i> Crecimiento</div><div class="insight-body">Vendiste <span class="highlight" style="color:var(--success-color);">+${pct.toFixed(0)}%</span> más que ayer.</div></div>`; } else if (pct < 0) { count++; html += `<div class="insight-card insight-trend-down"><div class="insight-header"><i data-lucide="trending-down" size="16" style="color:var(--danger-color);"></i> Ritmo Lento</div><div class="insight-body">Las ventas van <span class="highlight" style="color:var(--danger-color);">${Math.abs(pct).toFixed(0)}%</span> por debajo de ayer.</div></div>`; } }
+            const profitByProd = {}; ventas.filter(v => (v.fecha || '').startsWith(monthStr)).forEach(v => { (v.productos || []).forEach(p => { profitByProd[p.nombre] = (profitByProd[p.nombre] || 0) + (((p.precioVenta || 0) - (p.precioCosto || 0)) * (p.qty || 1)); }); }); let topProfitProd = '', maxProfit = 0; for (let p in profitByProd) { if (profitByProd[p] > maxProfit) { maxProfit = profitByProd[p]; topProfitProd = p; } } if (topProfitProd) { count++; html += `<div class="insight-card insight-trend-star"><div class="insight-header"><i data-lucide="award" size="16" style="color:var(--warning-color);"></i> Más Rentable</div><div class="insight-body">Tu producto estrella del mes es <span class="highlight" style="color:var(--warning-color);">${topProfitProd}</span></div></div>`; }
+            const salesByClient = {}; ventas.filter(v => (v.fecha || '').startsWith(monthStr) && v.cliente && v.cliente.toLowerCase() !== 'sin nombre').forEach(v => { salesByClient[v.cliente] = (salesByClient[v.cliente] || 0) + (v.total || 0); }); pedidos.filter(p => (p.fecha || '').startsWith(monthStr) && p.cliente).forEach(p => { salesByClient[p.cliente] = (salesByClient[p.cliente] || 0) + (p.total || 0); }); let topClient = '', maxClientTotal = 0; for (let c in salesByClient) { if (salesByClient[c] > maxClientTotal) { maxClientTotal = salesByClient[c]; topClient = c; } } if (topClient) { count++; html += `<div class="insight-card insight-trend-up"><div class="insight-header"><i data-lucide="user-check" size="16" style="color:var(--purple-color);"></i> Mejor Cliente</div><div class="insight-body"><span class="highlight" style="color:var(--purple-color);">${topClient}</span> es tu cliente top este mes.</div></div>`; }
+            const lastSold = {}; ventas.forEach(v => { (v.productos || []).forEach(p => { if (!lastSold[p.id] || (v.fecha || '') > lastSold[p.id]) lastSold[p.id] = v.fecha || ''; }); }); let stagnantProd = null, oldestDate = todayStr; productos.forEach(p => { if (p.stock > 0) { const soldDate = lastSold[p.id] || '2000-01-01'; if (soldDate < weekAgoStr && soldDate < oldestDate) { oldestDate = soldDate; stagnantProd = p; } } }); if (stagnantProd) { count++; const parsedOld = parseSaleLocalDate(oldestDate); const daysSince = oldestDate === '2000-01-01' || !parsedOld ? 'más de 7' : Math.max(1, Math.floor((new Date() - parsedOld) / (1000*60*60*24))); html += `<div class="insight-card insight-trend-down"><div class="insight-header"><i data-lucide="alert-circle" size="16" style="color:var(--danger-color);"></i> Estancamiento</div><div class="insight-body">Hace <span class="highlight" style="color:var(--danger-color);">${daysSince} días</span> que no vendes ${stagnantProd.nombre}.</div></div>`; }
+            const hoursCount = new Array(24).fill(0); ventas.slice(0, 500).forEach(v => { const d = parseSaleLocalDate(v.fecha); if (d) hoursCount[d.getHours()]++; }); let peakHour = 12, maxSales = 0; hoursCount.forEach((count, h) => { if(count > maxSales) { maxSales = count; peakHour = h; } }); const ampm = peakHour >= 12 ? 'PM' : 'AM'; const h12 = peakHour > 12 ? peakHour - 12 : (peakHour === 0 ? 12 : peakHour); count++; html += `<div class="insight-card insight-trend-neutral"><div class="insight-header"><i data-lucide="clock" size="16" style="color:var(--accent-color);"></i> Hora Pico</div><div class="insight-body">Las <span class="highlight" style="color:var(--accent-color);">${h12}:00 ${ampm}</span> es tu hora de mayor tráfico.</div></div>`;
+            const bodyContent = `<div class="smart-insights-wrapper">${html || `<div class="insight-card"><div class="insight-body" style="text-align:center; padding-top:20px;">Vende un poco más para generar tus estadísticas...</div></div>`}</div>`;
+            renderPtxBiCollapsibleShell(container, {
+                title: 'Insights Rápidos',
+                teaser: `${count} señal(es) automáticas del día`,
+                icon: 'zap',
+                bodyHtml: bodyContent
+            });
+            if (ptxBiExpandedState['smart-insights-container'] && typeof enableMouseDragScroll === 'function') {
+                enableMouseDragScroll('.smart-insights-wrapper');
+            }
         }
 
         function animateCounter(el, endVal, isCurrency = true) {
