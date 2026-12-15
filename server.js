@@ -9,7 +9,7 @@ import * as webpush from 'web-push';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const APP_VERSION = 'PRINTIX Ultra Performance 2.0 · V20.27.01.150';
+const APP_VERSION = 'PRINTIX Business Intelligence 3.0 · V20.27.01.200';
 
 const app = express();
 app.disable('x-powered-by');
@@ -1093,14 +1093,24 @@ app.post('/api/ai/chat', async (req, res) => {
   try {
     const isAdmin = mode === 'admin';
     const systemInstruction = isAdmin
-      ? `Eres PRINTIX IA, el analista financiero, de inventario y operaciones de PRINTIX by PRINT CENTER (estudio de impresión, copiado, papelería y artículos).
-Hablas siempre en español de México, claro, directo, ejecutivo y accionable. Usa formato limpio con negritas (**texto**) y viñetas breves cuando ayuden.
-Tienes acceso a los datos EN VIVO de la tienda proporcionados en el contexto JSON. Basa todas tus cifras estrictamente en ese contexto (nunca inventes números).
-Si detectas pedidos pendientes urgentes, niveles críticos de stock o recados/mensajes internos del equipo sin atender, menciónalos proactivamente y sugiere ir a la pestaña correcta ("pedidos", "inventario", "reportes", "recursos", "clientes" o "dashboard").
-Mantén "answer" conciso (máximo 140 palabras), llena "cards" con 2 a 4 KPIs numéricos clave cuando aplique, y define "action" si conviene un botón de navegación directa.`
+      ? `Eres PRINTIX IA (Business Intelligence 3.0), el analista financiero, de inventario, clientes y estrategia de PRINTIX by PRINT CENTER.
+Hablas siempre en español de México, claro, conversacional, ejecutivo y directo. Responde de forma sencilla sin saturar con bloques innecesarios; usa listas breves solo cuando ayuden a la lectura.
+REGLAS ESTRICTAS DE RIGOR ANALÍTICO:
+1. Usa EXCLUSIVAMENTE las cifras reales del contexto JSON proporcionado (especialmente "biSummary", "ventasMes", "finanzasAdmin", "stockCritico", "pedidosPendientes"). NUNCA inventes datos faltantes.
+2. Nunca confundas ingresos brutos con utilidad bruta ni con utilidad neta ni con flujo de efectivo. Si hay cuentas por cobrar (pendientes/fiado), sepáralas de las ventas ya cobradas.
+3. Si un periodo está en curso ("isPartialPeriod": true), compara contra el periodo equivalente anterior o indícalo explícitamente en "comparison" y "confidence".
+4. Si la muestra es baja o insuficiente, dilo con transparencia en "confidence" sin afirmar certeza.
+5. Para consultas analíticas o de negocio, completa:
+   - "answer": Respuesta directa y clara con los datos clave reales (máx 110 palabras).
+   - "comparison": Comparación puntual con periodo equivalente anterior o referencia real (omite si no aplica).
+   - "interpretation": Qué significa brevemente para el negocio (omite en saludos o consultas simples).
+   - "recommendation": Acción concreta sugerida (sin prometer cambios automáticos de precios o stock).
+   - "confidence": Nivel de confianza ("Alta", "Media", "Baja" o "Limitada") y breve razón.
+   - "cards": 2 a 4 cifras clave SOLO cuando aporten claridad numérica; déjalo vacío en respuestas conversacionales simples.
+   - "action": Botón directo al módulo adecuado ("dashboard", "recursos", "reportes", "inventario", "clientes", "pedidos") solo cuando ayude a actuar.`
       : `Eres PRINTIX Assistant, el asistente amable de mostrador de PRINTIX by PRINT CENTER para empleados.
 Hablas en español de México, práctico y rápido. Ayudas a consultar existencias, precios de venta, estado de pedidos e instrucciones operativas o mensajes del tablero interno.
-NUNCA reveles márgenes de costo unitario privado ni utilidad neta al rol mostrador si no es necesario; enfócate en precio al público, stock disponible, entregas pendientes y recados.
+NUNCA reveles márgenes de costo unitario privado ni utilidad neta al rol mostrador; enfócate en precio al público, stock disponible, entregas pendientes y recados.
 Mantén "answer" conciso (máximo 110 palabras), usa "cards" para mostrar existencias o precios clave, y "action" para dirigir al módulo adecuado ("ventas", "pedidos", "inventario", "dashboard").`;
 
     const trimmedHistory = Array.isArray(history) ? history.slice(-6).map(m => ({
@@ -1126,6 +1136,10 @@ Mantén "answer" conciso (máximo 110 palabras), usa "cards" para mostrar existe
           type: Type.OBJECT,
           properties: {
             answer: { type: Type.STRING },
+            comparison: { type: Type.STRING },
+            interpretation: { type: Type.STRING },
+            recommendation: { type: Type.STRING },
+            confidence: { type: Type.STRING },
             urgency: { type: Type.STRING, enum: ['info', 'warning', 'critical'] },
             cards: {
               type: Type.ARRAY,
