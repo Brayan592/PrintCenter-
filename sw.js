@@ -1,5 +1,5 @@
-// PRINTIX Business Intelligence 3.0 · V20.27.01.200 Service Worker
-const CACHE_NAME = 'printix-ultra-v20-27-01-200';
+// PRINTIX Business Intelligence 3.0 · V20.27.01.250 Service Worker
+const CACHE_NAME = 'printix-ultra-v20-27-01-250';
 const MAX_RUNTIME_CACHE_ENTRIES = 45;
 const APP_SHELL_ASSETS = [
   '/',
