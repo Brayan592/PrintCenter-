@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>PRINTIX Business Intelligence 3.0 · V20.27.01.250</title>
-    <meta name="description" content="Plataforma empresarial PRINTIX V20.27.01.250: punto de venta, inteligencia de negocio 3.0, finanzas día por día, inventario predictivo y PRINTIX IA.">
-    <meta property="og:title" content="PRINTIX Business Intelligence 3.0 · V20.27.01.250">
-    <meta property="og:description" content="Plataforma empresarial PRINTIX V20.27.01.250: punto de venta, inteligencia de negocio 3.0, finanzas día por día, inventario predictivo y PRINTIX IA.">
+    <title>PRINTIX Business Intelligence 3.0 · V20.27.01.300</title>
+    <meta name="description" content="Plataforma empresarial PRINTIX V20.27.01.300: punto de venta, inteligencia de negocio 3.0, finanzas día por día, inventario predictivo y PRINTIX IA.">
+    <meta property="og:title" content="PRINTIX Business Intelligence 3.0 · V20.27.01.300">
+    <meta property="og:description" content="Plataforma empresarial PRINTIX V20.27.01.300: punto de venta, inteligencia de negocio 3.0, finanzas día por día, inventario predictivo y PRINTIX IA.">
     <meta name="theme-color" content="#F7F8FC">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8947,7 +8947,7 @@
                 <button id="pwa-install-btn" class="btn btn-secondary" style="display:none; width:100%; padding:8px 12px; font-size:12.5px; font-weight:800; color:var(--accent-color); min-height:36px;" onclick="handlePWAInstallClick()" data-tip="Instalar App (PWA)" title="Instalar App (PWA)">
                     <i data-lucide="download" size="15"></i> <span>Instalar App (PWA)</span>
                 </button>
-                <div id="app-version-label" style="font-size: 10.5px; color: var(--text-muted); text-align:center; font-weight:700; letter-spacing: 0.25px;">PRINTIX 3.0 · V20.27.01.250</div>
+                <div id="app-version-label" style="font-size: 10.5px; color: var(--text-muted); text-align:center; font-weight:700; letter-spacing: 0.25px;">PRINTIX 3.0 · V20.27.01.300</div>
             </div>
         </div>
 
@@ -10221,18 +10221,13 @@
                     <div id="fin-pane-fondos" class="finanzas-subpane">
                         <div class="stagger-item glass-panel" id="export-conteo-fondos" style="animation-delay:0.05s; position: relative;">
                             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
-                                <h3 style="font-size:20px; font-weight:900;"><i data-lucide="wallet" size="20" style="vertical-align:middle; color:var(--success-color);"></i> Fondos Definitivos (Copias y Servicios)</h3>
-                                <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('export-conteo-fondos', 'Fondos_Normales')"><i data-lucide="image" size="16"></i> Descargar</button>
+                                <div>
+                                    <h3 style="font-size:20px; font-weight:900;"><i data-lucide="wallet" size="20" style="vertical-align:middle; color:var(--success-color);"></i> Fondos Definitivos (100% Distribución Unificada)</h3>
+                                    <div style="font-size:12.5px; font-weight:600; color:var(--text-secondary); margin-top:3px;">Incluye todas las ventas cobradas (incluyendo Juguetes) menos Gastos del Día repartidas al 100% en tus 5 apartados.</div>
+                                </div>
+                                <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('export-conteo-fondos', 'Fondos_Definitivos')"><i data-lucide="image" size="16"></i> Descargar</button>
                             </div>
                             <div class="table-responsive-wrapper" style="margin-bottom:0;"><table class="excel-table" style="border: 2px solid var(--accent-color); margin-bottom:0;"><thead id="tabla-definitiva-head"></thead><tbody><tr id="conteo-final-row"></tr></tbody></table></div>
-                        </div>
-
-                        <div class="stagger-item glass-panel" id="export-conteo-fondos-jug" style="animation-delay:0.1s; position: relative; border-color: rgba(255,149,0,0.3);">
-                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
-                                <h3 style="font-size:20px; font-weight:900; color:var(--warning-color);"><i data-lucide="gamepad-2" size="20" style="vertical-align:middle;"></i> Fondos Definitivos (Juguetes y Extras)</h3>
-                                <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('export-conteo-fondos-jug', 'Fondos_Juguetes')"><i data-lucide="image" size="16"></i> Descargar</button>
-                            </div>
-                            <div class="table-responsive-wrapper" style="margin-bottom:0;"><table class="excel-table" style="border: 2px solid var(--warning-color); margin-bottom:0;"><thead id="tabla-definitiva-jug-head"></thead><tbody><tr id="conteo-final-jug-row"></tr></tbody></table></div>
                         </div>
                     </div>
 
@@ -10703,20 +10698,13 @@
                                 <button id="btn-save-meta-mensual" class="btn btn-primary" style="width:100%;" onclick="saveMetaMensual()"><i data-lucide="save" size="18"></i> Guardar Meta</button>
                             </div>
 
-                            <h4 style="font-size:19px; font-weight:900; margin-bottom:8px;">Distribución de Ventas Diarias (5 Apartados)</h4>
+                            <h4 style="font-size:19px; font-weight:900; margin-bottom:8px;">Distribución Unificada de Ingresos (5 Apartados · 100%)</h4>
                             <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:16px; font-weight:600;">
-                                Modifica los porcentajes asignados a cada apartado. La suma debe ser exactamente 100% para guardar cambios.
+                                Todo el dinero neto cobrado (incluyendo Juguetes y Extras) menos los Gastos del Día se reparte al 100% en estos apartados. La suma debe ser exactamente 100% y sin porcentajes negativos.
                             </p>
                             <div id="distribucion-inputs"></div>
                             <div id="distribucion-sum-indicator" style="margin-top:15px; margin-bottom:16px; padding:14px 18px; border-radius:var(--radius-sm); font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:space-between;"></div>
-                            <button class="btn btn-primary" style="width:100%; margin-bottom: 28px;" onclick="saveConfigDistribucion()"><i data-lucide="save" size="18"></i> Guardar Porcentajes (Debe sumar 100%)</button>
-
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-top:1px solid var(--border-color); padding-top:22px;">
-                                <h4 style="font-size:19px; font-weight:900; color:var(--warning-color);">Ganancias (Juguetes)</h4>
-                                <button class="btn btn-secondary" style="padding: 9px 14px; font-size: 13px;" onclick="agregarDistribucionJuguetes()"><i data-lucide="plus" size="16"></i> Añadir</button>
-                            </div>
-                            <div id="distribucion-jug-inputs"></div>
-                            <button class="btn btn-warning" style="width:100%; margin-top:16px;" onclick="saveConfigDistribucionJuguetes()"><i data-lucide="save" size="18"></i> Guardar Juguetes</button>
+                            <button class="btn btn-primary" style="width:100%; margin-bottom: 12px;" onclick="saveConfigDistribucion()"><i data-lucide="save" size="18"></i> Guardar Porcentajes (Debe sumar 100%)</button>
                         </div>
 
                         <!-- 4. INTELIGENCIA ARTIFICIAL -->
@@ -10994,7 +10982,7 @@
                                     </svg>
                                     <div>
                                         <div style="font-family:var(--font-display); font-size:22px; font-weight:800;">PRINTIX 2.0 <span style="font-weight:600; color:var(--text-secondary);">by PRINT CENTER</span></div>
-                                        <div style="font-size:13px; font-weight:800; color:var(--accent-color);">PRINTIX Business Intelligence 3.0 · V20.27.01.250</div>
+                                        <div style="font-size:13px; font-weight:800; color:var(--accent-color);">PRINTIX Business Intelligence 3.0 · V20.27.01.300</div>
                                     </div>
                                 </div>
                                 <p style="font-size:13.5px; color:var(--text-secondary); font-weight:600; line-height:1.55; margin:0 0 16px 0;">
@@ -11193,7 +11181,7 @@
         </div>
     </div>
     <div class="modal-overlay" id="pwa-ios-install-modal"><div class="ios-modal" onclick="event.stopPropagation()" style="max-width:440px;"><div class="drag-handle"></div><h2 style="font-weight:900; font-size:22px; margin-bottom:10px;"><i data-lucide="smartphone" size="22" style="color:var(--accent-color); vertical-align:middle;"></i> Instalar en iPhone / iPad</h2><p style="font-size:14px; color:var(--text-secondary); font-weight:600; line-height:1.5; margin-bottom:16px;">Para instalar PRINTIX by PRINT CENTER como app y recibir notificaciones en iOS:<br><br>1. Toca el botón <b>Compartir</b> (cuadro con flecha hacia arriba) en Safari.<br>2. Selecciona <b>"Agregar a pantalla de inicio"</b>.<br>3. Abre la app desde tu pantalla de inicio y activa las notificaciones en Ajustes.</p><button class="btn btn-primary" style="width:100%; padding:14px;" onclick="$('pwa-ios-install-modal').classList.remove('active')">Entendido</button></div></div>
-    <div class="modal-overlay" id="abono-modal"><div class="ios-modal" onclick="event.stopPropagation()"><div class="drag-handle"></div><h2 style="font-weight:900; font-size:24px; margin-bottom:10px;">Registrar Abono</h2><p id="abono-cliente-text" style="color:var(--text-secondary); font-size:15px; font-weight:700; margin-bottom:25px;"></p><input type="hidden" id="abono-pedido-id"><div style="background:var(--card-bg); border-radius:var(--radius-md); padding:20px; margin-bottom:25px; border:1px solid var(--border-color); box-shadow:var(--shadow-sm);"><div style="display:flex; justify-content:space-between; margin-bottom:12px;"><span style="font-weight:700; color:var(--text-secondary);">Total de la deuda:</span><span id="abono-total" style="font-weight:900; font-size:16px;">$0.00</span></div><div style="display:flex; justify-content:space-between; margin-bottom:15px;"><span style="font-weight:700; color:var(--text-secondary);">Abonado hasta ahora:</span><span id="abono-pagado" style="font-weight:900; font-size:16px; color:var(--success-color);">$0.00</span></div><div style="display:flex; justify-content:space-between; border-top:2px dashed var(--border-color); padding-top:15px;"><span style="font-weight:800;">Restante a pagar:</span><span id="abono-restante" style="font-weight:900; font-size:20px; color:var(--danger-color);">$0.00</span></div></div><div class="form-group"><label>Monto a Abonar ($)</label><input type="number" id="abono-monto" placeholder="0.00" style="font-size:20px; font-weight:800; padding:18px;"></div><button class="btn btn-primary" style="width:100%; padding:18px; font-size:16px;" onclick="procesarAbono()"><i data-lucide="check-circle" size="20"></i> Guardar Abono</button><button class="btn btn-outline" style="width:100%; margin-top:12px; padding:16px;" onclick="closeAbonoModal(null)">Cancelar</button></div></div>
+    <div class="modal-overlay" id="abono-modal"><div class="ios-modal" onclick="event.stopPropagation()"><div class="drag-handle"></div><h2 style="font-weight:900; font-size:24px; margin-bottom:10px;">Registrar Abono</h2><p id="abono-cliente-text" style="color:var(--text-secondary); font-size:15px; font-weight:700; margin-bottom:25px;"></p><input type="hidden" id="abono-pedido-id"><div style="background:var(--card-bg); border-radius:var(--radius-md); padding:20px; margin-bottom:25px; border:1px solid var(--border-color); box-shadow:var(--shadow-sm);"><div style="display:flex; justify-content:space-between; margin-bottom:12px;"><span style="font-weight:700; color:var(--text-secondary);">Total de la deuda:</span><span id="abono-total" style="font-weight:900; font-size:16px;">$0.00</span></div><div style="display:flex; justify-content:space-between; margin-bottom:15px;"><span style="font-weight:700; color:var(--text-secondary);">Abonado hasta ahora:</span><span id="abono-pagado" style="font-weight:900; font-size:16px; color:var(--success-color);">$0.00</span></div><div style="display:flex; justify-content:space-between; border-top:2px dashed var(--border-color); padding-top:15px;"><span style="font-weight:800;">Restante a pagar:</span><span id="abono-restante" style="font-weight:900; font-size:20px; color:var(--danger-color);">$0.00</span></div></div><div class="form-group"><label>Monto a Abonar ($)</label><input type="number" id="abono-monto" placeholder="0.00" step="0.01" min="0.01" style="font-size:20px; font-weight:800; padding:18px;"></div><div class="form-group"><label>Método de Pago</label><select id="abono-metodo-pago" style="padding:14px 16px; font-weight:800;"><option value="Efectivo">Efectivo</option><option value="Tarjeta">Tarjeta</option><option value="Transferencia">Transferencia</option></select></div><button class="btn btn-primary" style="width:100%; padding:18px; font-size:16px;" onclick="procesarAbono()"><i data-lucide="check-circle" size="20"></i> Guardar Abono</button><button class="btn btn-outline" style="width:100%; margin-top:12px; padding:16px;" onclick="closeAbonoModal(null)">Cancelar</button></div></div>
     <div class="modal-overlay admin-only" id="detalle-fondos-modal"><div class="ios-modal" onclick="event.stopPropagation()"><div class="drag-handle"></div><h2 id="detalle-fondos-titulo" style="font-weight:900; font-size:24px; margin-bottom:10px;">Detalle de Fondos</h2><p style="color:var(--text-secondary); font-size:14px; font-weight:600; margin-bottom:20px;">Historial de movimientos.</p><div id="detalle-fondos-contenido" style="background:var(--card-bg); border-radius:var(--radius-md); border:1px solid var(--border-color); padding:20px; max-height: 55vh; overflow-y: auto; box-shadow:var(--shadow-sm);"></div><button class="btn btn-outline" style="width:100%; margin-top:20px; padding:16px;" onclick="closeDetalleFondos(null)">Cerrar Detalles</button></div></div>
     <div class="modal-overlay admin-only" id="daily-summary-modal"><div class="ios-modal" onclick="event.stopPropagation()" style="max-width: 750px;"><div class="drag-handle"></div><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;"><h2 style="font-weight:900; font-size:26px;"><i data-lucide="file-bar-chart" size="26" style="vertical-align:middle; color:var(--accent-color); margin-right:8px;"></i> Analítica del Día</h2><button class="btn btn-secondary" style="padding: 10px 16px; font-size:13px;" onclick="downloadTableAsPNG('resumen-diario-captura', 'Reporte_Diario')"><i data-lucide="download" size="16"></i> Exportar</button></div><div style="display:flex; gap:12px; margin-bottom:25px; flex-wrap: wrap;">
     <div style="flex:1; min-width: 140px;">
@@ -11500,7 +11488,7 @@
             </div>
 
             <div class="mobile-more-footer">
-                <span id="mobile-more-sync-pill" style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">PRINTIX 3.0 · V20.27.01.250</span>
+                <span id="mobile-more-sync-pill" style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">PRINTIX 3.0 · V20.27.01.300</span>
                 <div style="display:flex; gap:8px; align-items:center;">
                     <button type="button" id="mobile-more-pwa-btn" class="btn btn-secondary" style="display:none; padding:7px 11px; font-size:12px;" onclick="closeMobileMoreSheet(); handlePWAInstallClick();"><i data-lucide="download" size="14"></i> Instalar</button>
                     <button type="button" class="btn btn-danger" style="padding:7px 12px; font-size:12px;" onclick="closeMobileMoreSheet(); logout();"><i data-lucide="log-out" size="14"></i> Salir</button>
@@ -12048,7 +12036,7 @@
             } else {
                 if (sideSyncBtn) sideSyncBtn.classList.remove('synced');
                 if (sideSyncTxt) sideSyncTxt.innerText = 'Sin enlazar';
-                if (mobMoreSyncPill) mobMoreSyncPill.innerText = 'PRINTIX 3.0 · V20.27.01.250';
+                if (mobMoreSyncPill) mobMoreSyncPill.innerText = 'PRINTIX 3.0 · V20.27.01.300';
 
                 if (cfgPaneConnected) cfgPaneConnected.style.display = 'none';
                 if (cfgPaneDisconnected) cfgPaneDisconnected.style.display = 'block';
@@ -13155,71 +13143,34 @@
             { id: 6, nombre: "Plano 90x60 Arquitectura", precioCosto: 18.0, precioVenta: 65.0, stock: 200, categoria: "Impresiones" }
         ];
 
+        function isFakeSeedSaleRecord(v) {
+            if (!v || typeof v !== 'object') return false;
+            const idNum = Number(v.id);
+            if (!Number.isFinite(idNum) || idNum < 1730000000000 || idNum > 1730000002000) return false;
+            const seedClients = new Set(["Empresa Grafix", "Arq. Roberto", "Dra. Sofía", "Colegio México", "Lic. Morales", "Papelería Express", "Cliente Mostrador"]);
+            const seedProdIds = new Set([1, 2, 3, 4, 5, 6]);
+            if (v.tipoRegistro !== 'pos' || v.vendedor !== 'Admin') return false;
+            if (!seedClients.has(String(v.cliente || ''))) return false;
+            if (!Array.isArray(v.productos) || v.productos.length !== 1) return false;
+            return seedProdIds.has(Number(v.productos[0]?.id));
+        }
+
         function generateSeedWeeklySales() {
-            const seed = [];
-            const now = new Date();
-            const catalog = [
-                { id: 1, nombre: "Impresión B/N Hoja", precioVenta: 1.5, precioCosto: 0.2, categoria: "Impresiones" },
-                { id: 2, nombre: "Impresión Color", precioVenta: 5.0, precioCosto: 1.0, categoria: "Impresiones" },
-                { id: 4, nombre: "Encuadernado Espiral", precioVenta: 35.0, precioCosto: 10.0, categoria: "Servicios" },
-                { id: 5, nombre: "Lona Publicitaria 2x1", precioVenta: 250.0, precioCosto: 80.0, categoria: "Servicios" },
-                { id: 6, nombre: "Plano 90x60 Arquitectura", precioVenta: 65.0, precioCosto: 18.0, categoria: "Impresiones" },
-                { id: 3, nombre: "Lápiz HB y Papelería", precioVenta: 25.0, precioCosto: 8.0, categoria: "Papelería" }
-            ];
-            const clientes = ["Empresa Grafix", "Arq. Roberto", "Dra. Sofía", "Colegio México", "Lic. Morales", "Papelería Express", "Cliente Mostrador"];
-
-            for (let dayOffset = 13; dayOffset >= 0; dayOffset--) {
-                const d = new Date(now);
-                d.setDate(now.getDate() - dayOffset);
-                const dayOfWeek = d.getDay();
-                let count = 2;
-                if (dayOfWeek === 5) count = 4; // Pico viernes
-                else if (dayOfWeek === 6) count = 3; // Sábado
-                else if (dayOfWeek === 3) count = 3; // Miércoles
-                else if (dayOfWeek === 0) count = 1; // Domingo
-                else count = 2;
-
-                for (let j = 0; j < count; j++) {
-                    const prod = catalog[(dayOffset * 2 + j) % catalog.length];
-                    const qty = 1 + ((dayOffset + j) % 3);
-                    const total = prod.precioVenta * qty;
-                    const costo = prod.precioCosto * qty;
-                    const ganancia = total - costo;
-                    const saleTime = new Date(d);
-                    saleTime.setHours(9 + (j * 3), 15 + (j * 12), 0, 0);
-                    seed.push({
-                        id: 1730000000000 + (dayOffset * 100) + j + Math.floor(Math.random() * 50),
-                        fecha: getLocalISO(saleTime),
-                        productos: [{ ...prod, qty }],
-                        total: total,
-                        costoMaterial: costo,
-                        ganancia: ganancia,
-                        pago: (j % 2 === 0) ? 'Efectivo' : 'Tarjeta',
-                        cliente: clientes[(dayOffset + j) % clientes.length],
-                        vendedor: 'Admin',
-                        tipoRegistro: 'pos',
-                        distribucion: { costo: total * 0.3, servicio: total * 0.27, mejora: total * 0.05, emergencia: total * 0.08, ganancia: total * 0.3 }
-                    });
-                }
-            }
-            return seed;
+            return [];
         }
 
         let productos = getSafeStorage('pos_p_pro', defProducts);
         let ventas = getSafeStorage('pos_v_pro', []);
-        const hasSeedFlag = localStorage.getItem('pos_seed_initialized') === 'true';
-        const hasStoredVentasKey = localStorage.getItem('pos_v_pro') !== null;
-        if (!hasSeedFlag && !hasStoredVentasKey && (!Array.isArray(ventas) || ventas.length === 0)) {
-            ventas = generateSeedWeeklySales();
+        if (!Array.isArray(ventas)) ventas = [];
+        // Limpieza segura y definitiva de ventas de ejemplo (semillas) que pudieron quedar mezcladas
+        const __prevVentasCount = ventas.length;
+        const __isSeedOnlyFlag = localStorage.getItem('pos_is_seed_only') === 'true';
+        ventas = ventas.filter(v => !isFakeSeedSaleRecord(v));
+        if (__isSeedOnlyFlag || ventas.length !== __prevVentasCount) {
             localStorage.setItem('pos_v_pro', JSON.stringify(ventas));
-            localStorage.setItem('pos_seed_initialized', 'true');
-            localStorage.setItem('pos_is_seed_only', 'true');
-        } else if (!Array.isArray(ventas)) {
-            ventas = [];
+            localStorage.removeItem('pos_is_seed_only');
         }
-        if (!hasSeedFlag) {
-            localStorage.setItem('pos_seed_initialized', 'true');
-        }
+        localStorage.setItem('pos_seed_initialized', 'true');
         let pedidos = getSafeStorage('pos_pe_pro', []), gastos = getSafeStorage('pos_g_pro', []);
         const defDistribucionesDiarias = [
             { id: 1, key: 'costo', label: "Costo material", pct: 30, color: "var(--danger-color)" },
@@ -16633,7 +16584,9 @@
                     const margenBrutoPct = ingresosBrutos > 0 ? (utilidadBrutaOperativa / ingresosBrutos) * 100 : 0;
                     const margenNetoPct = ingresosBrutos > 0 ? (utilidadNetaReal / ingresosBrutos) * 100 : 0;
                     const cobradoRealTotal = cobradoEfectivo + cobradoTarjeta + cobradoTransferencia;
+                    const cobradoDigital = cobradoTarjeta + cobradoTransferencia;
                     const flujoEfectivoNeto = cobradoRealTotal - gastosOperativos;
+                    const efectivoCajaNeto = cobradoEfectivo - gastosOperativos;
                     const posSharePct = ingresosBrutos > 0 ? (posRevenue / ingresosBrutos) * 100 : 0;
 
                     const expenseBreakdown = Object.values(expenseBuckets)
@@ -16692,9 +16645,11 @@
                         cobradoEfectivo: round2(cobradoEfectivo),
                         cobradoTarjeta: round2(cobradoTarjeta),
                         cobradoTransferencia: round2(cobradoTransferencia),
+                        cobradoDigital: round2(cobradoDigital),
                         ventasFiar: round2(ventasFiar),
                         cobradoRealTotal: round2(cobradoRealTotal),
                         flujoEfectivoNeto: round2(flujoEfectivoNeto),
+                        efectivoCajaNeto: round2(efectivoCajaNeto),
                         porCobrarMes: round2(porCobrarMes),
                         porCobrarGlobal: round2(porCobrarGlobal),
                         abonosActivosGlobal: round2(abonosActivosGlobal),
@@ -16794,11 +16749,13 @@
                             dowBuckets[d.getDay()] += fin.total;
 
                             if (Array.isArray(v.productos)) {
+                                const catalogGross = v.productos.reduce((s, it) => (!it || it.id === 999999) ? s : s + ((Number(it.precioVenta) || 0) * (Number(it.qty) || 1)), 0);
+                                const discFactor = (catalogGross > 0 && fin.total >= 0 && fin.total < catalogGross) ? (fin.total / catalogGross) : 1;
                                 for (let j = 0; j < v.productos.length; j++) {
                                     const p = v.productos[j];
                                     if (!p || p.id === 999999) continue;
                                     const qty = Number(p.qty) || 1;
-                                    const rev = (Number(p.precioVenta) || 0) * qty;
+                                    const rev = ((Number(p.precioVenta) || 0) * qty) * discFactor;
                                     const cost = (Number(p.precioCosto) || 0) * qty;
                                     const prof = rev - cost;
                                     totalItems += qty;
@@ -17206,11 +17163,13 @@
                         if (dk && (!rec.lastDate || dk > rec.lastDate)) rec.lastDate = dk;
 
                         if (p.estado !== 'Entregado') {
+                            const pend = Math.max(0, total - abono);
                             rec.visits++;
                             rec.pendingOrders++;
                             rec.abonosTotal += abono;
-                            rec.pendingBalance += Math.max(0, total - abono);
-                            rec.ltv += total;
+                            rec.pendingBalance += pend;
+                            // Solo sumar el saldo pendiente: los abonos ya están incluidos en ventas
+                            rec.ltv += pend;
                         }
                     }
 
@@ -18026,9 +17985,9 @@
                                 <div class="ptx-bi-kpi-note">Neta: ${fmtMX(fin.utilidadNetaReal)} · ${esc(deltaNetTxt)}</div>
                             </div>
                             <div class="ptx-bi-kpi-box">
-                                <div class="ptx-bi-kpi-lbl">Flujo de Efectivo Neto</div>
-                                <div class="ptx-bi-kpi-num" style="color:${fin.flujoEfectivoNeto >= 0 ? 'var(--success-color)' : 'var(--danger-color)'};">${fmtMX(fin.flujoEfectivoNeto)}</div>
-                                <div class="ptx-bi-kpi-note">Cobrado: ${fmtMX(fin.cobradoRealTotal)} - Gastos: ${fmtMX(fin.gastosOperativos)}</div>
+                                <div class="ptx-bi-kpi-lbl">Efectivo en Caja (Mes)</div>
+                                <div class="ptx-bi-kpi-num" style="color:${fin.efectivoCajaNeto >= 0 ? 'var(--success-color)' : 'var(--danger-color)'};">${fmtMX(fin.efectivoCajaNeto)}</div>
+                                <div class="ptx-bi-kpi-note">Efec: ${fmtMX(fin.cobradoEfectivo)} - Gtos: ${fmtMX(fin.gastosOperativos)} · Digital: ${fmtMX(fin.cobradoDigital)}</div>
                             </div>
                             <div class="ptx-bi-kpi-box">
                                 <div class="ptx-bi-kpi-lbl">Por Cobrar (Pedidos)</div>
@@ -21315,7 +21274,7 @@
             let html = ''; let count = 0;
             if (sumVentasAyer > 0) { const diff = sumVentasHoy - sumVentasAyer; const pct = (diff / sumVentasAyer) * 100; if (pct > 0) { count++; html += `<div class="insight-card insight-trend-up"><div class="insight-header"><i data-lucide="trending-up" size="16" style="color:var(--success-color);"></i> Crecimiento</div><div class="insight-body">Vendiste <span class="highlight" style="color:var(--success-color);">+${pct.toFixed(0)}%</span> más que ayer.</div></div>`; } else if (pct < 0) { count++; html += `<div class="insight-card insight-trend-down"><div class="insight-header"><i data-lucide="trending-down" size="16" style="color:var(--danger-color);"></i> Ritmo Lento</div><div class="insight-body">Las ventas van <span class="highlight" style="color:var(--danger-color);">${Math.abs(pct).toFixed(0)}%</span> por debajo de ayer.</div></div>`; } }
             const profitByProd = {}; ventas.filter(v => (v.fecha || '').startsWith(monthStr)).forEach(v => { (v.productos || []).forEach(p => { profitByProd[p.nombre] = (profitByProd[p.nombre] || 0) + (((p.precioVenta || 0) - (p.precioCosto || 0)) * (p.qty || 1)); }); }); let topProfitProd = '', maxProfit = 0; for (let p in profitByProd) { if (profitByProd[p] > maxProfit) { maxProfit = profitByProd[p]; topProfitProd = p; } } if (topProfitProd) { count++; html += `<div class="insight-card insight-trend-star"><div class="insight-header"><i data-lucide="award" size="16" style="color:var(--warning-color);"></i> Más Rentable</div><div class="insight-body">Tu producto estrella del mes es <span class="highlight" style="color:var(--warning-color);">${topProfitProd}</span></div></div>`; }
-            const salesByClient = {}; ventas.filter(v => (v.fecha || '').startsWith(monthStr) && v.cliente && v.cliente.toLowerCase() !== 'sin nombre').forEach(v => { salesByClient[v.cliente] = (salesByClient[v.cliente] || 0) + (v.total || 0); }); pedidos.filter(p => (p.fecha || '').startsWith(monthStr) && p.cliente).forEach(p => { salesByClient[p.cliente] = (salesByClient[p.cliente] || 0) + (p.total || 0); }); let topClient = '', maxClientTotal = 0; for (let c in salesByClient) { if (salesByClient[c] > maxClientTotal) { maxClientTotal = salesByClient[c]; topClient = c; } } if (topClient) { count++; html += `<div class="insight-card insight-trend-up"><div class="insight-header"><i data-lucide="user-check" size="16" style="color:var(--purple-color);"></i> Mejor Cliente</div><div class="insight-body"><span class="highlight" style="color:var(--purple-color);">${topClient}</span> es tu cliente top este mes.</div></div>`; }
+            const salesByClient = {}; ventas.filter(v => (v.fecha || '').startsWith(monthStr) && v.cliente && v.cliente.toLowerCase() !== 'sin nombre' && v.cliente.toLowerCase() !== 'venta diaria').forEach(v => { salesByClient[v.cliente] = (salesByClient[v.cliente] || 0) + (Number(v.total) || 0); }); pedidos.filter(p => (p.fecha || '').startsWith(monthStr) && p.estado !== 'Entregado' && p.cliente).forEach(p => { const pend = Math.max(0, (Number(p.total) || 0) - (Number(p.abonos ?? p.abono) || 0)); if (pend > 0) salesByClient[p.cliente] = (salesByClient[p.cliente] || 0) + pend; }); let topClient = '', maxClientTotal = 0; for (let c in salesByClient) { if (salesByClient[c] > maxClientTotal) { maxClientTotal = salesByClient[c]; topClient = c; } } if (topClient) { count++; html += `<div class="insight-card insight-trend-up"><div class="insight-header"><i data-lucide="user-check" size="16" style="color:var(--purple-color);"></i> Mejor Cliente</div><div class="insight-body"><span class="highlight" style="color:var(--purple-color);">${topClient}</span> es tu cliente top este mes.</div></div>`; }
             const lastSold = {}; ventas.forEach(v => { (v.productos || []).forEach(p => { if (!lastSold[p.id] || (v.fecha || '') > lastSold[p.id]) lastSold[p.id] = v.fecha || ''; }); }); let stagnantProd = null, oldestDate = todayStr; productos.forEach(p => { if (p.stock > 0) { const soldDate = lastSold[p.id] || '2000-01-01'; if (soldDate < weekAgoStr && soldDate < oldestDate) { oldestDate = soldDate; stagnantProd = p; } } }); if (stagnantProd) { count++; const parsedOld = parseSaleLocalDate(oldestDate); const daysSince = oldestDate === '2000-01-01' || !parsedOld ? 'más de 7' : Math.max(1, Math.floor((new Date() - parsedOld) / (1000*60*60*24))); html += `<div class="insight-card insight-trend-down"><div class="insight-header"><i data-lucide="alert-circle" size="16" style="color:var(--danger-color);"></i> Estancamiento</div><div class="insight-body">Hace <span class="highlight" style="color:var(--danger-color);">${daysSince} días</span> que no vendes ${stagnantProd.nombre}.</div></div>`; }
             const hoursCount = new Array(24).fill(0); ventas.slice(0, 500).forEach(v => { const d = parseSaleLocalDate(v.fecha); if (d) hoursCount[d.getHours()]++; }); let peakHour = 12, maxSales = 0; hoursCount.forEach((count, h) => { if(count > maxSales) { maxSales = count; peakHour = h; } }); const ampm = peakHour >= 12 ? 'PM' : 'AM'; const h12 = peakHour > 12 ? peakHour - 12 : (peakHour === 0 ? 12 : peakHour); count++; html += `<div class="insight-card insight-trend-neutral"><div class="insight-header"><i data-lucide="clock" size="16" style="color:var(--accent-color);"></i> Hora Pico</div><div class="insight-body">Las <span class="highlight" style="color:var(--accent-color);">${h12}:00 ${ampm}</span> es tu hora de mayor tráfico.</div></div>`;
             container.innerHTML = html || `<div class="insight-card"><div class="insight-body" style="text-align:center; padding-top:20px;">Vende un poco más para generar tus estadísticas...</div></div>`;
@@ -23115,8 +23074,8 @@
         function toggleClear(input, clearId) { $(clearId).style.display = input.value.length > 0 ? 'block' : 'none'; }
         function clearSearch(inputId, clearId, callback) { $(inputId).value = ''; $(clearId).style.display = 'none'; $(inputId).focus(); if(callback) callback(); }
         
-        function updateGastosDropdown() { let ops = `<option value="Diario">Gasto del Día</option><option value="Material">Gasto por Material (Normal)</option>`; distribuciones.forEach(d => ops += `<option value="dist_${d.id}">Gasto Normal de ${d.label}</option>`); ops += `<option value="Juguetes">Gasto General Juguetes</option>`; distribucionesJuguetes.forEach(d => ops += `<option value="distJug_${d.id}">Gasto Juguetes de ${d.label}</option>`); if($('gasto-tipo')) $('gasto-tipo').innerHTML = ops; if($('edit-gasto-tipo')) $('edit-gasto-tipo').innerHTML = ops + `<option value="Ajuste">Ajuste de Fondo</option>`; }
-        function updateAjustesDropdown() { let ops = `<option value="costo">Costo de Materiales (Normal)</option>`; distribuciones.forEach(d => ops += `<option value="dist_${d.id}">Normal: ${d.label}</option>`); ops += `<option value="gastos">Gastos / Egresos (Normal)</option>`; ops += `<option value="costoJug">Costos Resurtido (Juguetes)</option>`; distribucionesJuguetes.forEach(d => ops += `<option value="distJug_${d.id}">Juguetes: ${d.label}</option>`); ops += `<option value="gastosJug">Gastos / Egresos (Juguetes)</option>`; if($('ajuste-categoria')) $('ajuste-categoria').innerHTML = ops; }
+        function updateGastosDropdown() { let ops = `<option value="Diario">Gasto del Día (se rebaja del neto antes de repartir)</option><option value="Material">Gasto por Material (solo Costo material)</option>`; distribuciones.forEach(d => ops += `<option value="dist_${d.id}">Gasto de ${d.label}</option>`); if($('gasto-tipo')) $('gasto-tipo').innerHTML = ops; if($('edit-gasto-tipo')) $('edit-gasto-tipo').innerHTML = ops + `<option value="Ajuste">Ajuste de Fondo</option>`; }
+        function updateAjustesDropdown() { let ops = `<option value="costo">Costo material</option>`; distribuciones.forEach(d => ops += `<option value="dist_${d.id}">Apartado: ${d.label}</option>`); ops += `<option value="gastos">Gastos / Egresos Generales</option>`; if($('ajuste-categoria')) $('ajuste-categoria').innerHTML = ops; }
         
         function showToast(message) { 
             let icon = 'info';
@@ -23342,7 +23301,31 @@
             if ($('ventas-header-hoy-count')) $('ventas-header-hoy-count').innerText = `${vHoy.length} ${vHoy.length === 1 ? 'operación hoy' : 'operaciones hoy'}`;
         }
 
-        function calcCaja() { const today = getLocalISO().slice(0, 10); $('pill-caja-efectivo').innerText = `Caja: $${ventas.filter(v => v.fecha.startsWith(today)).reduce((sum, v) => sum + v.total, 0).toFixed(2)}`; $('pill-caja-cotizacion').innerText = `Cotizado: $${pedidos.filter(p => ['Pendiente','Impreso'].includes(p.estado)).reduce((sum, p) => sum + p.total, 0).toFixed(2)}`; updateVentasHeaderSummary(); }
+        function calcCaja() {
+            const today = getLocalISO().slice(0, 10);
+            let efecHoy = 0, digitalHoy = 0, fiarHoy = 0;
+            ventas.forEach(v => {
+                if (!v || !v.fecha || getLocalDayKey(v.fecha) !== today) return;
+                const tot = Number(v.total) || 0;
+                if (v.pago === 'Tarjeta' || v.pago === 'Transferencia') digitalHoy += tot;
+                else if (v.pago === 'Fiar') fiarHoy += tot;
+                else efecHoy += tot;
+            });
+            const gastosHoy = gastos
+                .filter(g => g && g.fecha && g.tipo !== 'Ajuste' && getLocalDayKey(g.fecha) === today)
+                .reduce((sum, g) => sum + (Number(g.monto) || 0), 0);
+            const cajaFisicaHoy = Math.round((efecHoy - gastosHoy) * 100) / 100;
+            const pillCaja = $('pill-caja-efectivo');
+            if (pillCaja) {
+                pillCaja.innerText = `Caja Hoy: ${cajaFisicaHoy < 0 ? '-' : ''}$${Math.abs(cajaFisicaHoy).toFixed(2)}`;
+                pillCaja.title = `Efectivo cobrado hoy: $${efecHoy.toFixed(2)} · Gastos hoy: -$${gastosHoy.toFixed(2)} · Tarjeta/Transf. hoy: $${digitalHoy.toFixed(2)}${fiarHoy > 0 ? ` · Fiado hoy: $${fiarHoy.toFixed(2)}` : ''}`;
+            }
+            const pillCot = $('pill-caja-cotizacion');
+            if (pillCot) {
+                pillCot.innerText = `Por cobrar: $${pedidos.filter(p => p.estado !== 'Entregado').reduce((sum, p) => sum + Math.max(0, (Number(p.total) || 0) - (Number(p.abonos ?? p.abono) || 0)), 0).toFixed(2)}`;
+            }
+            updateVentasHeaderSummary();
+        }
         function filterCategory(category, el) { playSynthSound('click_tab'); $$('#ventas .categories-chips .chip').forEach(c => c.classList.remove('active')); el.classList.add('active'); currentCategoryFilter = category; filterProducts(true); }
         let cachedTopIds = null, lastVentasSig = '';
         function getTopSellingIds() {
@@ -23592,7 +23575,8 @@
         let isSubmittingSale = false;
 
         function getCartTotalsWithDiscount() {
-            const subtotal = carrito.reduce((sum, i) => sum + ((i.precioVenta || 0) * (i.qty || 0)), 0);
+            const rawSubtotal = carrito.reduce((sum, i) => sum + ((Number(i.precioVenta) || 0) * (Number(i.qty) || 0)), 0);
+            const subtotal = Math.round(rawSubtotal * 100) / 100;
             const rawVal = Math.max(0, Number(cartDiscountValue) || 0);
             let discountAmount = 0;
             if (rawVal > 0 && subtotal > 0) {
@@ -23891,14 +23875,15 @@
             const { subtotal, discountAmount, total } = getCartTotalsWithDiscount();
             setTimeout(() => { 
                 try {
-                    const costoMaterial = carrito.reduce((sum, i) => sum + ((i.precioCosto || 0) * i.qty), 0); 
+                    const costoMaterial = Math.round(carrito.reduce((sum, i) => sum + ((Number(i.precioCosto) || 0) * (Number(i.qty) || 0)), 0) * 100) / 100; 
+                    const gananciaCalc = Math.round((total - costoMaterial) * 100) / 100;
                     const clienteVal = (document.querySelector('.client-name')?.value || $('live-client-name')?.value || '').trim();
                     const telVal = document.querySelector('.cart-tel')?.value || '';
                     const rawDate = document.querySelector('.cart-sale-date')?.value || '';
                     const pago = document.querySelector('.payment-method-sel')?.value || 'Efectivo'; 
                     if(clienteVal) saveCliente(clienteVal, telVal); 
                     const authName = currentRole === 'admin' ? userName : 'Mostrador';
-                    const venta = { id: Date.now(), fecha: rawDate ? getLocalISO(new Date(rawDate)) : getLocalISO(), productos: [...carrito], subtotal, descuento: discountAmount, total, costoMaterial, ganancia: total - costoMaterial, pago, cliente: clienteVal, vendedor: authName }; 
+                    const venta = { id: Date.now(), fecha: rawDate ? getLocalISO(new Date(rawDate)) : getLocalISO(), productos: JSON.parse(JSON.stringify(carrito)), subtotal, descuento: discountAmount, total, costoMaterial, ganancia: gananciaCalc, pago, cliente: clienteVal, vendedor: authName }; 
                     ventas.unshift(venta); ventas.sort((a, b) => new Date(b.fecha) - new Date(a.fecha)); 
                     localStorage.removeItem('pos_is_seed_only');
                     carrito.forEach(ci => { const prod = productos.find(p => p.id === ci.id); if (prod) prod.stock -= ci.qty; }); 
@@ -24181,10 +24166,56 @@
         function renderEditPedidoItems() { const container = $('edit-pedido-items-container'); if (!container) return; container.innerHTML = ''; let total = 0; tempPedidoItems.forEach((item, index) => { total += item.precioVenta * item.qty; container.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--border-color);"><div style="flex:1;"><b style="font-size:15px;">${item.nombre}</b><br><small style="font-weight:700; color:var(--accent-color);">$${item.precioVenta.toFixed(2)} c/u</small></div><div style="display:flex; align-items:center; gap:12px; background:var(--card-bg); padding:4px 8px; border-radius:100px; border:1px solid var(--border-color);"><button class="qty-btn" style="width:26px; height:26px; font-size:14px;" onclick="modifyEditPedidoQty(${index}, -1)">-</button><b style="font-size:16px;">${item.qty}</b><button class="qty-btn" style="width:26px; height:26px; font-size:14px;" onclick="modifyEditPedidoQty(${index}, 1)">+</button></div></div>`; }); $('edit-pedido-total').innerText = `Total: $${total.toFixed(2)}`; }
         function modifyEditPedidoQty(index, change) { tempPedidoItems[index].qty += change; if(tempPedidoItems[index].qty <= 0) tempPedidoItems.splice(index, 1); renderEditPedidoItems(); }
         function addProdToEditPedido() { const prod = productos.find(p => p.nombre === $('edit-pedido-search').value); if(!prod) { showToast('Producto no encontrado'); return; } const existing = tempPedidoItems.find(i => i.id === prod.id); if(existing) existing.qty++; else tempPedidoItems.push({ ...prod, qty: 1 }); $('edit-pedido-search').value = ''; renderEditPedidoItems(); playSynthSound('add_cart'); }
-        function saveEditPedido() { const p = pedidos.find(x => x.id === tempPedidoId); if(!p) return; let stockError = false; if (p.tipoOrden !== 'compra_resurtido') { (p.productos || []).forEach(origItem => { const invProd = productos.find(x => x.id === origItem.id); if(invProd) invProd.stock += origItem.qty; }); tempPedidoItems.forEach(newItem => { const invProd = productos.find(x => x.id === newItem.id); if(invProd) { if(invProd.stock < newItem.qty) stockError = true; invProd.stock -= newItem.qty; } }); } if(stockError) showToast('Aviso: Algunos sobrepasaron el stock.'); p.productos = tempPedidoItems; p.total = tempPedidoItems.reduce((sum, i) => sum + (i.precioVenta * i.qty), 0); saveToStorage(); broadcastSyncEvent({ type: 'ORDER_SAVED', pedido: p }); renderAll(); closeEditPedido(); playSynthSound('save'); showToast('Pedido actualizado y métricas sincronizadas'); }
+        function saveEditPedido() { const p = pedidos.find(x => x.id === tempPedidoId); if(!p) return; let stockError = false; if (p.tipoOrden !== 'compra_resurtido' && p.estado !== 'Entregado') { (p.productos || []).forEach(origItem => { const invProd = productos.find(x => x.id === origItem.id); if(invProd) invProd.stock += origItem.qty; }); tempPedidoItems.forEach(newItem => { const invProd = productos.find(x => x.id === newItem.id); if(invProd) { if(invProd.stock < newItem.qty) stockError = true; invProd.stock -= newItem.qty; } }); } if(stockError) showToast('Aviso: Algunos sobrepasaron el stock.'); p.productos = tempPedidoItems; const rawTotal = Math.round(tempPedidoItems.reduce((sum, i) => sum + ((Number(i.precioVenta) || 0) * (Number(i.qty) || 0)), 0) * 100) / 100; const prevAbonos = Number(p.abonos ?? p.abono) || 0; p.total = Math.max(rawTotal, prevAbonos); if (prevAbonos > rawTotal) showToast('Aviso: El total no puede ser menor a lo ya abonado.'); saveToStorage(); broadcastSyncEvent({ type: 'ORDER_SAVED', pedido: p }); renderAll(); closeEditPedido(); playSynthSound('save'); showToast('Pedido actualizado y métricas sincronizadas'); }
         function moverKanban(event, id, newState) { event.stopPropagation(); playSynthSound('click_tab'); const p = pedidos.find(item => item.id === id); if (p) { p.estado = newState; saveToStorage(); broadcastSyncEvent({ type: 'ORDER_SAVED', pedido: p }); renderPedidos(); if(newState==='Impreso') { showToast('Movido a En Proceso'); } renderDashboard(); } }
         function convertPedidoToVenta(event, id) { event.stopPropagation(); quoteToConvertId = id; playSynthSound('modal'); $('convert-quote-modal').classList.add('active'); }
-        function confirmConvertQuote(modoFecha) { if (!quoteToConvertId) return; const p = pedidos.find(item => item.id === quoteToConvertId); if (p) { const costoMaterial = (p.productos || []).reduce((sum, item) => sum + ((item.precioCosto || 0) * item.qty), 0); const authName = currentRole === 'admin' ? userName : 'Mostrador'; const venta = { id: Date.now(), fecha: modoFecha === 'hoy' ? getLocalISO() : p.fecha, productos: [...(p.productos || [])], total: p.total, costoMaterial, ganancia: p.total - costoMaterial, pago: 'Efectivo', cliente: p.cliente, vendedor: authName }; ventas.unshift(venta); ventas.sort((a, b) => new Date(b.fecha) - new Date(a.fecha)); localStorage.removeItem('pos_is_seed_only'); p.estado = 'Entregado'; saveToStorage(); broadcastSyncEvent({ type: 'POS_SALE_SAVED', venta: venta }); broadcastSyncEvent({ type: 'ORDER_SAVED', pedido: p }); renderAll(); playSynthSound('cash'); showTicket(venta); showToast('Operación cobrada correctamente'); } closeConvertQuoteModal(); }
+        function confirmConvertQuote(modoFecha) {
+            if (!quoteToConvertId) return;
+            const p = pedidos.find(item => item.id === quoteToConvertId);
+            if (p && p.estado !== 'Entregado') {
+                const totalPedido = Math.round((Number(p.total) || 0) * 100) / 100;
+                const abonosPrevios = Math.round((Number(p.abonos ?? p.abono) || 0) * 100) / 100;
+                const saldoRestante = Math.max(0, Math.round((totalPedido - abonosPrevios) * 100) / 100);
+                const fullCosto = (p.productos || []).reduce((sum, item) => sum + ((Number(item.precioCosto) || 0) * (Number(item.qty) || 0)), 0);
+                const ratioRestante = totalPedido > 0 ? Math.min(1, saldoRestante / totalPedido) : 0;
+                const costoRestante = Math.round((fullCosto * ratioRestante) * 100) / 100;
+                const authName = currentRole === 'admin' ? userName : 'Mostrador';
+                let venta = null;
+                if (saldoRestante > 0) {
+                    const descProp = Math.round(((Number(p.descuento) || 0) * ratioRestante) * 100) / 100;
+                    const subProp = Math.round((saldoRestante + descProp) * 100) / 100;
+                    venta = {
+                        id: Date.now(),
+                        fecha: modoFecha === 'hoy' ? getLocalISO() : p.fecha,
+                        productos: abonosPrevios > 0
+                            ? [{ nombre: `Liquidación Pedido #${String(p.id).slice(-4)} - ${p.cliente || 'Cliente'}`, qty: 1, precioVenta: saldoRestante, precioCosto: costoRestante }]
+                            : JSON.parse(JSON.stringify(p.productos || [])),
+                        subtotal: abonosPrevios > 0 ? saldoRestante : subProp,
+                        descuento: abonosPrevios > 0 ? 0 : descProp,
+                        total: saldoRestante,
+                        costoMaterial: costoRestante,
+                        ganancia: Math.round((saldoRestante - costoRestante) * 100) / 100,
+                        pago: 'Efectivo',
+                        cliente: p.cliente,
+                        pedidoId: p.id,
+                        esLiquidacion: abonosPrevios > 0,
+                        vendedor: authName
+                    };
+                    ventas.unshift(venta);
+                    ventas.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+                }
+                p.abonos = Math.max(abonosPrevios, totalPedido);
+                p.estado = 'Entregado';
+                saveToStorage();
+                if (venta) broadcastSyncEvent({ type: 'POS_SALE_SAVED', venta: venta });
+                broadcastSyncEvent({ type: 'ORDER_SAVED', pedido: p });
+                renderAll();
+                playSynthSound('cash');
+                if (venta) showTicket(venta);
+                showToast(abonosPrevios > 0 ? `Saldo restante cobrado ($${saldoRestante.toFixed(2)})` : 'Operación cobrada correctamente');
+            }
+            closeConvertQuoteModal();
+        }
         function closeConvertQuoteModal() { $('convert-quote-modal').classList.remove('active'); quoteToConvertId = null; }
         function deletePedido(event, id) {
             event.stopPropagation();
@@ -24306,24 +24337,22 @@
         for (let i = 0; i < filtered.length; i++) {
             const item = filtered[i];
             if (item._isVenta) {
-                histIngresos += Number(item.total) || 0;
+                if (item.pago !== 'Fiar') histIngresos += Number(item.total) || 0;
             } else if (item._isGasto) {
                 const m = Number(item.monto) || 0;
                 if (m < 0) histIngresos += Math.abs(m);
                 else histEgresos += m;
-            } else if (item._isCompra) {
-                histEgresos += Number(item.totalCost) || 0;
             }
         }
         const histNeto = histIngresos - histEgresos;
         strip.style.display = 'grid';
         strip.innerHTML = `
             <div class="summary-strip-card">
-                <span class="summary-strip-label">Ingresos del Período</span>
+                <span class="summary-strip-label">Ingresos Cobrados</span>
                 <span class="summary-strip-val" style="color:var(--success-color);">+$${histIngresos.toFixed(2)}</span>
             </div>
             <div class="summary-strip-card admin-only">
-                <span class="summary-strip-label">Egresos / Compras</span>
+                <span class="summary-strip-label">Gastos Registrados</span>
                 <span class="summary-strip-val" style="color:${histEgresos > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'};">-$${histEgresos.toFixed(2)}</span>
             </div>
             <div class="summary-strip-card admin-only">
@@ -24367,7 +24396,7 @@
                         <p style="font-size:14px; font-weight:800; color:var(--text-secondary); margin-top:6px;">${isDiario ? 'Registro del Día' : (item.cliente ? '<i data-lucide="user" size="14"></i> '+item.cliente : 'Ticket #'+item.id)}</p>
                     </div>
                     <div style="text-align:right;">
-                        <span style="color:var(--success-color); font-weight:900; font-size:18px;">Ganancia: +$${(distItem[4] ? distItem[4].monto : (item.ganancia || 0)).toFixed(2)}</span>
+                        <span style="color:var(--success-color); font-weight:900; font-size:18px;">Ganancia: ${((isDiario ? (distItem[4] ? distItem[4].monto : (item.ganancia || 0)) : (Number(item.ganancia) || 0)) >= 0 ? '+$' : '-$')}${Math.abs(isDiario ? (distItem[4] ? distItem[4].monto : (item.ganancia || 0)) : (Number(item.ganancia) || 0)).toFixed(2)}</span>
                         <p style="font-size:13px; color:var(--accent-color); font-weight:700; margin-top:6px; display:flex; align-items:center; justify-content:flex-end; gap:4px;">${isDiario ? '5 Apartados' : 'Detalles'} <i data-lucide="chevron-down" size="16"></i></p>
                     </div>
                 </div>
@@ -24442,7 +24471,7 @@
 
     list.innerHTML = `<div class="timeline" id="timeline-container">${htmlParts.join('')}</div>`;
     renderIcons(list);
-} function toggleHistoryDetails(id) { playSynthSound('click_tab'); const detailEl = $(`details-${id}`); if(detailEl) detailEl.classList.toggle('active'); } function reprintTicketFromHistory(id) { const venta = ventas.find(v => v.id === id); if(venta) showTicket(venta); } function cloneSale(id) { const venta = ventas.find(v => v.id === id); if(!venta) return; carrito = JSON.parse(JSON.stringify(venta.productos)); updateCartUI(); playSynthSound('save'); showToast('Copiados al carrito'); } function openEditSaleModal(saleId) { playSynthSound('modal'); const venta = ventas.find(v => v.id === saleId); if (!venta) return; $('edit-sale-id').value = saleId; $('edit-sale-date-hist').value = venta.fecha ? venta.fecha.slice(0, 16) : getLocalISO().slice(0, 16); const itemsContainer = $('edit-sale-items'); itemsContainer.innerHTML = ''; if (venta.productos && venta.productos.length > 0 && !(venta.productos.length === 1 && venta.productos[0].id === 999999)) { venta.productos.forEach((p, index) => { itemsContainer.innerHTML += `<div class="form-group" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px;"><label style="margin:0; font-weight:700; flex:1;">${p.nombre} <small style="color:var(--text-secondary); font-size:12px;">($${p.precioVenta.toFixed(2)} c/u)</small></label><div style="display:flex; align-items:center; gap:8px;"><input type="number" id="edit-prod-qty-${index}" value="${p.qty}" min="0" style="width:75px; text-align:center; padding:8px; font-size:15px; font-weight:800; border-radius:8px; border:1px solid var(--border-color); background:var(--card-bg);"><span style="font-size:12px; font-weight:700; color:var(--text-secondary);">uds</span></div></div>`; }); } else { itemsContainer.innerHTML = `<div class="form-group"><label style="font-weight:800; margin-bottom:8px; display:block;">Monto Total de la Venta ($)</label><input type="number" id="edit-sale-total-direct" value="${venta.total}" step="0.01" min="0" style="font-size:22px; font-weight:900; padding:14px; width:100%; border-radius:10px; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary);"></div>`; } $('edit-sale-modal').classList.add('active'); } function closeEditSaleModal(e) { const m = $('edit-sale-modal'); if (m) m.classList.remove('active'); } function saveEditedSale() { const saleId = parseInt($('edit-sale-id').value), venta = ventas.find(v => v.id === saleId); if (!venta) return; const inputFecha = $('edit-sale-date-hist').value; venta.fecha = inputFecha ? getLocalISO(new Date(inputFecha)) : venta.fecha; let totalNuevo = 0, costoNuevo = 0; if (venta.productos && venta.productos.length > 0 && !(venta.productos.length === 1 && venta.productos[0].id === 999999)) { venta.productos.forEach((p, index) => { const inputQty = parseInt($(`edit-prod-qty-${index}`)?.value) || 0, originalProd = productos.find(prod => prod.id === p.id); if (originalProd) { originalProd.stock += p.qty; originalProd.stock -= inputQty; } p.qty = inputQty; totalNuevo += (p.precioVenta * p.qty); costoNuevo += (p.precioCosto * p.qty); }); } else { const directTotal = parseFloat($('edit-sale-total-direct')?.value); if (!isNaN(directTotal) && directTotal >= 0) { totalNuevo = directTotal; costoNuevo = venta.costoMaterial || 0; if (venta.productos && venta.productos.length > 0) { venta.productos[0].precioVenta = totalNuevo; } } } venta.total = totalNuevo; venta.costoMaterial = costoNuevo; venta.ganancia = totalNuevo - costoNuevo; if (venta.tipoRegistro === 'diario') { const montos = calcularDistribucion(venta.total, distribucionesDiarias); venta.distribucion = { costo: montos[0], servicio: montos[1], mejora: montos[2], emergencia: montos[3], ganancia: montos[4] }; venta.desgloseDistribucion = distribucionesDiarias.map((d, i) => ({ label: d.label, pct: d.pct, monto: montos[i] })); } if(totalNuevo === 0) ventas = ventas.filter(v => v.id !== saleId); saveToStorage(); broadcastSyncEvent({ type: totalNuevo === 0 ? 'SALE_DELETED' : 'SALE_MODIFIED', saleId, venta }); closeEditSaleModal(null); onDailyFechaChange(); renderAll(); playSynthSound('save'); showToast('Venta modificada y métricas actualizadas'); } function deleteSale(saleId) { openAppConfirm({ title: 'Eliminar venta', message: '¿Eliminar esta venta definitivamente y regresar stock al inventario?', confirmText: 'Eliminar', tone: 'danger', onConfirm: () => { const el = $(`hist-${saleId}`); if(el) el.classList.add('disintegrate-anim'); setTimeout(()=>{ const venta = ventas.find(v => v.id === saleId); if (venta && venta.productos) { venta.productos.forEach(p => { if (p.id !== 999999) { const originalProd = productos.find(prod => prod.id === p.id); if (originalProd) originalProd.stock += p.qty; } }); } ventas = ventas.filter(v => v.id !== saleId); if (editingDailySaleId === saleId) cancelarEdicionDiaria(); saveToStorage(); broadcastSyncEvent({ type: 'SALE_DELETED', saleId: saleId }); onDailyFechaChange(); renderAll(); playSynthSound('delete'); showToast('Venta eliminada y métricas actualizadas'); }, 300); } }); }
+} function toggleHistoryDetails(id) { playSynthSound('click_tab'); const detailEl = $(`details-${id}`); if(detailEl) detailEl.classList.toggle('active'); } function reprintTicketFromHistory(id) { const venta = ventas.find(v => v.id === id); if(venta) showTicket(venta); } function cloneSale(id) { const venta = ventas.find(v => v.id === id); if(!venta) return; if (venta.tipoRegistro === 'diario' || venta.esAbono || venta.esLiquidacion) { showToast('Solo se pueden repetir tickets de venta POS'); return; } const validItems = (venta.productos || []).filter(p => p && p.id && p.id !== 999999); if (validItems.length === 0) { showToast('Esta venta no tiene productos copiables'); return; } carrito = JSON.parse(JSON.stringify(validItems)); updateCartUI(); playSynthSound('save'); showToast('Copiados al carrito'); } function openEditSaleModal(saleId) { playSynthSound('modal'); const venta = ventas.find(v => v.id === saleId); if (!venta) return; $('edit-sale-id').value = saleId; $('edit-sale-date-hist').value = venta.fecha ? venta.fecha.slice(0, 16) : getLocalISO().slice(0, 16); const itemsContainer = $('edit-sale-items'); itemsContainer.innerHTML = ''; if (venta.productos && venta.productos.length > 0 && !(venta.productos.length === 1 && venta.productos[0].id === 999999) && !venta.esAbono && !venta.esLiquidacion) { venta.productos.forEach((p, index) => { itemsContainer.innerHTML += `<div class="form-group" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px;"><label style="margin:0; font-weight:700; flex:1;">${p.nombre} <small style="color:var(--text-secondary); font-size:12px;">($${(Number(p.precioVenta) || 0).toFixed(2)} c/u)</small></label><div style="display:flex; align-items:center; gap:8px;"><input type="number" id="edit-prod-qty-${index}" value="${p.qty}" min="0" style="width:75px; text-align:center; padding:8px; font-size:15px; font-weight:800; border-radius:8px; border:1px solid var(--border-color); background:var(--card-bg);"><span style="font-size:12px; font-weight:700; color:var(--text-secondary);">uds</span></div></div>`; }); } else { itemsContainer.innerHTML = `<div class="form-group"><label style="font-weight:800; margin-bottom:8px; display:block;">Monto Total de la Venta ($)</label><input type="number" id="edit-sale-total-direct" value="${venta.total}" step="0.01" min="0" style="font-size:22px; font-weight:900; padding:14px; width:100%; border-radius:10px; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary);"></div>`; } $('edit-sale-modal').classList.add('active'); } function closeEditSaleModal(e) { const m = $('edit-sale-modal'); if (m) m.classList.remove('active'); } function saveEditedSale() { const saleId = parseInt($('edit-sale-id').value), venta = ventas.find(v => v.id === saleId); if (!venta) return; const inputFecha = $('edit-sale-date-hist').value; venta.fecha = inputFecha ? getLocalISO(new Date(inputFecha)) : venta.fecha; let totalNuevo = 0, costoNuevo = 0; if (venta.productos && venta.productos.length > 0 && !(venta.productos.length === 1 && venta.productos[0].id === 999999) && !venta.esAbono && !venta.esLiquidacion) { const prevSub = Number(venta.subtotal) || venta.productos.reduce((s, p) => s + ((Number(p.precioVenta) || 0) * (Number(p.qty) || 0)), 0); const prevDisc = Number(venta.descuento) || 0; const discRate = prevSub > 0 && prevDisc > 0 ? Math.min(1, prevDisc / prevSub) : 0; let newSubtotal = 0; venta.productos.forEach((p, index) => { const rawQty = parseInt($(`edit-prod-qty-${index}`)?.value, 10); const inputQty = (!isNaN(rawQty) && rawQty >= 0) ? rawQty : 0; const originalProd = productos.find(prod => prod.id === p.id); if (originalProd) { originalProd.stock += (Number(p.qty) || 0); originalProd.stock -= inputQty; } p.qty = inputQty; newSubtotal += ((Number(p.precioVenta) || 0) * p.qty); costoNuevo += ((Number(p.precioCosto) || 0) * p.qty); }); newSubtotal = Math.round(newSubtotal * 100) / 100; const newDisc = discRate > 0 ? Math.round((newSubtotal * discRate) * 100) / 100 : 0; totalNuevo = Math.max(0, Math.round((newSubtotal - newDisc) * 100) / 100); costoNuevo = Math.round(costoNuevo * 100) / 100; venta.subtotal = newSubtotal; venta.descuento = newDisc; } else { const directTotal = parseFloat($('edit-sale-total-direct')?.value); if (!isNaN(directTotal) && directTotal >= 0) { totalNuevo = Math.round(directTotal * 100) / 100; if (venta.tipoRegistro === 'diario') { const montosTemp = calcularDistribucion(totalNuevo, distribucionesDiarias); costoNuevo = montosTemp[0] || 0; } else { costoNuevo = Number(venta.costoMaterial) || 0; } if (venta.productos && venta.productos.length > 0) { venta.productos[0].precioVenta = totalNuevo; if (venta.tipoRegistro === 'diario') venta.productos[0].precioCosto = costoNuevo; } } } venta.total = totalNuevo; venta.costoMaterial = costoNuevo; if (venta.tipoRegistro === 'diario') { const montos = calcularDistribucion(venta.total, distribucionesDiarias); venta.costoMaterial = montos[0] || 0; venta.ganancia = montos[4] || 0; venta.distribucion = { costo: montos[0], servicio: montos[1], mejora: montos[2], emergencia: montos[3], ganancia: montos[4] }; venta.desgloseDistribucion = distribucionesDiarias.map((d, i) => ({ label: d.label, pct: d.pct, monto: montos[i] })); } else { venta.ganancia = Math.round((totalNuevo - costoNuevo) * 100) / 100; } if(totalNuevo === 0) ventas = ventas.filter(v => v.id !== saleId); saveToStorage(); broadcastSyncEvent({ type: totalNuevo === 0 ? 'SALE_DELETED' : 'SALE_MODIFIED', saleId, venta }); closeEditSaleModal(null); onDailyFechaChange(); renderAll(); playSynthSound('save'); showToast('Venta modificada y métricas actualizadas'); } function deleteSale(saleId) { openAppConfirm({ title: 'Eliminar venta', message: '¿Eliminar esta venta definitivamente y regresar stock al inventario?', confirmText: 'Eliminar', tone: 'danger', onConfirm: () => { const el = $(`hist-${saleId}`); if(el) el.classList.add('disintegrate-anim'); setTimeout(()=>{ const venta = ventas.find(v => v.id === saleId); if (venta && venta.productos) { venta.productos.forEach(p => { if (p.id && p.id !== 999999) { const originalProd = productos.find(prod => prod.id === p.id); if (originalProd) originalProd.stock += p.qty; } }); } ventas = ventas.filter(v => v.id !== saleId); if (editingDailySaleId === saleId) cancelarEdicionDiaria(); saveToStorage(); broadcastSyncEvent({ type: 'SALE_DELETED', saleId: saleId }); onDailyFechaChange(); renderAll(); playSynthSound('delete'); showToast('Venta eliminada y métricas actualizadas'); }, 300); } }); }
         function renderCfgKpiPrefsList() {
             const list = $('cfg-kpi-prefs-list');
             if (!list || typeof getDashKpiPrefs !== 'function') return;
@@ -24548,7 +24577,7 @@
             grid.innerHTML = `
                 <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Versión Activa</div>
-                    <div style="font-size:14px; font-weight:900; color:var(--accent-color); margin-top:4px;">V20.27.01.250</div>
+                    <div style="font-size:14px; font-weight:900; color:var(--accent-color); margin-top:4px;">V20.27.01.300</div>
                 </div>
                 <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Perfil Rendimiento</div>
@@ -24910,7 +24939,7 @@
         function onDailyFechaChange() {
             const fecha = $('daily-reg-fecha')?.value;
             if (!fecha) return;
-            const existing = ventas.find(v => v.fecha.startsWith(fecha));
+            const existing = ventas.find(v => v.tipoRegistro === 'diario' && getLocalDayKey(v.fecha) === fecha);
             const alertTag = $('daily-existing-tag');
             const alertText = $('daily-existing-text');
             
@@ -24922,7 +24951,7 @@
                         void alertTag.offsetWidth;
                         alertTag.classList.add('badge-pop');
                     }
-                    if (alertText) alertText.innerText = `Total registrado para esta fecha: $${existing.total.toFixed(2)}`;
+                    if (alertText) alertText.innerText = `Registro diario para esta fecha: $${existing.total.toFixed(2)}`;
                 }
             } else {
                 if (alertTag && !editingDailySaleId) alertTag.style.display = 'none';
@@ -24933,7 +24962,7 @@
         function editarVentaDeFechaSeleccionada() {
             const fecha = $('daily-reg-fecha')?.value;
             if (!fecha) return;
-            const existing = ventas.find(v => v.fecha.startsWith(fecha));
+            const existing = ventas.find(v => v.tipoRegistro === 'diario' && getLocalDayKey(v.fecha) === fecha);
             if (existing) {
                 cargarVentaDiariaParaEditar(existing.id);
             }
@@ -25124,27 +25153,27 @@
             
             let targetIndex = -1;
             if (editingDailySaleId) {
-                targetIndex = ventas.findIndex(v => v.id === editingDailySaleId);
+                targetIndex = ventas.findIndex(v => v.id === editingDailySaleId && v.tipoRegistro === 'diario');
             } else {
-                targetIndex = ventas.findIndex(v => v.fecha.startsWith(fecha));
+                targetIndex = ventas.findIndex(v => v.tipoRegistro === 'diario' && getLocalDayKey(v.fecha) === fecha);
             }
 
-            let totalFinal = montoIngresado;
+            let totalFinal = Math.round(montoIngresado * 100) / 100;
             let esSuma = false;
 
             let savedVentaRef = null;
             if (targetIndex > -1) {
                 const existing = ventas[targetIndex];
                 if (editingDailySaleId) {
-                    totalFinal = montoIngresado;
+                    totalFinal = Math.round(montoIngresado * 100) / 100;
                 } else {
-                    totalFinal = existing.total + montoIngresado;
+                    totalFinal = Math.round(((Number(existing.total) || 0) + montoIngresado) * 100) / 100;
                     esSuma = true;
                 }
 
                 const montos = calcularDistribucion(totalFinal, distribucionesDiarias);
                 existing.total = totalFinal;
-                existing.fecha = fecha + 'T12:00:00.000Z';
+                existing.fecha = fecha + 'T12:00:00';
                 existing.costoMaterial = montos[0];
                 existing.ganancia = montos[4];
                 existing.tipoRegistro = 'diario';
@@ -25177,7 +25206,7 @@
                 const montos = calcularDistribucion(totalFinal, distribucionesDiarias);
                 const nuevaVenta = {
                     id: Date.now(),
-                    fecha: fecha + 'T12:00:00.000Z',
+                    fecha: fecha + 'T12:00:00',
                     total: totalFinal,
                     costoMaterial: montos[0],
                     ganancia: montos[4],
@@ -25315,36 +25344,40 @@
 
             const now = new Date();
             const todayStr = getLocalISO(now).slice(0, 10);
-            let weekAgo = new Date();
-            weekAgo.setDate(now.getDate() - 7);
-            let monthAgo = new Date();
-            monthAgo.setDate(now.getDate() - 30);
+            let weekAgo = new Date(now);
+            weekAgo.setDate(now.getDate() - 6);
+            weekAgo.setHours(0, 0, 0, 0);
+            let monthAgo = new Date(now);
+            monthAgo.setDate(now.getDate() - 29);
+            monthAgo.setHours(0, 0, 0, 0);
 
             let filtered = [];
             if (currentPeriodoConsulta === 'hoy') {
-                filtered = ventas.filter(v => v.fecha.startsWith(todayStr));
+                filtered = ventas.filter(v => getLocalDayKey(v.fecha) === todayStr);
             } else if (currentPeriodoConsulta === 'semana') {
-                filtered = ventas.filter(v => new Date(v.fecha) >= weekAgo);
+                filtered = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= weekAgo; });
             } else if (currentPeriodoConsulta === 'mes') {
-                filtered = ventas.filter(v => new Date(v.fecha) >= monthAgo);
+                filtered = ventas.filter(v => { const d = parseSaleLocalDate(v.fecha); return d && d >= monthAgo; });
             } else {
                 filtered = [...ventas];
             }
 
             if (badge) badge.innerText = `${filtered.length} registro${filtered.length === 1 ? '' : 's'}`;
 
-            const totalVentas = filtered.reduce((s, v) => s + v.total, 0);
+            const totalVentas = filtered.filter(v => v.pago !== 'Fiar').reduce((s, v) => s + (Number(v.total) || 0), 0);
             const distPeriodo = calcularDistribucion(totalVentas, distribucionesDiarias);
+            const gananciaAp = distribucionesDiarias.find(d => d.key === 'ganancia') || distribucionesDiarias[distribucionesDiarias.length - 1];
+            const gananciaIdx = distribucionesDiarias.indexOf(gananciaAp);
 
             summaryContainer.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid var(--border-color); padding-bottom:12px; flex-wrap:wrap; gap:10px;">
                 <div>
-                    <small style="font-size:12px; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">Ventas Acumuladas</small>
+                    <small style="font-size:12px; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">Ventas Cobradas Acumuladas</small>
                     <div style="font-size:30px; font-weight:900; color:var(--accent-color); margin-top:2px;">$${totalVentas.toFixed(2)}</div>
                 </div>
                 <div style="text-align:right;">
-                    <small style="font-size:12px; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">Ganancia Propia (30%)</small>
-                    <div style="font-size:24px; font-weight:900; color:var(--success-color); margin-top:2px;">+$${distPeriodo[4].toFixed(2)}</div>
+                    <small style="font-size:12px; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">${gananciaAp ? `${gananciaAp.label} (${gananciaAp.pct}%)` : 'Ganancia Propia'}</small>
+                    <div style="font-size:24px; font-weight:900; color:var(--success-color); margin-top:2px;">+$${(distPeriodo[gananciaIdx] || 0).toFixed(2)}</div>
                 </div>
             </div>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
@@ -25464,15 +25497,22 @@
 
         function saveConfigDistribucion() {
             let suma = 0;
+            let hasNegative = false;
             const tempDist = distribucionesDiarias.map(dist => {
                 const labelEl = $(`cfg-daily-label-${dist.id}`);
                 const pctEl = $(`cfg-daily-pct-${dist.id}`);
                 const label = labelEl ? labelEl.value.trim() : dist.label;
                 const pct = pctEl ? parseFloat(pctEl.value) || 0 : dist.pct;
+                if (pct < 0) hasNegative = true;
                 suma += pct;
                 return { ...dist, label: label || dist.label, pct };
             });
             suma = Math.round(suma * 10) / 10;
+            if (hasNegative) {
+                triggerError('configuracion');
+                showToast('No se permiten porcentajes negativos');
+                return;
+            }
             if (suma !== 100) {
                 triggerError('configuracion');
                 showToast(`La suma debe ser exactamente 100% (actualmente es ${suma}%)`);
@@ -25490,7 +25530,10 @@
             playSynthSound('save');
             showToast('¡Distribución financiera guardada con éxito (100%)!');
         }
-        function renderConfigInputsJuguetes() { const container = $('distribucion-jug-inputs'); container.innerHTML = ''; distribucionesJuguetes.forEach(dist => { container.innerHTML += `<div style="display:flex; gap:15px; margin-bottom:12px; align-items:center;"><div style="flex: 2;"><input type="text" id="cfg-jug-label-${dist.id}" value="${dist.label}" placeholder="Nombre" style="background:var(--input-bg); border:none; padding:16px; border-radius:var(--radius-sm); width:100%; font-weight:700;"></div><div style="flex: 1;"><input type="number" id="cfg-jug-pct-${dist.id}" value="${dist.pct}" placeholder="%" style="background:var(--input-bg); border:none; padding:16px; border-radius:var(--radius-sm); width:100%; font-weight:700;"></div><button class="btn btn-secondary" style="padding:16px; color:var(--danger-color);" onclick="borrarDistribucionJuguetes(${dist.id})"><i data-lucide="trash" size="18"></i></button></div>`; }); renderIcons(); } function agregarDistribucionJuguetes() { distribucionesJuguetes.push({id: Date.now(), label: "Nueva División", pct: 0}); renderConfigInputsJuguetes(); playSynthSound('click_tab'); } function borrarDistribucionJuguetes(id) { openAppConfirm({ title: 'Eliminar división', message: '¿Eliminar esta división de Juguetes?', confirmText: 'Eliminar', tone: 'danger', onConfirm: () => { distribucionesJuguetes = distribucionesJuguetes.filter(d => d.id !== id); renderConfigInputsJuguetes(); playSynthSound('delete'); } }); } function saveConfigDistribucionJuguetes() { let suma = 0; const tempDist = distribucionesJuguetes.map(dist => { const label = $(`cfg-jug-label-${dist.id}`).value, pct = parseFloat($(`cfg-jug-pct-${dist.id}`).value) || 0; suma += pct; return { id: dist.id, label, pct }; }); if(suma !== 100) { triggerError('configuracion'); showToast(`Suma Juguetes debe ser 100% (${suma}%)`); return; } distribucionesJuguetes = tempDist; localStorage.setItem('pos_distrib_jug', JSON.stringify(distribucionesJuguetes)); updateGastosDropdown(); updateAjustesDropdown(); saveToStorage(); broadcastSyncEvent({ type: 'FINANCE_SETTINGS_SYNC', distribucionesDiarias, distribucionesJuguetes, ajustesSaldo, gastos }); renderFinanzas(); playSynthSound('save'); showToast('¡Divisiones guardadas!'); }
+        function renderConfigInputsJuguetes() { /* Unificado dentro de la distribución 100% principal */ }
+        function agregarDistribucionJuguetes() {}
+        function borrarDistribucionJuguetes() {}
+        function saveConfigDistribucionJuguetes() {}
         function registrarGasto() {
             const t = $('gasto-tipo').value;
             const d = $('gasto-desc').value;
@@ -25683,96 +25726,121 @@
             const añoSeleccionado = parseInt(yyyy, 10); 
             const mesIndex = parseInt(mm, 10) - 1; 
             const ventasMesActualList = ventas.filter(v => getLocalMonthKey(v?.fecha) === mesSeleccionado);
-            const ventasMesActual = cleanZero(ventasMesActualList.reduce((suma, v) => suma + (Number(v.total) || 0), 0));
+            const ventasMesCobradasList = ventasMesActualList.filter(v => v.pago !== 'Fiar');
+            const ventasMesActual = cleanZero(ventasMesCobradasList.reduce((suma, v) => suma + (Number(v.total) || 0), 0));
 
             const prevDate = new Date(añoSeleccionado, mesIndex - 1, 1);
             const prevMonthStr = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
-            const ventasMesPrevio = cleanZero(ventas.filter(v => getLocalMonthKey(v?.fecha) === prevMonthStr).reduce((suma, v) => suma + (Number(v.total) || 0), 0));
+            const ventasMesPrevio = cleanZero(ventas.filter(v => getLocalMonthKey(v?.fecha) === prevMonthStr && v.pago !== 'Fiar').reduce((suma, v) => suma + (Number(v.total) || 0), 0));
 
             const mesAjustes = getAjustesForMonth(mesSeleccionado);
+            const costoApartado = distribuciones.find(d => d.key === 'costo') || distribuciones[0];
+            const gananciaApartado = distribuciones.find(d => d.key === 'ganancia') || distribuciones[distribuciones.length - 1];
 
-            desgloseFondosActual = { costo: [], gastos: [], costoJug: [], gastosJug: [] }; 
-            distribuciones.forEach(d => desgloseFondosActual['dist_' + d.id] = []); 
-            distribucionesJuguetes.forEach(d => desgloseFondosActual['distJug_' + d.id] = []); 
-            
-            $('excel-daily-header').innerHTML = `<tr><th>Fecha</th><th>Ventas del Día</th><th>Gto. Día</th>${distribuciones.map(d => `<th style="color:var(--text-secondary);">${d.label} <br><span style="font-size:10px; opacity:0.7;">(${d.pct}%)</span></th>`).join('')}<th style="color:var(--warning-color);">Util. Juguetes</th></tr>`; 
-            const tbody = $('excel-daily-body'); 
-            tbody.innerHTML = ''; 
-            const dailyData = {}; 
-            const daysInMonth = new Date(añoSeleccionado, mesIndex + 1, 0).getDate(); 
+            // Helpers para mapear gastos y ajustes heredados de Juguetes/otros hacia los 5 apartados unificados
+            const resolveUnifiedBucketKey = (tipo) => {
+                const t = String(tipo || '');
+                if (t === 'Diario') return 'diario';
+                if (t === 'Material' || t === 'Juguetes' || t === 'distJug_2') return 'costo_ap';
+                if (t === 'distJug_1') return 'ganancia_ap';
+                if (t.startsWith('dist_')) {
+                    const id = parseInt(t.split('_')[1], 10);
+                    if (distribuciones.some(d => d.id === id)) return `dist_${id}`;
+                }
+                return 'costo_ap';
+            };
+
+            desgloseFondosActual = { costo: [], gastos: [] };
+            distribuciones.forEach(d => desgloseFondosActual['dist_' + d.id] = []);
+
+            $('excel-daily-header').innerHTML = `<tr><th>Fecha</th><th>Cobrado</th><th>Gto. Día</th><th>Neto (100%)</th>${distribuciones.map(d => `<th style="color:var(--text-secondary);">${d.label} <br><span style="font-size:10px; opacity:0.7;">(${d.pct}%)</span></th>`).join('')}</tr>`;
+            const tbody = $('excel-daily-body');
+            tbody.innerHTML = '';
+            const dailyData = {};
+            const daysInMonth = new Date(añoSeleccionado, mesIndex + 1, 0).getDate();
             for (let i = 1; i <= daysInMonth; i++) {
                 dailyData[`${mesSeleccionado}-${String(i).padStart(2, '0')}`] = {
-                    ventaNormal: 0, costoNormal: 0, ventaJuguetes: 0, costoJuguetes: 0, gastoDiario: 0,
+                    ventaNormal: 0, costoNormal: 0, ventaJuguetes: 0, costoJuguetes: 0, ventaCobrada: 0, gastoDiario: 0,
                     tickets: 0, efectivo: 0, digital: 0, fiar: 0, utilidad: 0
                 };
             }
-            
-            ventasMesActualList.forEach(v => { 
-                const dStr = getLocalDayKey(v.fecha); 
+
+            ventasMesActualList.forEach(v => {
+                const dStr = getLocalDayKey(v.fecha);
                 const totalVenta = Number(v.total) || 0;
                 const utilVenta = Number(v.ganancia) || 0;
-                let vN = 0, cN = 0, vJ = 0, cJ = 0; 
+                let vN = 0, cN = 0, vJ = 0, cJ = 0;
                 if (v.tipoRegistro === 'diario' || !Array.isArray(v.productos) || v.productos.length === 0) {
                     vN = totalVenta;
                 } else {
                     let rawN = 0, rawJ = 0;
-                    v.productos.forEach(p => { 
+                    v.productos.forEach(p => {
                         const pv = Number(p.precioVenta) || 0;
                         const pc = Number(p.precioCosto) || 0;
                         const qty = Number(p.qty) || 0;
-                        if(p.categoria === 'Juguetes') { 
-                            rawJ += pv * qty; 
-                            cJ += pc * qty; 
-                        } else { 
-                            rawN += pv * qty; 
-                            cN += pc * qty; 
-                        } 
+                        if (p.categoria === 'Juguetes') {
+                            rawJ += pv * qty;
+                            cJ += pc * qty;
+                        } else {
+                            rawN += pv * qty;
+                            cN += pc * qty;
+                        }
                     });
+                    const rawSum = rawN + rawJ;
                     if (rawJ === 0) {
                         vN = totalVenta;
                     } else if (rawN === 0) {
                         vJ = totalVenta;
+                    } else if (rawSum > 0) {
+                        // Prorrateo exacto de descuentos en tickets mixtos
+                        vN = Math.round((totalVenta * (rawN / rawSum)) * 100) / 100;
+                        vJ = Math.round((totalVenta - vN) * 100) / 100;
                     } else {
-                        const diff = totalVenta - (rawN + rawJ);
-                        vN = Math.max(0, rawN + diff);
-                        vJ = totalVenta - vN;
+                        vN = totalVenta;
                     }
                 }
-                if (dailyData[dStr]) { 
-                    dailyData[dStr].ventaNormal += vN; 
-                    dailyData[dStr].costoNormal += cN; 
-                    dailyData[dStr].ventaJuguetes += vJ; 
-                    dailyData[dStr].costoJuguetes += cJ; 
+                if (dailyData[dStr]) {
+                    dailyData[dStr].ventaNormal += vN;
+                    dailyData[dStr].costoNormal += cN;
+                    dailyData[dStr].ventaJuguetes += vJ;
+                    dailyData[dStr].costoJuguetes += cJ;
                     dailyData[dStr].tickets += 1;
-                    dailyData[dStr].utilidad += utilVenta;
-                    if (v.pago === 'Tarjeta' || v.pago === 'Transferencia') dailyData[dStr].digital += totalVenta;
-                    else if (v.pago === 'Fiar') dailyData[dStr].fiar += totalVenta;
-                    else dailyData[dStr].efectivo += totalVenta;
-                } 
-            }); 
-            
+                    if (v.pago === 'Fiar') {
+                        dailyData[dStr].fiar += totalVenta;
+                    } else {
+                        dailyData[dStr].ventaCobrada += totalVenta;
+                        dailyData[dStr].utilidad += utilVenta;
+                        if (v.pago === 'Tarjeta' || v.pago === 'Transferencia') dailyData[dStr].digital += totalVenta;
+                        else dailyData[dStr].efectivo += totalVenta;
+                    }
+                }
+            });
+
             const gastosMesSeleccionado = gastos.filter(g => getLocalMonthKey(g?.fecha) === mesSeleccionado);
             let gDiarioTotal = 0;
-            gastosMesSeleccionado.forEach(g => { 
-                const dStr = getLocalDayKey(g.fecha); 
+            gastosMesSeleccionado.forEach(g => {
+                if (g.tipo === 'Ajuste') return;
+                const dStr = getLocalDayKey(g.fecha);
                 if (g.tipo === 'Diario') {
                     const montoDia = Number(g.monto) || 0;
                     gDiarioTotal += montoDia;
-                    if (dailyData[dStr]) dailyData[dStr].gastoDiario += montoDia; 
-                } 
-            }); 
-            
-            let totalV_normal = 0, totalV_juguetes = 0, totalC_juguetes = 0; 
+                    if (dailyData[dStr]) dailyData[dStr].gastoDiario += montoDia;
+                }
+            });
+
+            let totalV_normal = 0, totalV_juguetes = 0;
             const dailyKeysDesc = Object.keys(dailyData).sort().reverse();
-            tbody.innerHTML = dailyKeysDesc.map(k => { 
-                const d = dailyData[k]; 
-                const montosDia = calcularDistribucion(d.ventaNormal, distribuciones);
-                const gananciaRealJuguetes = d.ventaJuguetes - d.costoJuguetes; 
-                totalV_normal += d.ventaNormal; 
-                totalV_juguetes += d.ventaJuguetes; 
-                totalC_juguetes += d.costoJuguetes; 
-                return `<tr><td style="font-weight:800;">${k}</td> <td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(d.ventaNormal).toFixed(2)}</td> <td style="font-weight:700; color:${d.gastoDiario > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}">${fmtExpenseCell(d.gastoDiario)}</td> ${distribuciones.map((dist, idx) => `<td style="font-weight:700; color:${d.ventaNormal > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cleanZero(montosDia[idx]).toFixed(2)}</td>`).join('')} <td style="font-weight:900; color:${gananciaRealJuguetes > 0 ? 'var(--warning-color)' : 'var(--text-secondary)'}">${fmtMoneySigned(gananciaRealJuguetes)}</td></tr>`; 
-            }).join(''); 
+            tbody.innerHTML = dailyKeysDesc.map(k => {
+                const d = dailyData[k];
+                const cobradoDia = cleanZero(d.ventaCobrada);
+                const netoDia = cleanZero(cobradoDia - d.gastoDiario);
+                const montosDia = netoDia >= 0
+                    ? calcularDistribucion(netoDia, distribuciones)
+                    : calcularDistribucion(Math.abs(netoDia), distribuciones).map(x => -x);
+                totalV_normal += d.ventaNormal;
+                totalV_juguetes += d.ventaJuguetes;
+                return `<tr><td style="font-weight:800;">${k}</td> <td style="font-weight:700; color:${cobradoDia > 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">$${cobradoDia.toFixed(2)}</td> <td style="font-weight:700; color:${d.gastoDiario > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}">${fmtExpenseCell(d.gastoDiario)}</td> <td style="font-weight:800; color:${netoDia >= 0 ? 'var(--accent-color)' : 'var(--danger-color)'}">${fmtMoneySigned(netoDia)}</td> ${distribuciones.map((dist, idx) => `<td style="font-weight:700; color:${netoDia !== 0 ? 'var(--text-primary)' : 'var(--text-secondary)'}">${fmtMoneySigned(montosDia[idx])}</td>`).join('')}</tr>`;
+            }).join('');
             totalV_normal = cleanZero(totalV_normal);
             totalV_juguetes = cleanZero(totalV_juguetes);
 
@@ -25787,184 +25855,160 @@
                     gDiarioTotal
                 });
             }
-            
-            let theadHtmlDefinitivo = ``; 
-            distribuciones.forEach(d => { 
-                theadHtmlDefinitivo += `<th style="color:var(--accent-color);">${d.label} (${d.pct}%)</th>`; 
-            }); 
-            theadHtmlDefinitivo += `<th style="color:var(--danger-color);">Gastos Totales</th><th style="color:var(--success-color);">Saldo Definitivo</th>`; 
-            $('tabla-definitiva-head').innerHTML = `<tr style="background: rgba(22, 119, 242, 0.06);">${theadHtmlDefinitivo}</tr>`; 
-            
-            let theadHtmlJug = `<th style="color:var(--warning-color);">Costos (Resurtido)</th>`; 
-            distribucionesJuguetes.forEach(d => { 
-                theadHtmlJug += `<th style="color:var(--warning-color);">${d.label}</th>`; 
-            }); 
-            theadHtmlJug += `<th style="color:var(--danger-color);">Gastos Juguetes</th><th style="color:var(--success-color);">Saldo Juguetes</th>`; 
-            $('tabla-definitiva-jug-head').innerHTML = `<tr style="background: rgba(255, 149, 0, 0.05);">${theadHtmlJug}</tr>`; 
-            
-            let gMat = 0, gJugMisc = 0, gDist = {}, gDistJug = {}; 
-            distribuciones.forEach(d => gDist[d.id] = 0); 
-            distribucionesJuguetes.forEach(d => gDistJug[d.id] = 0); 
-            
-            gastosMesSeleccionado.forEach(g => { 
+
+            let theadHtmlDefinitivo = ``;
+            distribuciones.forEach(d => {
+                theadHtmlDefinitivo += `<th style="color:var(--accent-color);">${d.label} (${d.pct}%)</th>`;
+            });
+            theadHtmlDefinitivo += `<th style="color:var(--danger-color);">Otros Gastos</th><th style="color:var(--success-color);">Saldo Definitivo</th>`;
+            if ($('tabla-definitiva-head')) $('tabla-definitiva-head').innerHTML = `<tr style="background: rgba(22, 119, 242, 0.06);">${theadHtmlDefinitivo}</tr>`;
+
+            // Gastos por apartado (excluyendo Diario, que ya se rebajó del neto antes de repartir el 100%)
+            let gOtrosPorDist = {};
+            distribuciones.forEach(d => gOtrosPorDist[d.id] = 0);
+            let gOtrosTotal = 0;
+
+            gastosMesSeleccionado.forEach(g => {
+                if (g.tipo === 'Ajuste') return;
                 const montoG = Number(g.monto) || 0;
-                const tipoG = String(g.tipo || '');
-                if(tipoG === 'Material') gMat += montoG; 
-                else if(tipoG === 'Juguetes') gJugMisc += montoG; 
-                else if(tipoG.startsWith('dist_')) { 
-                    const dId = parseInt(tipoG.split('_')[1], 10); 
-                    if(gDist[dId] !== undefined) gDist[dId] += montoG; 
-                } else if(tipoG.startsWith('distJug_')) { 
-                    const dId = parseInt(tipoG.split('_')[1], 10); 
-                    if(gDistJug[dId] !== undefined) gDistJug[dId] += montoG; 
-                } 
-            }); 
-            
-            const montosMes = calcularDistribucion(totalV_normal, distribuciones);
-            const gDiarioProrated = cleanZero(gDiarioTotal) !== 0
-                ? (gDiarioTotal >= 0
-                    ? calcularDistribucion(gDiarioTotal, distribuciones)
-                    : calcularDistribucion(Math.abs(gDiarioTotal), distribuciones).map(x => -x))
-                : distribuciones.map(() => 0);
-            const gAjusteNormalProrated = cleanZero(mesAjustes.gastos) !== 0
-                ? (mesAjustes.gastos >= 0
-                    ? calcularDistribucion(mesAjustes.gastos, distribuciones)
-                    : calcularDistribucion(Math.abs(mesAjustes.gastos), distribuciones).map(x => -x))
+                const target = resolveUnifiedBucketKey(g.tipo);
+                if (target === 'diario') return;
+                let destId = costoApartado.id;
+                if (target === 'ganancia_ap') destId = gananciaApartado.id;
+                else if (target.startsWith('dist_')) destId = parseInt(target.split('_')[1], 10);
+                if (gOtrosPorDist[destId] === undefined) destId = costoApartado.id;
+                gOtrosPorDist[destId] += montoG;
+                gOtrosTotal += montoG;
+            });
+
+            // 100% DEL NETO = Ventas Cobradas (incluye Juguetes, sin Fiar) - Gastos del Día
+            const netoParaRepartir = cleanZero(ventasMesActual - gDiarioTotal);
+            const montosNetoMes = netoParaRepartir >= 0
+                ? calcularDistribucion(netoParaRepartir, distribuciones)
+                : calcularDistribucion(Math.abs(netoParaRepartir), distribuciones).map(x => -x);
+
+            // Ajustes heredados de Juguetes sumados de forma transparente para no perder saldos previos
+            const adjGastosTotales = cleanZero((mesAjustes.gastos || 0) + (mesAjustes.gastosJug || 0));
+            const gAjusteProrated = adjGastosTotales !== 0
+                ? (adjGastosTotales >= 0
+                    ? calcularDistribucion(adjGastosTotales, distribuciones)
+                    : calcularDistribucion(Math.abs(adjGastosTotales), distribuciones).map(x => -x))
                 : distribuciones.map(() => 0);
 
-            const costoApartado = distribuciones.find(d => d.key === 'costo') || distribuciones[0];
-            let htmlRowDefinitivo = ``; 
-            let totalSumaPositiva = 0; 
+            let htmlRowDefinitivo = ``;
+            let totalSumaDefinitiva = 0;
             const apartadoSummaries = [];
-            
-            distribuciones.forEach((d, index) => { 
-                let currentCatTotal = montosMes[index] || 0; 
-                const adjApartado = (mesAjustes['dist_' + d.id] || 0) + (d.id === costoApartado.id ? (mesAjustes.costo || 0) : 0);
-                if (currentCatTotal > 0) desgloseFondosActual['dist_' + d.id].push({ desc: `Ingresos por % ${d.label}`, monto: currentCatTotal }); 
-                if (cleanZero(adjApartado) !== 0) desgloseFondosActual['dist_' + d.id].push({ desc: 'Ajuste de Capital', monto: adjApartado }); 
-                gastosMesSeleccionado.filter(g => g.tipo === ('dist_' + d.id) || (d.id === costoApartado.id && g.tipo === 'Material')).forEach(g => desgloseFondosActual['dist_' + d.id].push({ desc: `Egreso: ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
-                if (cleanZero(gDiarioProrated[index]) !== 0) desgloseFondosActual['dist_' + d.id].push({ desc: `Gasto del Día prorrateado (${d.pct}%)`, monto: -gDiarioProrated[index] });
-                if (cleanZero(gAjusteNormalProrated[index]) !== 0) desgloseFondosActual['dist_' + d.id].push({ desc: `Ajuste Manual Egresos (${d.pct}%)`, monto: -gAjusteNormalProrated[index] });
-                const catGastos = gDist[d.id] + (d.id === costoApartado.id ? gMat : 0) + (gDiarioProrated[index] || 0) + (gAjusteNormalProrated[index] || 0);
-                const calcFinalDist = cleanZero(currentCatTotal + adjApartado - catGastos); 
-                totalSumaPositiva += currentCatTotal + adjApartado; 
-                apartadoSummaries.push({ id: d.id, key: d.key || '', label: d.label, pct: d.pct, bruto: cleanZero(currentCatTotal), gastos: cleanZero(catGastos), neto: calcFinalDist, color: resolveApartadoColorHex(d, index) });
+
+            distribuciones.forEach((d, index) => {
+                const baseNeto = montosNetoMes[index] || 0;
+                const legacyJugAdj = (d.id === costoApartado.id ? (mesAjustes.costoJug || 0) : 0)
+                    + (d.id === gananciaApartado.id ? (mesAjustes.distJug_1 || 0) : 0)
+                    + (d.id === costoApartado.id ? (mesAjustes.distJug_2 || 0) : 0);
+                const adjApartado = cleanZero((mesAjustes['dist_' + d.id] || 0) + (d.id === costoApartado.id ? (mesAjustes.costo || 0) : 0) + legacyJugAdj);
+
+                if (cleanZero(baseNeto) !== 0) {
+                    desgloseFondosActual['dist_' + d.id].push({
+                        desc: `${d.pct}% del neto cobrado (${fmtMoneySigned(ventasMesActual)}${gDiarioTotal !== 0 ? ` − Gto. Día ${fmtMoneySigned(gDiarioTotal)}` : ''})`,
+                        monto: baseNeto
+                    });
+                }
+                if (adjApartado !== 0) desgloseFondosActual['dist_' + d.id].push({ desc: 'Ajuste de Capital', monto: adjApartado });
+
+                gastosMesSeleccionado.forEach(g => {
+                    if (g.tipo === 'Ajuste' || g.tipo === 'Diario') return;
+                    const target = resolveUnifiedBucketKey(g.tipo);
+                    let destId = costoApartado.id;
+                    if (target === 'ganancia_ap') destId = gananciaApartado.id;
+                    else if (target.startsWith('dist_')) destId = parseInt(target.split('_')[1], 10);
+                    if (gOtrosPorDist[destId] === undefined) destId = costoApartado.id;
+                    if (destId === d.id) {
+                        desgloseFondosActual['dist_' + d.id].push({ desc: `Egreso (${g.tipo}): ${g.descripcion}`, monto: -(Number(g.monto) || 0) });
+                    }
+                });
+
+                if (cleanZero(gAjusteProrated[index]) !== 0) desgloseFondosActual['dist_' + d.id].push({ desc: `Ajuste Manual Egresos (${d.pct}%)`, monto: -gAjusteProrated[index] });
+
+                const catGastos = cleanZero((gOtrosPorDist[d.id] || 0) + (gAjusteProrated[index] || 0));
+                const calcFinalDist = cleanZero(baseNeto + adjApartado - catGastos);
+                totalSumaDefinitiva += calcFinalDist;
+
+                apartadoSummaries.push({ id: d.id, key: d.key || '', label: d.label, pct: d.pct, bruto: cleanZero(baseNeto), gastos: catGastos, neto: calcFinalDist, color: resolveApartadoColorHex(d, index) });
                 const safeTitle = String(d.label || '').replace(/'/g, "\\'");
-                htmlRowDefinitivo += `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px;">${fmtMoneySigned(calcFinalDist)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--accent-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('dist_${d.id}', '${safeTitle}')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
-            }); 
-            
-            gastosMesSeleccionado.filter(g => g.tipo === 'Material' || g.tipo === 'Diario' || String(g.tipo || '').startsWith('dist_')).forEach(g => desgloseFondosActual.gastos.push({ desc: `(${String(g.tipo).replace('dist_','Div ')}) ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
-            if (cleanZero(mesAjustes.gastos) !== 0) desgloseFondosActual.gastos.push({ desc: 'Ajuste Manual Egresos', monto: -(Number(mesAjustes.gastos) || 0) }); 
-            let egrTotalDin = cleanZero(gMat + Object.values(gDist).reduce((a,b)=>a+b, 0) + gDiarioTotal + (mesAjustes.gastos || 0)); 
-            const saldoDefinitivoNormal = cleanZero(totalSumaPositiva - egrTotalDin);
-            htmlRowDefinitivo += `<td style="font-weight:800; font-size:16px; color:${egrTotalDin > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; vertical-align: top; padding-bottom: 20px;">${fmtExpenseCell(egrTotalDin)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--accent-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('gastos', 'Gastos Totales')"><i data-lucide="search" size="12"></i> Ver detalles</button></td> <td style="font-weight:900; font-size:20px; color:${saldoDefinitivoNormal>=0?'var(--success-color)':'var(--danger-color)'}; vertical-align: middle;">${fmtMoneySigned(saldoDefinitivoNormal)}</td>`; 
-            $('conteo-final-row').innerHTML = htmlRowDefinitivo; 
-            
-            const adjCostoJug = cleanZero(mesAjustes.costoJug || 0);
-            const recoveredCostoJug = totalV_juguetes >= totalC_juguetes ? totalC_juguetes : Math.max(0, totalV_juguetes);
-            if (recoveredCostoJug > 0) desgloseFondosActual.costoJug.push({desc: 'Recuperación Inversión (Costo)', monto: recoveredCostoJug}); 
-            if (adjCostoJug !== 0) desgloseFondosActual.costoJug.push({desc: 'Ajuste de Capital Juguetes', monto: adjCostoJug}); 
-            const totalCostoJugFinal = cleanZero(recoveredCostoJug + adjCostoJug);
-            let htmlRowJug = `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px; color:var(--warning-color);">${fmtMoneySigned(totalCostoJugFinal)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--warning-color); border:1px solid rgba(255,149,0,0.3); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('costoJug', 'Costos Juguetes')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
-            let totalSumaPositivaJug = totalCostoJugFinal; 
-            const gananciaBrutaJuguetes = Math.max(0, totalV_juguetes - recoveredCostoJug);
-            const montosJugMes = calcularDistribucion(gananciaBrutaJuguetes, distribucionesJuguetes);
-            const gJugSharedTotal = cleanZero(gJugMisc + (mesAjustes.gastosJug || 0));
-            const gJugSharedProrated = gJugSharedTotal !== 0
-                ? (gJugSharedTotal >= 0
-                    ? calcularDistribucion(gJugSharedTotal, distribucionesJuguetes)
-                    : calcularDistribucion(Math.abs(gJugSharedTotal), distribucionesJuguetes).map(x => -x))
-                : distribucionesJuguetes.map(() => 0);
-            const jugSummaries = [];
-            distribucionesJuguetes.forEach((d, index) => { 
-                let currentCatTotalJug = montosJugMes[index] || 0; 
-                const adjJug = cleanZero(mesAjustes['distJug_' + d.id] || 0);
-                if (currentCatTotalJug > 0) desgloseFondosActual['distJug_' + d.id].push({ desc: `Ingresos por % ${d.label}`, monto: currentCatTotalJug }); 
-                if (adjJug !== 0) desgloseFondosActual['distJug_' + d.id].push({ desc: 'Ajuste de Capital', monto: adjJug }); 
-                gastosMesSeleccionado.filter(g => g.tipo === ('distJug_' + d.id)).forEach(g => desgloseFondosActual['distJug_' + d.id].push({ desc: `Egreso: ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
-                if (cleanZero(gJugSharedProrated[index]) !== 0) desgloseFondosActual['distJug_' + d.id].push({ desc: `Gastos Juguetes prorrateados (${d.pct}%)`, monto: -gJugSharedProrated[index] });
-                const catGastosJug = gDistJug[d.id] + (gJugSharedProrated[index] || 0);
-                const calcFinalDistJug = cleanZero(currentCatTotalJug + adjJug - catGastosJug); 
-                totalSumaPositivaJug += currentCatTotalJug + adjJug; 
-                jugSummaries.push({ id: d.id, label: d.label, pct: d.pct, bruto: cleanZero(currentCatTotalJug), gastos: cleanZero(catGastosJug), neto: calcFinalDistJug });
-                const safeJugTitle = String(d.label || '').replace(/'/g, "\\'");
-                htmlRowJug += `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px; color:var(--warning-color);">${fmtMoneySigned(calcFinalDistJug)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--warning-color); border:1px solid rgba(255,149,0,0.3); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('distJug_${d.id}', '${safeJugTitle}')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`; 
-            }); 
-            
-            gastosMesSeleccionado.filter(g => g.tipo === 'Juguetes' || String(g.tipo || '').startsWith('distJug_')).forEach(g => desgloseFondosActual.gastosJug.push({ desc: `(${String(g.tipo).replace('distJug_','Div Jug ')}) ${g.descripcion}`, monto: -(Number(g.monto) || 0) })); 
-            if (cleanZero(mesAjustes.gastosJug) !== 0) desgloseFondosActual.gastosJug.push({ desc: 'Ajuste Manual Egresos', monto: -(Number(mesAjustes.gastosJug) || 0) }); 
-            let egrTotalDinJug = cleanZero(gJugMisc + Object.values(gDistJug).reduce((a,b)=>a+b, 0) + (mesAjustes.gastosJug || 0)); 
-            const saldoDefinitivoJug = cleanZero(totalSumaPositivaJug - egrTotalDinJug);
-            htmlRowJug += `<td style="font-weight:800; font-size:16px; color:${egrTotalDinJug > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; vertical-align: top; padding-bottom: 20px;">${fmtExpenseCell(egrTotalDinJug)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--danger-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('gastosJug', 'Gastos Juguetes')"><i data-lucide="search" size="12"></i> Ver detalles</button></td> <td style="font-weight:900; font-size:20px; color:${saldoDefinitivoJug>=0?'var(--success-color)':'var(--danger-color)'}; vertical-align: middle;">${fmtMoneySigned(saldoDefinitivoJug)}</td>`; 
-            $('conteo-final-jug-row').innerHTML = htmlRowJug; 
+                htmlRowDefinitivo += `<td style="font-weight:800; font-size:16px; vertical-align: top; padding-bottom: 20px;">${fmtMoneySigned(calcFinalDist)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--accent-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('dist_${d.id}', '${safeTitle}')"><i data-lucide="search" size="12"></i> Ver detalles</button></td>`;
+            });
 
-            const saldoDefinitivoGlobal = cleanZero(saldoDefinitivoNormal + saldoDefinitivoJug);
-            const totalAjustesNormal = cleanZero((mesAjustes.costo || 0) + distribuciones.reduce((s, d) => s + (mesAjustes['dist_' + d.id] || 0), 0) - (mesAjustes.gastos || 0));
-            const totalAjustesJug = cleanZero((mesAjustes.costoJug || 0) + distribucionesJuguetes.reduce((s, d) => s + (mesAjustes['distJug_' + d.id] || 0), 0) - (mesAjustes.gastosJug || 0));
-            const totalAjustesGlobal = cleanZero(totalAjustesNormal + totalAjustesJug);
-            const totalGastosSinAjustes = cleanZero(gMat + Object.values(gDist).reduce((a,b)=>a+b,0) + gDiarioTotal + gJugMisc + Object.values(gDistJug).reduce((a,b)=>a+b,0));
+            gastosMesSeleccionado.filter(g => g.tipo !== 'Ajuste').forEach(g => desgloseFondosActual.gastos.push({ desc: `(${g.tipo}) ${g.descripcion}`, monto: -(Number(g.monto) || 0) }));
+            if (cleanZero(adjGastosTotales) !== 0) desgloseFondosActual.gastos.push({ desc: 'Ajuste Manual Egresos', monto: -adjGastosTotales });
 
-            const capitalBox = apartadoSummaries.find(a => a.key === 'costo') || apartadoSummaries[0];
-            const utilidadBox = apartadoSummaries.find(a => a.key === 'ganancia') || apartadoSummaries[apartadoSummaries.length - 1];
-            const capitalRecuperadoTotal = cleanZero((capitalBox ? capitalBox.neto : 0) + totalCostoJugFinal);
-            const jugGananciaPropiaBoxes = jugSummaries.filter(j => /ganancia|propia|utilidad/i.test(j.label || ''));
-            const utilidadJugNet = cleanZero(
-                jugGananciaPropiaBoxes.length > 0
-                    ? jugGananciaPropiaBoxes.reduce((s, j) => s + j.neto, 0)
-                    : jugSummaries.reduce((s, j) => s + j.neto, 0)
+            const totalGastosSinAjustes = cleanZero(gDiarioTotal + gOtrosTotal);
+            const totalGastosHero = cleanZero(totalGastosSinAjustes + adjGastosTotales);
+            const saldoDefinitivoGlobal = cleanZero(totalSumaDefinitiva);
+            const totalAjustesGlobal = cleanZero(
+                (mesAjustes.costo || 0) + (mesAjustes.costoJug || 0)
+                + distribuciones.reduce((s, d) => s + (mesAjustes['dist_' + d.id] || 0), 0)
+                + (mesAjustes.distJug_1 || 0) + (mesAjustes.distJug_2 || 0)
+                - adjGastosTotales
             );
-            const utilidadCopiasNet = cleanZero(utilidadBox ? utilidadBox.neto : 0);
-            const utilidadNetaTotal = cleanZero(utilidadCopiasNet + utilidadJugNet);
-            const totalGastosHero = cleanZero(egrTotalDin + egrTotalDinJug);
 
-            if ($('monto-ventas-netas-mes')) { 
+            htmlRowDefinitivo += `<td style="font-weight:800; font-size:16px; color:${gOtrosTotal > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; vertical-align: top; padding-bottom: 20px;">${fmtExpenseCell(gOtrosTotal)} <br><button style="font-size:11px; padding:8px 12px; margin-top:10px; border-radius:8px; background:var(--input-bg); color:var(--accent-color); border:1px solid var(--border-color); cursor:pointer; font-weight:800;" onclick="openDetalleFondos('gastos', 'Todos los Gastos')"><i data-lucide="search" size="12"></i> Ver detalles</button></td> <td style="font-weight:900; font-size:20px; color:${saldoDefinitivoGlobal >= 0 ? 'var(--success-color)' : 'var(--danger-color)'}; vertical-align: middle;">${fmtMoneySigned(saldoDefinitivoGlobal)}</td>`;
+            if ($('conteo-final-row')) $('conteo-final-row').innerHTML = htmlRowDefinitivo;
+
+            const capitalBox = apartadoSummaries.find(a => a.id === costoApartado.id) || apartadoSummaries[0];
+            const utilidadBox = apartadoSummaries.find(a => a.id === gananciaApartado.id) || apartadoSummaries[apartadoSummaries.length - 1];
+            const capitalRecuperadoTotal = cleanZero(capitalBox ? capitalBox.neto : 0);
+            const utilidadNetaTotal = cleanZero(utilidadBox ? utilidadBox.neto : 0);
+
+            let efecMes = 0, tarjMes = 0, transfMes = 0, fiarMes = 0;
+            ventasMesActualList.forEach(v => {
+                const tot = Number(v.total) || 0;
+                if (v.pago === 'Tarjeta') tarjMes += tot;
+                else if (v.pago === 'Transferencia') transfMes += tot;
+                else if (v.pago === 'Fiar') fiarMes += tot;
+                else efecMes += tot;
+            });
+            pedidos.forEach(p => {
+                if (p.estado !== 'Entregado' && getLocalMonthKey(p?.fecha) === mesSeleccionado) {
+                    const pend = Math.max(0, (Number(p.total) || 0) - (Number(p.abonos ?? p.abono) || 0));
+                    fiarMes += pend;
+                }
+            });
+            const digitalMes = cleanZero(tarjMes + transfMes);
+            const cajaEfectivoMes = cleanZero(efecMes - totalGastosSinAjustes);
+
+            if ($('monto-ventas-netas-mes')) {
                 $('monto-ventas-netas-mes').innerText = fmtMoneySigned(saldoDefinitivoGlobal);
                 $('monto-ventas-netas-mes').style.color = saldoDefinitivoGlobal < 0 ? 'var(--danger-color)' : 'var(--text-primary)';
             }
             const momEl = $('finanzas-mom-delta');
             if (momEl) {
-                const syncResumen = `Ventas: <b style="color:var(--text-primary);">${fmtMoneySigned(ventasMesActual)}</b> · Ajustes: <b style="color:${totalAjustesGlobal >= 0 ? 'var(--success-color)' : 'var(--danger-color)'};">${fmtSignedDelta(totalAjustesGlobal)}</b> · Gastos: <b style="color:${totalGastosSinAjustes > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'};">${fmtExpenseCell(totalGastosSinAjustes)}</b>`;
+                const syncResumen = `Cobrado: <b style="color:var(--text-primary);">${fmtMoneySigned(ventasMesActual)}</b> · Gto. Día: <b style="color:${gDiarioTotal > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'};">${fmtExpenseCell(gDiarioTotal)}</b> · Neto 100%: <b style="color:var(--accent-color);">${fmtMoneySigned(netoParaRepartir)}</b> · Ajustes: <b style="color:${totalAjustesGlobal >= 0 ? 'var(--success-color)' : 'var(--danger-color)'};">${fmtSignedDelta(totalAjustesGlobal)}</b>`;
                 if (ventasMesPrevio > 0) {
                     const deltaPct = ((ventasMesActual - ventasMesPrevio) / ventasMesPrevio) * 100;
                     const sign = deltaPct >= 0 ? '+' : '';
                     const color = deltaPct >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
-                    momEl.innerHTML = `${syncResumen} <span style="display:block; margin-top:3px;"><span style="color:${color}; font-weight:800;">${sign}${deltaPct.toFixed(1)}% en ventas</span> vs mes anterior (${fmtMoneySigned(ventasMesPrevio)})</span>`;
+                    momEl.innerHTML = `${syncResumen} <span style="display:block; margin-top:3px;"><span style="color:${color}; font-weight:800;">${sign}${deltaPct.toFixed(1)}% cobrado</span> vs mes anterior (${fmtMoneySigned(ventasMesPrevio)})</span>`;
                 } else {
-                    momEl.innerHTML = `${syncResumen} <span style="display:block; margin-top:3px; color:var(--text-secondary);">${ventasMesActualList.length} operaciones este mes</span>`;
+                    momEl.innerHTML = `${syncResumen} <span style="display:block; margin-top:3px; color:var(--text-secondary);">${ventasMesCobradasList.length} operaciones cobradas este mes</span>`;
                 }
             }
 
             if ($('finanzas-hero-ventas-totales')) {
-                $('finanzas-hero-ventas-totales').innerHTML = `${fmtMoneySigned(ventasMesActual)} <span style="display:block; font-size:11px; font-weight:700; color:var(--text-secondary); margin-top:2px;">Copias: ${fmtMoneySigned(totalV_normal)} · Juguetes: ${fmtMoneySigned(totalV_juguetes)}</span>`;
+                $('finanzas-hero-ventas-totales').innerHTML = `${fmtMoneySigned(ventasMesActual)} <span style="display:block; font-size:11px; font-weight:700; color:var(--text-secondary); margin-top:2px;">Efec: ${fmtMoneySigned(efecMes)} · Digital: ${fmtMoneySigned(digitalMes)}</span>`;
             }
             if ($('finanzas-hero-disponible')) {
-                $('finanzas-hero-disponible').innerHTML = `${fmtMoneySigned(saldoDefinitivoGlobal)} <span style="display:block; font-size:11px; font-weight:700; color:var(--text-secondary); margin-top:2px;">Copias: ${fmtMoneySigned(saldoDefinitivoNormal)} · Juguetes: ${fmtMoneySigned(saldoDefinitivoJug)}</span>`;
+                $('finanzas-hero-disponible').innerHTML = `${fmtMoneySigned(saldoDefinitivoGlobal)} <span style="display:block; font-size:11px; font-weight:700; color:var(--text-secondary); margin-top:2px;">Caja Efec. Est.: ${fmtMoneySigned(cajaEfectivoMes)} · Por Cobrar: ${fmtMoneySigned(fiarMes)}</span>`;
                 $('finanzas-hero-disponible').style.color = saldoDefinitivoGlobal >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
             }
             if ($('finanzas-hero-capital')) {
                 $('finanzas-hero-capital').innerHTML = `${fmtMoneySigned(capitalRecuperadoTotal)} <span style="display:block; font-size:11px; font-weight:700; color:${totalGastosHero > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'}; margin-top:2px;">Gastos: ${fmtExpenseCell(totalGastosHero)} · Ajustes: ${fmtSignedDelta(totalAjustesGlobal)}</span>`;
             }
             if ($('finanzas-hero-utilidad')) {
-                $('finanzas-hero-utilidad').innerHTML = `${fmtMoneySigned(utilidadNetaTotal)} <span style="display:block; font-size:11px; font-weight:700; color:var(--text-secondary); margin-top:2px;">Copias: ${fmtMoneySigned(utilidadCopiasNet)} · Juguetes: ${fmtMoneySigned(utilidadJugNet)}</span>`;
+                $('finanzas-hero-utilidad').innerHTML = `${fmtMoneySigned(utilidadNetaTotal)} <span style="display:block; font-size:11px; font-weight:700; color:var(--text-secondary); margin-top:2px;">${gananciaApartado.label} (${gananciaApartado.pct}%)</span>`;
                 $('finanzas-hero-utilidad').style.color = utilidadNetaTotal >= 0 ? 'var(--accent-color)' : 'var(--danger-color)';
             }
 
             const payStripEl = $('finanzas-pay-methods-strip');
             if (payStripEl) {
-                let efecMes = 0, tarjMes = 0, transfMes = 0, fiarMes = 0;
-                ventasMesActualList.forEach(v => {
-                    const tot = Number(v.total) || 0;
-                    if (v.pago === 'Tarjeta') tarjMes += tot;
-                    else if (v.pago === 'Transferencia') transfMes += tot;
-                    else if (v.pago === 'Fiar') fiarMes += tot;
-                    else efecMes += tot;
-                });
-                pedidos.forEach(p => {
-                    if (p.estado !== 'Entregado' && getLocalMonthKey(p?.fecha) === mesSeleccionado) {
-                        const pend = Math.max(0, (Number(p.total) || 0) - (Number(p.abonos ?? p.abono) || 0));
-                        fiarMes += pend;
-                    }
-                });
                 payStripEl.innerHTML = `
                     <div class="summary-strip-card">
                         <span class="summary-strip-label">Efectivo (${mesSeleccionado})</span>
@@ -25996,7 +26040,7 @@
                         </div>
                         <div style="font-family:var(--font-display); font-size:24px; font-weight:900; color:${a.neto < 0 ? 'var(--danger-color)' : 'var(--text-primary)'}; font-variant-numeric:tabular-nums;">${fmtMoneySigned(a.neto)}</div>
                         <div style="font-size:11.5px; font-weight:700; color:var(--text-secondary); display:flex; justify-content:space-between; gap:6px;">
-                            <span>Bruto: ${fmtMoneySigned(a.bruto)}</span>
+                            <span>Base: ${fmtMoneySigned(a.bruto)}</span>
                             <span style="color:${a.gastos > 0 ? 'var(--danger-color)' : 'var(--text-secondary)'};">${fmtExpenseCell(a.gastos)}</span>
                         </div>
                         <button type="button" class="btn btn-secondary" style="margin-top:4px; padding:8px 12px; font-size:12px; justify-content:center;" onclick="openDetalleFondos('dist_${a.id}', '${safeLabel}')"><i data-lucide="list" size="14"></i> Ver Movimientos</button>
@@ -26010,15 +26054,8 @@
                 const chartLabels = apartadoSummaries.map(a => `${a.label} (${a.pct}%)`);
                 const chartColors = apartadoSummaries.map(a => a.color);
                 const posValues = apartadoSummaries.map(a => Math.max(0, a.neto));
-                if (cleanZero(saldoDefinitivoJug) > 0) {
-                    chartLabels.push('Juguetes y Extras');
-                    chartColors.push('#d97706');
-                    posValues.push(cleanZero(saldoDefinitivoJug));
-                }
                 const sumPos = posValues.reduce((acc, v) => acc + v, 0);
-                const chartValues = sumPos > 0
-                    ? posValues
-                    : (cleanZero(saldoDefinitivoJug) > 0 ? [...apartadoSummaries.map(a => a.pct), 0] : apartadoSummaries.map(a => a.pct));
+                const chartValues = sumPos > 0 ? posValues : apartadoSummaries.map(a => a.pct);
                 upsertReportChart('finanzasDistChartInst', distCanvas, {
                     type: 'doughnut',
                     data: {
@@ -26046,7 +26083,7 @@
                     }
                 });
             }
-            
+
             let gastosMesActual = gastosMesSeleccionado; 
             const contenedorGastos = $('gastos-container-wrapper'); 
             contenedorGastos.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;"><h3 style="font-size:20px; font-weight:900;"><i data-lucide="folder-open" size="20" style="vertical-align:middle; color:var(--accent-color);"></i> Historial de Gastos y Ajustes</h3> <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 13px;" onclick="downloadTableAsPNG('gastos-container-wrapper', 'Gastos')"><i data-lucide="image" size="16"></i> Descargar PNG</button></div>`; 
@@ -26413,11 +26450,27 @@
                 }
             }
 
+            const gastosPeriodoRep = gastos.filter(g => {
+                if (!g || !g.fecha || g.tipo === 'Ajuste') return false;
+                const gd = parseSaleLocalDate(g.fecha);
+                if (currentPeriodMetrics === 'hoy') return getLocalDayKey(g.fecha) === todayStr;
+                if (currentPeriodMetrics === 'ayer') { const y = new Date(now); y.setDate(now.getDate() - 1); return getLocalDayKey(g.fecha) === getLocalISO(y).slice(0, 10); }
+                if (currentPeriodMetrics === 'semana') return !!(gd && gd >= weekAgo);
+                if (currentPeriodMetrics === 'mes') return !!(gd && gd >= monthAgo);
+                if (currentPeriodMetrics === 'ano') return !!(gd && gd >= yearAgo);
+                return false;
+            }).reduce((sum, g) => sum + (Number(g.monto) || 0), 0);
+            const gananciaBrutaPeriodo = filteredSales.reduce((sum, v) => sum + (Number(v.ganancia) || 0), 0);
+            const gananciaNetaPeriodo = Math.round((gananciaBrutaPeriodo - gastosPeriodoRep) * 100) / 100;
+
             if ($('rep-total')) $('rep-total').innerText = `$${totalVentasPeriodo.toFixed(2)}`;
-            if ($('rep-utilidad')) $('rep-utilidad').innerText = `$${filteredSales.reduce((sum, v) => sum + (v.ganancia || 0), 0).toFixed(2)}`;
-            if ($('pay-efectivo')) $('pay-efectivo').innerText = `$${filteredSales.filter(v => v.pago === 'Efectivo').reduce((sum, v) => sum + (v.total || 0), 0).toFixed(2)}`;
-            if ($('pay-tarjeta')) $('pay-tarjeta').innerText = `$${filteredSales.filter(v => v.pago === 'Tarjeta').reduce((sum, v) => sum + (v.total || 0), 0).toFixed(2)}`;
-            if ($('pay-transf')) $('pay-transf').innerText = `$${filteredSales.filter(v => v.pago === 'Transferencia').reduce((sum, v) => sum + (v.total || 0), 0).toFixed(2)}`; 
+            if ($('rep-utilidad')) {
+                $('rep-utilidad').innerText = `${gananciaNetaPeriodo < 0 ? '-' : ''}$${Math.abs(gananciaNetaPeriodo).toFixed(2)}`;
+                $('rep-utilidad').style.color = gananciaNetaPeriodo >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
+            }
+            if ($('pay-efectivo')) $('pay-efectivo').innerText = `$${filteredSales.filter(v => v.pago !== 'Tarjeta' && v.pago !== 'Transferencia' && v.pago !== 'Fiar').reduce((sum, v) => sum + (Number(v.total) || 0), 0).toFixed(2)}`;
+            if ($('pay-tarjeta')) $('pay-tarjeta').innerText = `$${filteredSales.filter(v => v.pago === 'Tarjeta').reduce((sum, v) => sum + (Number(v.total) || 0), 0).toFixed(2)}`;
+            if ($('pay-transf')) $('pay-transf').innerText = `$${filteredSales.filter(v => v.pago === 'Transferencia').reduce((sum, v) => sum + (Number(v.total) || 0), 0).toFixed(2)}`; 
 
             const distPeriodo = calcularDistribucion(totalVentasPeriodo, distribucionesDiarias);
             const repCardsEl = $('rep-distrib-cards');
@@ -26601,7 +26654,7 @@
                     else if (currentPeriodMetrics === 'semana') isWithinPeriod = !!(pd && pd >= weekAgo);
                     else if (currentPeriodMetrics === 'mes') isWithinPeriod = !!(pd && pd >= monthAgo);
                     else if (currentPeriodMetrics === 'ano') isWithinPeriod = !!(pd && pd >= yearAgo);
-                    if(isWithinPeriod) payCounts.Fiar += (p.total || 0);
+                    if(isWithinPeriod) payCounts.Fiar += Math.max(0, (Number(p.total) || 0) - (Number(p.abonos ?? p.abono) || 0));
                 }
             });
             const payLabels = ['Efectivo', 'Tarjeta', 'Transferencia', 'Fiar'];
@@ -26744,57 +26797,75 @@
                 };
             }
 
-            // 1. Asignar Utilidad Bruta diaria en centavos exactos según los 5 apartados configurables
+            // 1. Asignar 100% de ventas cobradas (incluyendo Juguetes, sin Fiar) menos Gastos del Día
+            const dailyGastoDiario = {};
+            const gananciaIdx = Math.max(0, apartados.findIndex(d => d.key === 'ganancia'));
             ventas.forEach(v => {
-                if (!v || !v.fecha || !v.fecha.startsWith(monthStr)) return;
-                const dateKey = v.fecha.slice(0, 10);
+                if (!v || !v.fecha || v.pago === 'Fiar') return;
+                if (getLocalMonthKey(v.fecha) !== monthStr) return;
+                const dateKey = getLocalDayKey(v.fecha);
                 const rec = dailyRecords[dateKey];
                 if (!rec) return;
-
-                let vNormal = 0;
-                if (v.tipoRegistro === 'diario' || !Array.isArray(v.productos) || v.productos.length === 0) {
-                    vNormal = Number(v.total) || 0;
-                } else {
-                    const hasJug = v.productos.some(p => p.categoria === 'Juguetes');
-                    if (!hasJug) {
-                        vNormal = Number(v.total) || 0;
-                    } else {
-                        vNormal = v.productos.reduce((s, p) => s + (p.categoria === 'Juguetes' ? 0 : (Number(p.precioVenta) || 0) * (Number(p.qty) || 1)), 0);
-                    }
-                }
-                if (vNormal <= 0) return;
-
-                rec.salesTotal += vNormal;
-                const distMontos = calcularDistribucion(vNormal, apartados);
-                distMontos.forEach((m, idx) => {
-                    rec.bruta[idx] += m;
-                });
+                const vCobrado = Number(v.total) || 0;
+                if (vCobrado <= 0) return;
+                rec.salesTotal += vCobrado;
             });
 
-            // 2. Mapear gastos del mes por cada apartado (Material -> Costo, dist_<id> -> Apartado, Diario -> Prorrateado por %)
+            // 2. Separar Gasto del Día (se rebaja del neto antes de repartir el 100%) vs otros gastos por apartado
             gastos.forEach(g => {
-                if (!g || !g.fecha || !g.fecha.startsWith(monthStr)) return;
-                const dateKey = g.fecha.slice(0, 10);
+                if (!g || !g.fecha || g.tipo === 'Ajuste') return;
+                if (getLocalMonthKey(g.fecha) !== monthStr) return;
+                const dateKey = getLocalDayKey(g.fecha);
                 const rec = dailyRecords[dateKey];
                 if (!rec) return;
-
                 const monto = Number(g.monto) || 0;
                 if (!monto) return;
 
-                if (g.tipo === 'Material') {
-                    rec.gastos[costoIdx] += monto;
+                if (g.tipo === 'Diario') {
+                    dailyGastoDiario[dateKey] = (dailyGastoDiario[dateKey] || 0) + monto;
+                } else if (g.tipo === 'distJug_1') {
+                    rec.gastos[gananciaIdx] += monto;
                 } else if (typeof g.tipo === 'string' && g.tipo.startsWith('dist_')) {
                     const dId = parseInt(g.tipo.split('_')[1], 10);
                     const targetIdx = apartados.findIndex(d => d.id === dId);
-                    if (targetIdx >= 0) rec.gastos[targetIdx] += monto;
-                } else if (g.tipo === 'Diario') {
-                    const sign = monto < 0 ? -1 : 1;
-                    const distGasto = calcularDistribucion(Math.abs(monto), apartados);
-                    distGasto.forEach((m, idx) => {
-                        rec.gastos[idx] += sign * m;
-                    });
+                    rec.gastos[targetIdx >= 0 ? targetIdx : costoIdx] += monto;
+                } else {
+                    rec.gastos[costoIdx] += monto;
                 }
             });
+
+            // Distribuir el 100% del neto diario (Cobrado - Gasto del Día)
+            Object.keys(dailyRecords).forEach(dateKey => {
+                const rec = dailyRecords[dateKey];
+                const gDia = dailyGastoDiario[dateKey] || 0;
+                const netoDia = Math.round((rec.salesTotal - gDia) * 100) / 100;
+                const distMontos = netoDia >= 0
+                    ? calcularDistribucion(netoDia, apartados)
+                    : calcularDistribucion(Math.abs(netoDia), apartados).map(x => -x);
+                distMontos.forEach((m, idx) => { rec.bruta[idx] += m; });
+            });
+
+            // Incorporar ajustes manuales mensuales en el día 1 para cuadrar exacto con Finanzas
+            if (typeof getAjustesForMonth === 'function') {
+                const mesAdj = getAjustesForMonth(monthStr);
+                const firstKey = `${monthStr}-01`;
+                const firstRec = dailyRecords[firstKey];
+                if (firstRec) {
+                    apartados.forEach((ap, idx) => {
+                        const legacyJugAdj = (idx === costoIdx ? (mesAdj.costoJug || 0) + (mesAdj.distJug_2 || 0) : 0)
+                            + (idx === gananciaIdx ? (mesAdj.distJug_1 || 0) : 0);
+                        const adjVal = (mesAdj['dist_' + ap.id] || 0) + (idx === costoIdx ? (mesAdj.costo || 0) : 0) + legacyJugAdj;
+                        if (Math.abs(adjVal) >= 0.005) firstRec.bruta[idx] += adjVal;
+                    });
+                    const adjGastosTot = (mesAdj.gastos || 0) + (mesAdj.gastosJug || 0);
+                    if (Math.abs(adjGastosTot) >= 0.005) {
+                        const adjPror = adjGastosTot >= 0
+                            ? calcularDistribucion(adjGastosTot, apartados)
+                            : calcularDistribucion(Math.abs(adjGastosTot), apartados).map(x => -x);
+                        adjPror.forEach((m, idx) => { firstRec.gastos[idx] += m; });
+                    }
+                }
+            }
 
             // 3. Calcular series acumuladas y diarias (1..daysInMonth)
             const cumBruta = apartados.map(() => 0);
@@ -29218,7 +29289,54 @@
             $('stock-alerts-modal').classList.remove('active');
         }
 
-        function openAbonoModal(id) { playSynthSound('modal'); const p = pedidos.find(item => item.id === id); if (!p) return; const abonado = p.abonos || 0, restante = p.total - abonado; $('abono-pedido-id').value = id; $('abono-cliente-text').innerText = `Cliente: ${p.cliente}`; $('abono-total').innerText = `$${p.total.toFixed(2)}`; $('abono-pagado').innerText = `$${abonado.toFixed(2)}`; $('abono-restante').innerText = `$${restante.toFixed(2)}`; $('abono-monto').value = ''; $('abono-modal').classList.add('active'); } function closeAbonoModal(e) { $('abono-modal').classList.remove('active'); } function procesarAbono() { const id = parseInt($('abono-pedido-id').value), monto = parseFloat($('abono-monto').value); if (isNaN(monto) || monto <= 0) { triggerError('abono-modal'); showToast('Ingresa un monto válido'); return; } const p = pedidos.find(item => item.id === id); if (!p) return; p.abonos = (p.abonos || 0) + monto; const abonoVenta = { id: Date.now(), fecha: getLocalISO(), productos: [{ nombre: `Abono Fiado - ${p.cliente}`, qty: 1, precioVenta: monto, precioCosto: 0 }], total: monto, costoMaterial: 0, ganancia: monto, pago: 'Efectivo', vendedor: currentRole === 'admin' ? userName : 'Mostrador' }; ventas.unshift(abonoVenta); ventas.sort((a, b) => new Date(b.fecha) - new Date(a.fecha)); localStorage.removeItem('pos_is_seed_only'); if (p.abonos >= p.total) { p.estado = 'Entregado'; showToast('¡Deuda liquidada!'); } else { showToast(`Abono procesado`); } setTimeout(() => { saveToStorage(); broadcastSyncEvent({ type: 'POS_SALE_SAVED', venta: abonoVenta }); broadcastSyncEvent({ type: 'ORDER_SAVED', pedido: p }); closeAbonoModal(null); playSynthSound('cash'); renderAll(); }, 50); }
+        function openAbonoModal(id) { playSynthSound('modal'); const p = pedidos.find(item => item.id === id); if (!p) return; const abonado = Math.round((Number(p.abonos ?? p.abono) || 0) * 100) / 100, restante = Math.max(0, Math.round(((Number(p.total) || 0) - abonado) * 100) / 100); $('abono-pedido-id').value = id; $('abono-cliente-text').innerText = `Cliente: ${p.cliente}`; $('abono-total').innerText = `$${(Number(p.total) || 0).toFixed(2)}`; $('abono-pagado').innerText = `$${abonado.toFixed(2)}`; $('abono-restante').innerText = `$${restante.toFixed(2)}`; $('abono-monto').value = ''; $('abono-monto').max = restante.toFixed(2); if ($('abono-metodo-pago')) $('abono-metodo-pago').value = 'Efectivo'; $('abono-modal').classList.add('active'); }
+        function closeAbonoModal(e) { $('abono-modal').classList.remove('active'); }
+        function procesarAbono() {
+            const id = parseInt($('abono-pedido-id').value, 10);
+            const rawMonto = parseFloat($('abono-monto').value);
+            const monto = Math.round((Number(rawMonto) || 0) * 100) / 100;
+            const metodoPago = $('abono-metodo-pago')?.value || 'Efectivo';
+            if (isNaN(rawMonto) || monto <= 0) { triggerError('abono-modal'); showToast('Ingresa un monto válido'); return; }
+            const p = pedidos.find(item => item.id === id);
+            if (!p) return;
+            const totalPedido = Math.round((Number(p.total) || 0) * 100) / 100;
+            const abonosPrevios = Math.round((Number(p.abonos ?? p.abono) || 0) * 100) / 100;
+            const restante = Math.max(0, Math.round((totalPedido - abonosPrevios) * 100) / 100);
+            if (monto > restante + 0.01) {
+                triggerError('abono-modal');
+                showToast(`El abono no puede ser mayor al saldo restante ($${restante.toFixed(2)})`);
+                return;
+            }
+            const montoFinal = Math.min(monto, restante);
+            const fullCosto = (p.productos || []).reduce((sum, item) => sum + ((Number(item.precioCosto) || 0) * (Number(item.qty) || 0)), 0);
+            const ratio = totalPedido > 0 ? (montoFinal / totalPedido) : 0;
+            const costoProp = Math.round((fullCosto * ratio) * 100) / 100;
+            const gananciaProp = Math.round((montoFinal - costoProp) * 100) / 100;
+            p.abonos = Math.round((abonosPrevios + montoFinal) * 100) / 100;
+            const abonoVenta = {
+                id: Date.now(),
+                fecha: getLocalISO(),
+                productos: [{ nombre: `Abono Fiado - ${p.cliente}`, qty: 1, precioVenta: montoFinal, precioCosto: costoProp }],
+                total: montoFinal,
+                costoMaterial: costoProp,
+                ganancia: gananciaProp,
+                pago: metodoPago,
+                cliente: p.cliente,
+                pedidoId: p.id,
+                esAbono: true,
+                vendedor: currentRole === 'admin' ? userName : 'Mostrador'
+            };
+            ventas.unshift(abonoVenta);
+            ventas.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+            if (p.abonos >= totalPedido - 0.01) {
+                p.abonos = totalPedido;
+                p.estado = 'Entregado';
+                showToast('¡Deuda liquidada!');
+            } else {
+                showToast(`Abono registrado ($${montoFinal.toFixed(2)})`);
+            }
+            setTimeout(() => { saveToStorage(); broadcastSyncEvent({ type: 'POS_SALE_SAVED', venta: abonoVenta }); broadcastSyncEvent({ type: 'ORDER_SAVED', pedido: p }); closeAbonoModal(null); playSynthSound('cash'); renderAll(); }, 50);
+        }
 
         function inlineUpdateStock(id, val) { const p = productos.find(x => x.id === id); if(p) { const prevStock = Number(p.stock) || 0; const nextStock = parseInt(val) || 0; p.stock = nextStock; if (nextStock > prevStock) { recordProductRestockEvent(p, prevStock, nextStock, 'resurtido', 'Ajuste directo de stock en Inventario'); } saveToStorage(); broadcastSyncEvent({ type: 'STOCK_UPDATED', producto: p }); renderAll(); showToast(`Stock actualizado`); } } 
 

@@ -9,7 +9,7 @@ import * as webpush from 'web-push';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const APP_VERSION = 'PRINTIX Business Intelligence 3.0 · V20.27.01.250';
+const APP_VERSION = 'PRINTIX Business Intelligence 3.0 · V20.27.01.300';
 
 const app = express();
 app.disable('x-powered-by');
