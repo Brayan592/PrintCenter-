@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>PRINTIX Business Intelligence 3.0 · V20.26.12.600 · Christmas Edition</title>
-    <meta name="description" content="Plataforma empresarial PRINTIX V20.26.12.600 · Christmas Edition: punto de venta, inteligencia de negocio 3.0, finanzas día por día, inventario predictivo y PRINTIX IA.">
-    <meta property="og:title" content="PRINTIX Business Intelligence 3.0 · V20.26.12.600 · Christmas Edition">
-    <meta property="og:description" content="Plataforma empresarial PRINTIX V20.26.12.600 · Christmas Edition: punto de venta, inteligencia de negocio 3.0, finanzas día por día, inventario predictivo y PRINTIX IA.">
+    <title>PRINTIX Business Intelligence 3.0 · V20.26.12.700 · Christmas Edition</title>
+    <meta name="description" content="Plataforma empresarial PRINTIX V20.26.12.700 · Christmas Edition: punto de venta, inteligencia de negocio 3.0, finanzas día por día, inventario predictivo y PRINTIX IA.">
+    <meta property="og:title" content="PRINTIX Business Intelligence 3.0 · V20.26.12.700 · Christmas Edition">
+    <meta property="og:description" content="Plataforma empresarial PRINTIX V20.26.12.700 · Christmas Edition: punto de venta, inteligencia de negocio 3.0, finanzas día por día, inventario predictivo y PRINTIX IA.">
     <meta name="theme-color" content="#F7F8FC">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9589,10 +9589,34 @@
             transition: max-height 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, transform 0.22s ease;
         }
         .ptx-xmas-sidebar-tag.is-open .ptx-xmas-ctrl-body {
-            max-height: 160px;
+            max-height: 220px;
             opacity: 1;
             pointer-events: auto;
             transform: translateY(0);
+        }
+        .ptx-party-btn {
+            width: 100%;
+            border: 1px solid rgba(250, 204, 21, 0.72);
+            border-radius: 8px;
+            padding: 5px 8px;
+            font-size: 11px;
+            font-weight: 900;
+            color: #78350F;
+            background: linear-gradient(90deg, #FEF08A 0%, #FDE047 50%, #F59E0B 100%);
+            cursor: pointer;
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+        .ptx-party-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .ptx-party-btn:active { transform: scale(0.97); }
+        .ptx-party-btn.is-active {
+            background: linear-gradient(90deg, #DC2626 0%, #F59E0B 50%, #16A34A 100%);
+            color: #FFFFFF;
+            border-color: #FEF08A;
+        }
+        body.ptx-grinch-mode .ptx-party-btn {
+            background: linear-gradient(90deg, #BEF264 0%, #84CC16 55%, #16A34A 100%);
+            color: #14532D;
+            border-color: rgba(163, 230, 53, 0.85);
         }
         body.theme-dark .ptx-xmas-toggle-btn {
             background: rgba(15, 23, 42, 0.78);
@@ -10233,7 +10257,7 @@
         /* Second neat row in sidebar festive panel */
         .ptx-xmas-ctrl-btns-2 {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(5, 1fr);
             gap: 4px;
         }
         .ptx-gift-badge {
@@ -10560,7 +10584,7 @@
             border-bottom: 1px dashed rgba(200, 155, 43, 0.65);
         }
         #ticket-detail::after {
-            content: "🎄 ¡Feliz Navidad y Próspero 2027! ✨";
+            content: var(--ptx-ticket-footer, "🎄 ¡Feliz Navidad y Próspero 2027! ✨");
             display: block;
             text-align: center;
             font-size: 11.5px;
@@ -10569,11 +10593,47 @@
             padding-top: 10px;
             margin-top: 12px;
             border-top: 1px dashed rgba(200, 155, 43, 0.65);
+            white-space: pre-wrap;
         }
         body.theme-dark #ticket-detail::before { color: #FDE68A; }
         body.theme-dark #ticket-detail::after { color: #86EFAC; }
         body.ptx-gala-mode #ticket-detail::before,
-        body.ptx-gala-mode #ticket-detail::after { color: #B45309; }
+        body.ptx-gala-mode #ticket-detail::after,
+        body.ptx-ticket-gala #ticket-detail::before,
+        body.ptx-ticket-gala #ticket-detail::after {
+            color: #B45309 !important;
+            border-color: rgba(212, 175, 55, 0.75) !important;
+        }
+        body.ptx-ticket-gala #ticket-detail::before { content: "✨  ★  EDICIÓN GALA 2027  ★  ✨" !important; }
+        body.theme-dark.ptx-ticket-gala #ticket-detail::before,
+        body.theme-dark.ptx-ticket-gala #ticket-detail::after { color: #FDE047 !important; }
+        body.ptx-ticket-classic #ticket-detail::before {
+            content: "❄️  ★  FELICES FIESTAS  ★  ❄️" !important;
+            color: #991B1B !important;
+            border-bottom-color: rgba(200, 155, 43, 0.65) !important;
+        }
+        body.ptx-ticket-classic #ticket-detail::after {
+            color: #166534 !important;
+            border-top-color: rgba(200, 155, 43, 0.65) !important;
+        }
+        body.theme-dark.ptx-ticket-classic #ticket-detail::before { color: #FDE68A !important; }
+        body.theme-dark.ptx-ticket-classic #ticket-detail::after { color: #86EFAC !important; }
+        body.ptx-ticket-grinch #ticket-detail::before {
+            content: "💚  ★  EDICIÓN GRINCH  ★  💚" !important;
+            color: #3F6212 !important;
+            border-bottom-color: rgba(132, 204, 22, 0.65) !important;
+        }
+        body.ptx-ticket-grinch #ticket-detail::after {
+            color: #166534 !important;
+            border-top-color: rgba(132, 204, 22, 0.65) !important;
+        }
+        body.theme-dark.ptx-ticket-grinch #ticket-detail::before,
+        body.theme-dark.ptx-ticket-grinch #ticket-detail::after { color: #BEF264 !important; }
+        body.ptx-ticket-off #ticket-detail::before,
+        body.ptx-ticket-off #ticket-detail::after {
+            display: none !important;
+            content: none !important;
+        }
 
         /* Responsive adjustments for new interactive characters */
         @media (max-width: 1024px) {
@@ -11575,6 +11635,169 @@
             background: #3F6212;
             border-color: #65A30D;
         }
+        /* #2 Trenecito Navideño por el borde inferior */
+        #ptx-train-track {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 8px;
+            height: 64px;
+            pointer-events: none;
+            z-index: 99990;
+            overflow: hidden;
+            contain: layout style paint;
+        }
+        #ptx-xmas-train {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 248px;
+            height: 58px;
+            border: none;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+            pointer-events: auto;
+            display: none;
+            transform: translate3d(-280px, 0, 0);
+            -webkit-tap-highlight-color: transparent;
+        }
+        #ptx-xmas-train.is-running {
+            display: block;
+            will-change: transform;
+        }
+        #ptx-xmas-train svg {
+            width: 248px;
+            height: 58px;
+            display: block;
+        }
+        body.ptx-grinch-mode #ptx-xmas-train svg {
+            filter: hue-rotate(115deg) saturate(1.25);
+        }
+        body.ptx-xmas-off #ptx-train-track,
+        body.ptx-hide-train #ptx-train-track {
+            display: none !important;
+        }
+        @media (max-width: 640px) {
+            #ptx-train-track { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); height: 50px; }
+            #ptx-xmas-train, #ptx-xmas-train svg { width: 196px; height: 46px; }
+        }
+        @media (max-height: 360px) {
+            #ptx-train-track { display: none !important; }
+        }
+        body.ptx-tab-hidden #ptx-xmas-train { animation-play-state: paused !important; }
+
+        /* #5 Input mensaje ticket en Configuración */
+        .ptx-cfg-text-input {
+            width: 100%;
+            margin-top: 8px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.16s ease;
+        }
+        .ptx-cfg-text-input:focus { border-color: #DC2626; }
+        body.ptx-grinch-mode .ptx-cfg-text-input:focus { border-color: #65A30D; }
+        .ptx-cfg-date-note {
+            margin-top: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        /* #7 Logros y Medallas en PRINTIX PLAY */
+        .ptx-play-badges {
+            margin-bottom: 14px;
+            padding: 13px 14px;
+            border-radius: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            contain: layout style paint;
+        }
+        .ptx-play-badges-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .ptx-play-badges-head strong {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+        .ptx-play-badges-count {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #B45309;
+            background: rgba(245, 197, 66, 0.18);
+            border: 1px solid rgba(245, 197, 66, 0.4);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+        body.theme-dark .ptx-play-badges-count { color: #FDE047; }
+        .ptx-play-badges-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .ptx-badge-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            opacity: 0.56;
+            filter: grayscale(0.75);
+            transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+        }
+        .ptx-badge-item.is-unlocked {
+            opacity: 1;
+            filter: none;
+            border-color: rgba(245, 197, 66, 0.55);
+            background: linear-gradient(135deg, rgba(254, 243, 199, 0.5), rgba(255, 255, 255, 0.7));
+        }
+        body.theme-dark .ptx-badge-item.is-unlocked {
+            background: linear-gradient(135deg, rgba(180, 83, 9, 0.24), rgba(15, 23, 42, 0.78));
+        }
+        .ptx-badge-ico { font-size: 20px; line-height: 1; flex-shrink: 0; }
+        .ptx-badge-meta { min-width: 0; }
+        .ptx-badge-meta strong {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ptx-badge-meta span {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #ptx-play-reset-scores-btn.is-confirming {
+            background: #DC2626 !important;
+            color: #FFFFFF !important;
+            border-color: #FCA5A5 !important;
+        }
+        @media (max-width: 1024px) {
+            .ptx-play-badges-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 480px) {
+            .ptx-play-badges-grid { grid-template-columns: 1fr; }
+        }
         @media (max-width: 720px) {
             .ptx-xmas-cfg-grid { grid-template-columns: 1fr; }
             #ptx-frost-cleaner { width: 104px; height: 118px; }
@@ -11705,6 +11928,50 @@
         <path d="M0,48 Q70,18 155,44 Q245,68 350,28 Q455,6 565,46 Q680,70 795,26 Q910,4 1025,44 Q1140,70 1255,26 Q1360,10 1440,42" fill="none" stroke="rgba(147,197,253,0.82)" stroke-width="2.6"/>
         <path d="M0,48 Q70,18 155,44 Q245,68 350,28 Q455,6 565,46 Q680,70 795,26 Q910,4 1025,44 Q1140,70 1255,26 Q1360,10 1440,42" fill="none" stroke="rgba(255,255,255,0.98)" stroke-width="2" transform="translate(0,2)"/>
     </svg>
+</div>
+<!-- #2 TRENECITO NAVIDEÑO INTERACTIVO -->
+<div id="ptx-train-track" aria-hidden="false">
+    <button type="button" id="ptx-xmas-train" aria-label="Trenecito navideño expreso" title="¡Toca el tren para pitar el silbato y soltar dulces!">
+        <svg viewBox="0 0 248 58" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Vagón 2 (regalos) -->
+            <rect x="4" y="28" width="54" height="19" rx="4" fill="#166534" stroke="#FDE047" stroke-width="1.4"/>
+            <rect x="12" y="18" width="14" height="12" rx="2" fill="#EF4444"/><rect x="18" y="18" width="2.4" height="12" fill="#FDE047"/>
+            <rect x="30" y="15" width="15" height="15" rx="2" fill="#F59E0B"/><rect x="36.2" y="15" width="2.4" height="15" fill="#DC2626"/>
+            <rect x="48" y="21" width="8" height="9" rx="1.5" fill="#38BDF8"/>
+            <circle cx="16" cy="49" r="5.5" fill="#1E293B" stroke="#FDE047" stroke-width="1.4"/>
+            <circle cx="46" cy="49" r="5.5" fill="#1E293B" stroke="#FDE047" stroke-width="1.4"/>
+            <!-- Enganche -->
+            <rect x="58" y="40" width="10" height="3.2" rx="1.5" fill="#F59E0B"/>
+            <!-- Vagón 1 (dulces + luz) -->
+            <rect x="68" y="24" width="60" height="23" rx="4" fill="#B91C1C" stroke="#FDE047" stroke-width="1.4"/>
+            <rect x="75" y="29" width="12" height="10" rx="2" fill="#FEF08A"/>
+            <rect x="92" y="29" width="12" height="10" rx="2" fill="#FEF08A"/>
+            <rect x="109" y="29" width="12" height="10" rx="2" fill="#FEF08A"/>
+            <rect x="65" y="21" width="66" height="4.5" rx="2" fill="#FFFFFF"/>
+            <circle cx="82" cy="49" r="5.5" fill="#1E293B" stroke="#FDE047" stroke-width="1.4"/>
+            <circle cx="114" cy="49" r="5.5" fill="#1E293B" stroke="#FDE047" stroke-width="1.4"/>
+            <!-- Enganche -->
+            <rect x="128" y="40" width="10" height="3.2" rx="1.5" fill="#F59E0B"/>
+            <!-- Locomotora principal -->
+            <rect x="138" y="14" width="38" height="33" rx="4" fill="#991B1B" stroke="#FDE047" stroke-width="1.5"/>
+            <rect x="145" y="19" width="22" height="14" rx="2.5" fill="#FEF08A"/>
+            <rect x="135" y="11" width="44" height="5" rx="2.5" fill="#FFFFFF"/>
+            <rect x="176" y="24" width="48" height="23" rx="5" fill="#DC2626" stroke="#FDE047" stroke-width="1.4"/>
+            <rect x="180" y="34" width="44" height="3.5" rx="1.5" fill="#F5C542"/>
+            <!-- Chimenea + faro + quitanieves -->
+            <path d="M204,24 L201,10 L217,10 L214,24 Z" fill="#1E293B"/>
+            <rect x="199" y="8" width="20" height="4" rx="2" fill="#F59E0B"/>
+            <circle cx="225" cy="31" r="4.2" fill="#FEF08A" stroke="#FFFFFF" stroke-width="1.2"/>
+            <polygon points="224,47 244,47 224,35" fill="#F59E0B" stroke="#991B1B" stroke-width="1"/>
+            <circle cx="152" cy="48.5" r="7" fill="#1E293B" stroke="#FDE047" stroke-width="1.6"/>
+            <circle cx="152" cy="48.5" r="2.6" fill="#F59E0B"/>
+            <circle cx="192" cy="49" r="6" fill="#1E293B" stroke="#FDE047" stroke-width="1.5"/>
+            <circle cx="212" cy="49" r="6" fill="#1E293B" stroke="#FDE047" stroke-width="1.5"/>
+            <!-- Humito de estrellas -->
+            <text x="188" y="13" font-size="10">✨</text>
+            <text x="172" y="9" font-size="8">⭐</text>
+        </svg>
+    </button>
 </div>
 <!-- ASPIRADORA INTERACTIVA PARA LIMPIAR LA NIEVE -->
 <button type="button" id="ptx-vacuum-btn" aria-label="Aspirar la nieve acumulada" title="¡Toca la aspiradora para limpiar la nieve!">
@@ -12119,7 +12386,7 @@
                 <button id="pwa-install-btn" class="btn btn-secondary" style="display:none; width:100%; padding:8px 12px; font-size:12.5px; font-weight:800; color:var(--accent-color); min-height:36px;" onclick="handlePWAInstallClick()" data-tip="Instalar App (PWA)" title="Instalar App (PWA)">
                     <i data-lucide="download" size="15"></i> <span>Instalar App (PWA)</span>
                 </button>
-                <div id="app-version-label" style="font-size: 10.5px; color: var(--text-muted); text-align:center; font-weight:700; letter-spacing: 0.25px;">PRINTIX 3.0 · V20.26.12.600 · Christmas Edition</div>
+                <div id="app-version-label" style="font-size: 10.5px; color: var(--text-muted); text-align:center; font-weight:700; letter-spacing: 0.25px;">PRINTIX 3.0 · V20.26.12.700 · Christmas Edition</div>
                 <div class="ptx-xmas-sidebar-tag" id="ptx-xmas-ctrl-panel">
                     <button type="button" class="ptx-xmas-toggle-btn" id="ptx-ctrl-toggle-btn" aria-expanded="false" aria-controls="ptx-xmas-ctrl-body" title="Desplegar u ocultar controles navideños">
                         <span class="ptx-ctrl-toggle-left">
@@ -12147,6 +12414,7 @@
                             <button type="button" class="ptx-xmas-mini-btn" id="ptx-btn-rudolph" title="Llamar a Rodolfo el reno">🦌</button>
                             <button type="button" class="ptx-xmas-mini-btn" id="ptx-btn-grinch" title="Activar o desactivar Modo Grinch">💚</button>
                         </div>
+                        <button type="button" class="ptx-party-btn" id="ptx-btn-party" title="Activa luces fiesta, tormenta, tren, Santa y fuegos por 10 segundos">🎉 Fiesta Rápida (10s)</button>
                     </div>
                 </div>
             </div>
@@ -14288,10 +14556,44 @@
                                     <div class="ptx-xmas-cfg-info"><strong>🎮 Pestaña PRINTIX PLAY</strong><span>Mostrar u ocultar los 10 juegos</span></div>
                                     <label class="ptx-switch"><input type="checkbox" id="ptx-cfg-play" checked onchange="window.ptxXmasCtrl && window.ptxXmasCtrl.set('playTab', this.checked)"><span class="ptx-switch-track"></span></label>
                                 </div>
+                                <div class="ptx-xmas-cfg-card">
+                                    <div class="ptx-xmas-cfg-info"><strong>🚂 Trenecito Navideño</strong><span>Expreso Polar que cruza y suelta dulces</span></div>
+                                    <label class="ptx-switch"><input type="checkbox" id="ptx-cfg-train" checked onchange="window.ptxXmasCtrl && window.ptxXmasCtrl.set('train', this.checked)"><span class="ptx-switch-track"></span></label>
+                                </div>
+                                <div class="ptx-xmas-cfg-card">
+                                    <div class="ptx-xmas-cfg-info"><strong>📅 Cambio automático por fecha</strong><span>Navidad 24-25, Gala 31-1 y regreso en enero</span><div class="ptx-cfg-date-note" id="ptx-cfg-date-note"></div></div>
+                                    <label class="ptx-switch"><input type="checkbox" id="ptx-cfg-autodate" checked onchange="window.ptxXmasCtrl && window.ptxXmasCtrl.set('autoDate', this.checked)"><span class="ptx-switch-track"></span></label>
+                                </div>
+                                <div class="ptx-xmas-cfg-card is-full" style="flex-direction:column; align-items:stretch;">
+                                    <div class="ptx-xmas-cfg-info"><strong>🧾 Diseño y mensaje del ticket festivo</strong><span>Se muestra al ver o imprimir cualquier recibo (no altera datos)</span></div>
+                                    <div class="ptx-cfg-seg" id="ptx-cfg-ticket-seg">
+                                        <button type="button" data-val="auto" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.set('ticketStyle','auto')">🔄 Automático</button>
+                                        <button type="button" data-val="classic" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.set('ticketStyle','classic')">🎄 Clásico</button>
+                                        <button type="button" data-val="gala" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.set('ticketStyle','gala')">✨ Gala 2027</button>
+                                        <button type="button" data-val="grinch" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.set('ticketStyle','grinch')">💚 Grinch</button>
+                                        <button type="button" data-val="off" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.set('ticketStyle','off')">🚫 Sin adorno</button>
+                                    </div>
+                                    <input type="text" class="ptx-cfg-text-input" id="ptx-cfg-ticket-msg" maxlength="90" placeholder="Mensaje personalizado (ej. ¡Gracias por tu compra! Feliz 2027 ✨)" oninput="window.ptxXmasCtrl && window.ptxXmasCtrl.set('ticketMsg', this.value)">
+                                </div>
+                                <div class="ptx-xmas-cfg-card is-full" style="flex-direction:column; align-items:stretch;">
+                                    <div class="ptx-xmas-cfg-info"><strong>🎵 Rocola de 3 villancicos</strong><span>Elige la melodía de la cajita musical (solo lectura, suave)</span></div>
+                                    <div class="ptx-cfg-seg" id="ptx-cfg-music-seg">
+                                        <button type="button" data-val="0" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.setTrack(0)">🔔 Jingle Bells</button>
+                                        <button type="button" data-val="1" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.setTrack(1)">🌟 Noche de Paz</button>
+                                        <button type="button" data-val="2" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.setTrack(2)">🎶 Campana sobre Campana</button>
+                                    </div>
+                                </div>
+                                <div class="ptx-xmas-cfg-card is-full">
+                                    <div class="ptx-xmas-cfg-info"><strong>🎆 Celebrar al 100% de la meta diaria</strong><span>Lanza pirotecnia automática 1 vez al día al cumplir tu meta</span></div>
+                                    <label class="ptx-switch"><input type="checkbox" id="ptx-cfg-goalparty" checked onchange="window.ptxXmasCtrl && window.ptxXmasCtrl.set('goalParty', this.checked)"><span class="ptx-switch-track"></span></label>
+                                </div>
                             </div>
 
                             <div style="display:flex; gap:10px; flex-wrap:wrap;">
                                 <button type="button" class="btn btn-primary" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.testFreeze()"><i data-lucide="snowflake" size="16"></i> Probar congelar + limpiador</button>
+                                <button type="button" class="btn btn-primary" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.downloadPostcard()">📸 Postal WhatsApp (PNG)</button>
+                                <button type="button" class="btn btn-secondary" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.callTrain()">🚂 Llamar al tren</button>
+                                <button type="button" class="btn btn-secondary" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.party()">🎉 Fiesta Rápida (10s)</button>
                                 <button type="button" class="btn btn-secondary" onclick="window.ptxXmasCtrl && window.ptxXmasCtrl.reset()"><i data-lucide="rotate-ccw" size="16"></i> Restablecer Navidad</button>
                             </div>
                         </div>
@@ -14313,7 +14615,7 @@
                                     </svg>
                                     <div>
                                         <div style="font-family:var(--font-display); font-size:22px; font-weight:800;">PRINTIX 2.0 <span style="font-weight:600; color:var(--text-secondary);">by PRINT CENTER</span></div>
-                                        <div style="font-size:13px; font-weight:800; color:var(--accent-color);">PRINTIX Business Intelligence 3.0 · V20.26.12.600 · Christmas Edition</div>
+                                        <div style="font-size:13px; font-weight:800; color:var(--accent-color);">PRINTIX Business Intelligence 3.0 · V20.26.12.700 · Christmas Edition</div>
                                     </div>
                                 </div>
                                 <p style="font-size:13.5px; color:var(--text-secondary); font-weight:600; line-height:1.55; margin:0 0 16px 0;">
@@ -14379,6 +14681,14 @@
                                     <div class="ptx-play-stat-val" id="ptx-play-stat-top">—</div>
                                 </div>
                             </div>
+                        </div>
+
+                        <div class="ptx-play-badges" id="ptx-play-badges-wrap">
+                            <div class="ptx-play-badges-head">
+                                <strong>🏅 Logros y Medallas</strong>
+                                <span class="ptx-play-badges-count" id="ptx-play-badges-count">0 / 8</span>
+                            </div>
+                            <div class="ptx-play-badges-grid" id="ptx-play-badges-grid"></div>
                         </div>
 
                         <div class="ptx-play-filters" role="group" aria-label="Filtrar juegos">
@@ -14902,7 +15212,7 @@
             </div>
 
             <div class="mobile-more-footer">
-                <span id="mobile-more-sync-pill" style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">PRINTIX 3.0 · V20.26.12.600 · Christmas Edition</span>
+                <span id="mobile-more-sync-pill" style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">PRINTIX 3.0 · V20.26.12.700 · Christmas Edition</span>
                 <div style="display:flex; gap:8px; align-items:center;">
                     <button type="button" id="mobile-more-pwa-btn" class="btn btn-secondary" style="display:none; padding:7px 11px; font-size:12px;" onclick="closeMobileMoreSheet(); handlePWAInstallClick();"><i data-lucide="download" size="14"></i> Instalar</button>
                     <button type="button" class="btn btn-danger" style="padding:7px 12px; font-size:12px;" onclick="closeMobileMoreSheet(); logout();"><i data-lucide="log-out" size="14"></i> Salir</button>
@@ -15450,7 +15760,7 @@
             } else {
                 if (sideSyncBtn) sideSyncBtn.classList.remove('synced');
                 if (sideSyncTxt) sideSyncTxt.innerText = 'Sin enlazar';
-                if (mobMoreSyncPill) mobMoreSyncPill.innerText = 'PRINTIX 3.0 · V20.26.12.600 · Christmas Edition';
+                if (mobMoreSyncPill) mobMoreSyncPill.innerText = 'PRINTIX 3.0 · V20.26.12.700 · Christmas Edition';
 
                 if (cfgPaneConnected) cfgPaneConnected.style.display = 'none';
                 if (cfgPaneDisconnected) cfgPaneDisconnected.style.display = 'block';
@@ -27993,7 +28303,7 @@
             grid.innerHTML = `
                 <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Versión Activa</div>
-                    <div style="font-size:14px; font-weight:900; color:var(--accent-color); margin-top:4px;">V20.26.12.600 · Christmas Edition</div>
+                    <div style="font-size:14px; font-weight:900; color:var(--accent-color); margin-top:4px;">V20.26.12.700 · Christmas Edition</div>
                 </div>
                 <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Perfil Rendimiento</div>
@@ -33871,9 +34181,12 @@
                 sound: true, paused: false, treePalette: 0, gala: false,
                 garland: true, pile: true, snowman: true, rudolph: true,
                 freeze: true, cleaner: 'random', fireworks: true, playTab: true,
-                panelOpen: false, giftsCaught: 0, snowmanStage: 0
+                train: true, autoDate: true, ticketStyle: 'auto', ticketMsg: '',
+                musicTrack: 0, goalParty: true, lastGoalPartyKey: '',
+                lastAutoDateKey: '', panelOpen: false, giftsCaught: 0, snowmanStage: 0
             };
             const CLEANER_MODES = ['random', 'santa', 'penguin', 'grinch', 'off'];
+            const TICKET_STYLES = ['auto', 'classic', 'gala', 'grinch', 'off'];
             let prefs = { ...DEFAULT_PREFS };
             let xmasDetailed = false;
             let nyeDetailed = false;
@@ -33888,6 +34201,12 @@
                     if (LIGHT_MODES.includes(saved.lights)) prefs.lights = saved.lights;
                     if (SNOW_MODES.includes(saved.snow)) prefs.snow = saved.snow;
                     if (CLEANER_MODES.includes(saved.cleaner)) prefs.cleaner = saved.cleaner;
+                    if (TICKET_STYLES.includes(saved.ticketStyle)) prefs.ticketStyle = saved.ticketStyle;
+                    if (typeof saved.ticketMsg === 'string') prefs.ticketMsg = saved.ticketMsg.slice(0, 90);
+                    if (typeof saved.lastAutoDateKey === 'string') prefs.lastAutoDateKey = saved.lastAutoDateKey;
+                    if (typeof saved.lastGoalPartyKey === 'string') prefs.lastGoalPartyKey = saved.lastGoalPartyKey;
+                    if (typeof saved.goalParty === 'boolean') prefs.goalParty = saved.goalParty;
+                    if (Number.isInteger(saved.musicTrack) && saved.musicTrack >= 0 && saved.musicTrack <= 2) prefs.musicTrack = saved.musicTrack;
                     if (typeof saved.sound === 'boolean') prefs.sound = saved.sound;
                     if (typeof saved.paused === 'boolean') prefs.paused = saved.paused;
                     if (typeof saved.gala === 'boolean') prefs.gala = saved.gala;
@@ -33898,6 +34217,8 @@
                     if (typeof saved.freeze === 'boolean') prefs.freeze = saved.freeze;
                     if (typeof saved.fireworks === 'boolean') prefs.fireworks = saved.fireworks;
                     if (typeof saved.playTab === 'boolean') prefs.playTab = saved.playTab;
+                    if (typeof saved.train === 'boolean') prefs.train = saved.train;
+                    if (typeof saved.autoDate === 'boolean') prefs.autoDate = saved.autoDate;
                     if (typeof saved.panelOpen === 'boolean') prefs.panelOpen = saved.panelOpen;
                     if (Number.isInteger(saved.giftsCaught) && saved.giftsCaught >= 0) prefs.giftsCaught = saved.giftsCaught;
                     if (Number.isInteger(saved.snowmanStage) && saved.snowmanStage >= 0 && saved.snowmanStage <= 5) prefs.snowmanStage = saved.snowmanStage;
@@ -34105,6 +34426,21 @@
                 setChk('ptx-cfg-sound', prefs.sound);
                 setChk('ptx-cfg-paused', prefs.paused);
                 setChk('ptx-cfg-play', prefs.playTab);
+                setChk('ptx-cfg-train', prefs.train);
+                setChk('ptx-cfg-autodate', prefs.autoDate);
+                const tMsgEl = document.getElementById('ptx-cfg-ticket-msg');
+                if (tMsgEl && tMsgEl.value !== (prefs.ticketMsg || '') && document.activeElement !== tMsgEl) {
+                    tMsgEl.value = prefs.ticketMsg || '';
+                }
+                const noteEl = document.getElementById('ptx-cfg-date-note');
+                if (noteEl) {
+                    const n = new Date(), mo = n.getMonth(), da = n.getDate();
+                    if (!prefs.autoDate) noteEl.textContent = 'Automático pausado (control manual)';
+                    else if (mo === 11 && (da === 24 || da === 25)) noteEl.textContent = 'Hoy: Especial Nochebuena / Navidad activo';
+                    else if ((mo === 11 && da === 31) || (mo === 0 && da === 1)) noteEl.textContent = 'Hoy: Gala Año Nuevo 2027 automática';
+                    else if ((mo === 0 && da >= 7) || (mo >= 1 && mo <= 9)) noteEl.textContent = 'Hoy: Fuera de temporada (modo clásico)';
+                    else noteEl.textContent = 'Hoy: Temporada navideña · Gala auto el 31 dic';
+                }
                 const syncSeg = (id, val) => {
                     const wrap = document.getElementById(id);
                     if (!wrap) return;
@@ -34112,9 +34448,12 @@
                         b.classList.toggle('is-active', b.dataset.val === val);
                     });
                 };
+                setChk('ptx-cfg-goalparty', prefs.goalParty);
                 syncSeg('ptx-cfg-cleaner-seg', prefs.cleaner);
                 syncSeg('ptx-cfg-snow-seg', prefs.snow);
                 syncSeg('ptx-cfg-lights-seg', prefs.lights);
+                syncSeg('ptx-cfg-ticket-seg', prefs.ticketStyle);
+                syncSeg('ptx-cfg-music-seg', String(prefs.musicTrack || 0));
             }
 
             function applyPrefs() {
@@ -34127,6 +34466,19 @@
                 b.classList.toggle('ptx-hide-rudolph', !prefs.rudolph);
                 b.classList.toggle('ptx-hide-fw', !prefs.fireworks);
                 b.classList.toggle('ptx-hide-play', !prefs.playTab);
+                b.classList.toggle('ptx-hide-train', !prefs.train);
+
+                b.classList.remove('ptx-ticket-classic', 'ptx-ticket-gala', 'ptx-ticket-grinch', 'ptx-ticket-off');
+                if (prefs.ticketStyle && prefs.ticketStyle !== 'auto') {
+                    b.classList.add('ptx-ticket-' + prefs.ticketStyle);
+                }
+                const safeMsg = (prefs.ticketMsg || '').trim().replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/[\r\n]+/g, ' ');
+                const defaultFooter = prefs.ticketStyle === 'gala'
+                    ? '🥂 ¡Gracias por su preferencia! Próspero 2027 ✨'
+                    : (prefs.ticketStyle === 'grinch' || (prefs.ticketStyle === 'auto' && prefs.grinch))
+                        ? '😏 ¡Feliz... lo que sea! — 2027 💚'
+                        : '🎄 ¡Feliz Navidad y Próspero 2027! ✨';
+                b.style.setProperty('--ptx-ticket-footer', '"' + (safeMsg || defaultFooter) + '"');
 
                 b.classList.remove('ptx-lights-gold', 'ptx-lights-party', 'ptx-lights-off');
                 if (prefs.lights !== 'classic') {
@@ -34177,6 +34529,7 @@
                 if (gc) gc.textContent = '🎁 ' + (prefs.giftsCaught || 0);
 
                 applyTreePalette();
+                if (typeof updateHolidayGreeting === 'function') updateHolidayGreeting();
                 syncXmasSettingsUI();
             }
 
@@ -34196,10 +34549,38 @@
                 return d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's';
             }
 
-            let _lastXmasTxt = '', _lastNyeTxt = '';
+            let _lastXmasTxt = '', _lastNyeTxt = '', _lastGreetTxt = '';
+            function updateHolidayGreeting(now) {
+                const chip = document.getElementById('ptx-holiday-chip-btn');
+                if (!chip) return;
+                const d = now || new Date();
+                const hr = d.getHours();
+                let txt;
+                if (prefs.grinch) {
+                    if (hr >= 5 && hr < 12) txt = '💚 Buenos días... supongo (Edición Grinch)';
+                    else if (hr >= 12 && hr < 19) txt = '💚 ¿Más clientes? ¡Bah, Feliz Navidad!';
+                    else if (hr >= 19 && hr < 23) txt = '💚 Ya casi cierras... ¡Feliz 2027!';
+                    else txt = '💚 Turno nocturno Grinch · 2027';
+                } else if (prefs.gala) {
+                    if (hr >= 5 && hr < 12) txt = '✨ Buenos días de Gala · Rumbo a 2027';
+                    else if (hr >= 12 && hr < 19) txt = '🥂 ¡Tarde brillante rumbo al 2027!';
+                    else if (hr >= 19 && hr < 23) txt = '🎆 Noche de Gala · ¡Brindemos por 2027!';
+                    else txt = '🌙 Madrugada dorada · ¡Feliz 2027!';
+                } else {
+                    if (hr >= 5 && hr < 12) txt = '☕🎄 ¡Buenos días navideños! A vender ✨';
+                    else if (hr >= 12 && hr < 19) txt = '🎁🎅 ¡Tarde llena de pedidos! Feliz Navidad';
+                    else if (hr >= 19 && hr < 23) txt = '✨🎄 ¡Feliz cierre navideño! Rumbo a 2027';
+                    else txt = '🌙✨ Turno mágico navideño · 2027';
+                }
+                if (txt !== _lastGreetTxt) {
+                    _lastGreetTxt = txt;
+                    chip.textContent = txt;
+                }
+            }
             function updatePtxNyeCountdown() {
                 if (document.hidden || !prefs.enabled) return;
                 const now = new Date();
+                updateHolidayGreeting(now);
                 const xmasEl = document.getElementById('ptx-xmas-countdown');
                 if (xmasEl) {
                     const xmasYear = (now.getMonth() === 11 && now.getDate() > 25) ? now.getFullYear() + 1 : now.getFullYear();
@@ -35149,21 +35530,207 @@
                     showToast(prefs.grinch ? '💚 ¡Modo Grinch activado! Muajaja...' : '🎄 Volvió el espíritu navideño');
                 });
 
+                // #2 Trenecito Navideño expreso por el borde inferior
+                const trainEl = document.getElementById('ptx-xmas-train');
+                let trainRunning = false;
+                let trainRaf = 0;
+
+                function playTrainWhistle() {
+                    const ctx = getAudio();
+                    if (!ctx) return;
+                    try {
+                        const now = ctx.currentTime;
+                        [[523.25, 0, 0.22], [659.25, 0, 0.22], [523.25, 0.26, 0.34], [659.25, 0.26, 0.34]].forEach(([f, d, dur]) => {
+                            const o = ctx.createOscillator();
+                            const g = ctx.createGain();
+                            o.type = 'triangle';
+                            o.frequency.setValueAtTime(f, now + d);
+                            g.gain.setValueAtTime(0.0001, now + d);
+                            g.gain.exponentialRampToValueAtTime(0.042, now + d + 0.03);
+                            g.gain.exponentialRampToValueAtTime(0.0001, now + d + dur);
+                            o.connect(g); g.connect(ctx.destination);
+                            o.start(now + d); o.stop(now + d + dur + 0.03);
+                        });
+                    } catch (_) {}
+                }
+
+                function launchTrain(manual) {
+                    if (!trainEl || trainRunning || !prefs.enabled || !prefs.train) return;
+                    trainRunning = true;
+                    trainEl.classList.add('is-running');
+                    const vw = window.innerWidth;
+                    const tw = vw <= 640 ? 196 : 248;
+                    const startX = -tw - 24;
+                    const endX = vw + 28;
+                    const dur = vw <= 640 ? 6400 : 8800;
+                    const t0 = performance.now();
+                    if (manual) {
+                        playTrainWhistle();
+                        showToast(prefs.grinch ? '💚 ¡Expreso Grinch en camino!' : '🚂 ¡Choo choo! Expreso Polar en camino');
+                    }
+                    function stepTrain(now) {
+                        if (!prefs.enabled || !prefs.train) {
+                            trainRunning = false;
+                            trainEl.classList.remove('is-running');
+                            return;
+                        }
+                        if (document.hidden || prefs.paused) {
+                            trainRaf = requestAnimationFrame(stepTrain);
+                            return;
+                        }
+                        const p = Math.min(1, (now - t0) / dur);
+                        const x = startX + (endX - startX) * p;
+                        const bob = Math.sin(p * Math.PI * 18) * 1.4;
+                        trainEl.style.transform = `translate3d(${x.toFixed(1)}px,${bob.toFixed(1)}px,0)`;
+                        if (p < 1) {
+                            trainRaf = requestAnimationFrame(stepTrain);
+                        } else {
+                            trainRunning = false;
+                            trainEl.classList.remove('is-running');
+                            trainEl.style.transform = `translate3d(${startX}px,0,0)`;
+                        }
+                    }
+                    trainRaf = requestAnimationFrame(stepTrain);
+                }
+
+                bindKeyClick(trainEl, (e) => {
+                    e.stopPropagation();
+                    const r = trainEl.getBoundingClientRect();
+                    playTrainWhistle();
+                    spawnBurst(r.left + r.width * 0.72, r.top + 10, {
+                        count: 26, speed: 5.2, g: 0.1,
+                        colors: prefs.grinch ? ['#A3E635', '#22C55E', '#FEF08A'] : ['#FDE047', '#EF4444', '#FFFFFF']
+                    });
+                    spawnFallingGifts(r.left + r.width * 0.4, Math.max(60, r.top - 10));
+                    showToast(prefs.grinch ? '💚 ¡Choo choo! Dulces robados' : '🚂 ¡Choo choo! ¡Atrapa los dulces!');
+                });
+                setInterval(() => {
+                    if (document.hidden || !prefs.enabled || !prefs.train || prefs.paused || freezeActive || trainRunning) return;
+                    if (Math.random() < 0.72) launchTrain(false);
+                }, 36000);
+                setTimeout(() => {
+                    if (!document.hidden && prefs.enabled && prefs.train && !prefs.paused && !freezeActive) launchTrain(false);
+                }, 9000);
+
+                // #8 Cambio automático según la fecha
+                function applyAutoDateMode() {
+                    if (!prefs.autoDate) return;
+                    const now = new Date();
+                    const mo = now.getMonth();
+                    const da = now.getDate();
+                    const key = `${now.getFullYear()}-${mo + 1}-${da}`;
+                    if (prefs.lastAutoDateKey === key) return;
+                    if (mo === 11 && (da === 24 || da === 25)) {
+                        prefs.enabled = true;
+                        prefs.gala = false;
+                        prefs.lights = 'classic';
+                        prefs.lastAutoDateKey = key;
+                        savePrefs(); applyPrefs();
+                        setTimeout(() => showToast('🎄 ¡Feliz Navidad! Especial activado ✨'), 1400);
+                    } else if ((mo === 11 && da === 31) || (mo === 0 && da === 1)) {
+                        prefs.enabled = true;
+                        prefs.gala = true;
+                        prefs.lights = 'gold';
+                        prefs.lastAutoDateKey = key;
+                        savePrefs(); applyPrefs();
+                        setTimeout(() => showToast('🥂 ¡Modo Gala 2027 activado por fecha!'), 1400);
+                    } else if ((mo === 0 && da >= 7) || (mo >= 1 && mo <= 9)) {
+                        prefs.enabled = false;
+                        prefs.lastAutoDateKey = key;
+                        savePrefs(); applyPrefs();
+                    }
+                }
+                applyAutoDateMode();
+
+                // #8 (extra) Fiesta Rápida: 10s con luces fiesta + tormenta + tren + Santa + fuegos
+                const partyBtn = document.getElementById('ptx-btn-party');
+                let partyTimer = null;
+                let partyRestore = null;
+                let partyTick = null;
+
+                function endQuickParty(silent) {
+                    clearTimeout(partyTimer);
+                    clearInterval(partyTick);
+                    partyTimer = null;
+                    partyTick = null;
+                    if (partyBtn) {
+                        partyBtn.classList.remove('is-active');
+                        partyBtn.textContent = '🎉 Fiesta Rápida (10s)';
+                    }
+                    if (partyRestore) {
+                        prefs.lights = partyRestore.lights;
+                        prefs.snow = partyRestore.snow;
+                        prefs.paused = partyRestore.paused;
+                        partyRestore = null;
+                        savePrefs();
+                        applyPrefs();
+                    }
+                    if (!silent) showToast('✨ Fiesta terminada — modo normal restaurado');
+                }
+
+                function triggerQuickParty() {
+                    if (partyTimer) { endQuickParty(true); return; }
+                    if (!prefs.enabled) { prefs.enabled = true; }
+                    partyRestore = { lights: prefs.lights, snow: prefs.snow, paused: prefs.paused };
+                    prefs.lights = 'party';
+                    prefs.snow = 'heavy';
+                    prefs.paused = false;
+                    savePrefs();
+                    applyPrefs();
+
+                    // Lanza tren, Santa turbo, Rodolfo y show de fuegos
+                    launchTrain(true);
+                    if (santa) {
+                        santa.classList.add('ptx-santa-boost');
+                        setTimeout(() => santa.classList.remove('ptx-santa-boost'), 4500);
+                    }
+                    if (prefs.rudolph) peekRudolph(true);
+                    launchFireworksShow();
+                    setTimeout(() => { if (partyTimer) launchFireworksShow(); }, 4600);
+
+                    let secs = 10;
+                    if (partyBtn) {
+                        partyBtn.classList.add('is-active');
+                        partyBtn.textContent = `🎉 ¡En fiesta! ${secs}s`;
+                    }
+                    showToast('🎉 ¡Fiesta Rápida activada por 10 segundos!');
+                    partyTick = setInterval(() => {
+                        secs--;
+                        if (partyBtn && secs > 0) partyBtn.textContent = `🎉 ¡En fiesta! ${secs}s`;
+                    }, 1000);
+                    partyTimer = setTimeout(() => endQuickParty(false), 10000);
+                }
+                bindKeyClick(partyBtn, (e) => {
+                    e.stopPropagation();
+                    triggerQuickParty();
+                });
+
                 window.ptxXmasCtrl = {
                     get() { return { ...prefs }; },
                     set(key, val) {
                         if (!(key in prefs)) return;
                         prefs[key] = val;
-                        if (key === 'enabled' && !val) { thawFreeze(false); stopMusic(); }
+                        if (key === 'enabled' && !val) { endQuickParty(true); thawFreeze(false); stopMusic(); if (trainRaf) cancelAnimationFrame(trainRaf); trainRunning = false; if (trainEl) trainEl.classList.remove('is-running'); }
                         if (key === 'sound' && !val) stopMusic();
                         if (key === 'freeze' && !val) thawFreeze(false);
                         if (key === 'cleaner' && val === 'off') stopFrostCleaner();
+                        if (key === 'train' && !val && trainEl) { if (trainRaf) cancelAnimationFrame(trainRaf); trainRunning = false; trainEl.classList.remove('is-running'); }
+                        if (key === 'autoDate' && val) { prefs.lastAutoDateKey = ''; }
                         savePrefs();
                         applyPrefs();
+                        if (key === 'autoDate' && val) applyAutoDateMode();
                         if (key === 'enabled') showToast(val ? '🎄 Navidad activada' : 'Navidad desactivada (modo clásico)');
                         if (key === 'grinch') showToast(val ? '💚 ¡Modo Grinch activado!' : '🎅 Modo Navidad restaurado');
                     },
+                    callTrain() {
+                        if (!prefs.enabled) { prefs.enabled = true; }
+                        if (!prefs.train) { prefs.train = true; }
+                        savePrefs(); applyPrefs();
+                        launchTrain(true);
+                    },
+                    party: triggerQuickParty,
                     reset() {
+                        endQuickParty(true);
                         prefs = { ...DEFAULT_PREFS, giftsCaught: prefs.giftsCaught || 0, snowmanStage: prefs.snowmanStage || 1 };
                         thawFreeze(false);
                         savePrefs();
@@ -35178,21 +35745,144 @@
                             showToast('🧊 Probando congelamiento + limpiador...');
                         }, 120);
                     },
+                    setTrack(idx) {
+                        const t = Math.max(0, Math.min(2, Number(idx) || 0));
+                        prefs.musicTrack = t;
+                        if (!prefs.sound) prefs.sound = true;
+                        savePrefs();
+                        applyPrefs();
+                        if (typeof playSelectedTrack === 'function') playSelectedTrack(t);
+                    },
+                    downloadPostcard() {
+                        try {
+                            const cv = document.createElement('canvas');
+                            cv.width = 1080;
+                            cv.height = 1080;
+                            const ctx = cv.getContext('2d');
+                            if (!ctx) return;
+                            const isGrinch = !!prefs.grinch;
+                            const isGala = !isGrinch && !!prefs.gala;
+                            const bg = ctx.createLinearGradient(0, 0, 1080, 1080);
+                            if (isGrinch) { bg.addColorStop(0, '#052E16'); bg.addColorStop(0.55, '#14532D'); bg.addColorStop(1, '#3F6212'); }
+                            else if (isGala) { bg.addColorStop(0, '#0F172A'); bg.addColorStop(0.55, '#1E1B4B'); bg.addColorStop(1, '#451A03'); }
+                            else { bg.addColorStop(0, '#450A0A'); bg.addColorStop(0.55, '#991B1B'); bg.addColorStop(1, '#14532D'); }
+                            ctx.fillStyle = bg;
+                            ctx.fillRect(0, 0, 1080, 1080);
+
+                            // Soft halo & stars
+                            const halo = ctx.createRadialGradient(540, 420, 40, 540, 420, 540);
+                            halo.addColorStop(0, isGrinch ? 'rgba(163,230,53,0.28)' : 'rgba(253,224,71,0.26)');
+                            halo.addColorStop(1, 'rgba(0,0,0,0)');
+                            ctx.fillStyle = halo;
+                            ctx.fillRect(0, 0, 1080, 1080);
+
+                            ctx.fillStyle = 'rgba(255,255,255,0.65)';
+                            for (let i = 0; i < 65; i++) {
+                                const sx = (i * 197 + 43) % 1080;
+                                const sy = (i * 131 + 29) % 1080;
+                                const sr = (i % 3) + 1.5;
+                                ctx.beginPath();
+                                ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
+
+                            // Gold border frame
+                            ctx.strokeStyle = isGrinch ? '#BEF264' : '#FDE047';
+                            ctx.lineWidth = 8;
+                            ctx.strokeRect(52, 52, 976, 976);
+                            ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+                            ctx.lineWidth = 2;
+                            ctx.strokeRect(72, 72, 936, 936);
+
+                            ctx.textAlign = 'center';
+                            ctx.font = 'bold 98px system-ui, -apple-system, sans-serif';
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.fillText(isGrinch ? '💚🎄💚' : (isGala ? '🥂✨🎆' : '🎄⭐🎅'), 540, 265);
+
+                            ctx.font = '900 76px system-ui, -apple-system, sans-serif';
+                            ctx.fillStyle = isGrinch ? '#ECFCCB' : '#FEF08A';
+                            ctx.fillText(isGrinch ? '¡Feliz... Navidad!' : (isGala ? '¡Feliz 2027!' : '¡Feliz Navidad!'), 540, 415);
+
+                            ctx.font = '700 44px system-ui, -apple-system, sans-serif';
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.fillText(isGala ? 'Edición Gala Año Nuevo' : 'y Próspero Año Nuevo 2027', 540, 490);
+
+                            const custom = (prefs.ticketMsg || '').trim() || (isGrinch
+                                ? 'Gracias por venir... ¡nos vemos en 2027!'
+                                : 'Gracias por su preferencia y confianza este año');
+                            ctx.font = '600 32px system-ui, -apple-system, sans-serif';
+                            ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                            const words = custom.split(/\s+/);
+                            let line = '', y = 605;
+                            for (const w of words) {
+                                const test = line ? line + ' ' + w : w;
+                                if (ctx.measureText(test).width > 760) {
+                                    ctx.fillText(line, 540, y);
+                                    line = w;
+                                    y += 46;
+                                } else line = test;
+                            }
+                            if (line) ctx.fillText(line, 540, y);
+
+                            ctx.fillStyle = isGrinch ? '#84CC16' : '#F59E0B';
+                            ctx.fillRect(360, 748, 360, 5);
+
+                            ctx.font = '900 54px system-ui, -apple-system, sans-serif';
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.fillText('PRINT CENTER', 540, 838);
+
+                            ctx.font = '700 24px system-ui, -apple-system, sans-serif';
+                            ctx.fillStyle = isGrinch ? '#D9F99D' : '#FDE68A';
+                            ctx.fillText('PRINTIX · V20.26.12.700 · Christmas Edition', 540, 895);
+
+                            const a = document.createElement('a');
+                            a.download = 'PRINT_CENTER_Navidad_2027.png';
+                            a.href = cv.toDataURL('image/png');
+                            document.body.appendChild(a);
+                            a.click();
+                            a.remove();
+                            playChime('gift');
+                            showToast('📸 ¡Postal lista para compartir en WhatsApp!');
+                        } catch (_) {
+                            showToast('No se pudo generar la postal en este navegador');
+                        }
+                    },
                     syncUI: syncXmasSettingsUI
                 };
 
-                // 14) Cajita musical navideña (suave, loop de villancico)
+                // 14) Rocola navideña (3 villancicos suaves en celesta)
                 const musicBtn = document.getElementById('ptx-btn-music');
                 let musicPlaying = false;
                 let musicTimer = null;
                 let musicIdx = 0;
-                // Melodía celesta "Jingle Bells" (frecuencia Hz, duración en ms)
-                const MELODY = [
-                    [659,260],[659,260],[659,520],[659,260],[659,260],[659,520],
-                    [659,260],[784,260],[523,360],[587,180],[659,720],
-                    [698,260],[698,260],[698,360],[698,180],[698,260],[659,260],[659,260],[659,180],[659,180],
-                    [659,260],[587,260],[587,260],[659,260],[587,520],[784,520],
-                    [0,380]
+                const TRACKS = [
+                    {
+                        name: 'Jingle Bells',
+                        notes: [
+                            [659,260],[659,260],[659,520],[659,260],[659,260],[659,520],
+                            [659,260],[784,260],[523,360],[587,180],[659,720],
+                            [698,260],[698,260],[698,360],[698,180],[698,260],[659,260],[659,260],[659,180],[659,180],
+                            [659,260],[587,260],[587,260],[659,260],[587,520],[784,520],[0,380]
+                        ]
+                    },
+                    {
+                        name: 'Noche de Paz',
+                        notes: [
+                            [392,420],[440,160],[392,280],[330,720],
+                            [392,420],[440,160],[392,280],[330,720],
+                            [587,520],[587,260],[494,720],
+                            [523,520],[523,260],[392,720],
+                            [440,520],[440,260],[523,380],[494,180],[440,260],[392,420],[440,160],[392,280],[330,720],[0,420]
+                        ]
+                    },
+                    {
+                        name: 'Campana sobre Campana',
+                        notes: [
+                            [523,240],[523,240],[523,240],[587,240],[659,480],[587,240],[523,480],
+                            [659,240],[659,240],[659,240],[698,240],[784,480],[698,240],[659,480],
+                            [784,260],[698,220],[659,260],[587,220],[523,520],[0,380]
+                        ]
+                    }
                 ];
                 function stopMusic() {
                     musicPlaying = false;
@@ -35201,7 +35891,8 @@
                 }
                 function playNextMusicNote() {
                     if (!musicPlaying || !prefs.enabled) { stopMusic(); return; }
-                    const [freq, ms] = MELODY[musicIdx % MELODY.length];
+                    const tr = TRACKS[prefs.musicTrack % TRACKS.length] || TRACKS[0];
+                    const [freq, ms] = tr.notes[musicIdx % tr.notes.length];
                     musicIdx++;
                     if (freq > 0 && prefs.sound) {
                         const ctx = getAudio();
@@ -35221,19 +35912,54 @@
                     }
                     musicTimer = setTimeout(playNextMusicNote, ms);
                 }
+                function playSelectedTrack(idx) {
+                    musicPlaying = true;
+                    musicIdx = 0;
+                    clearTimeout(musicTimer);
+                    if (musicBtn) musicBtn.classList.add('active');
+                    playNextMusicNote();
+                    const tr = TRACKS[idx % TRACKS.length] || TRACKS[0];
+                    showToast('🎵 ' + tr.name);
+                }
                 bindKeyClick(musicBtn, () => {
                     if (musicPlaying) {
-                        stopMusic();
-                        showToast('🎵 Cajita musical en pausa');
+                        const next = (prefs.musicTrack + 1) % TRACKS.length;
+                        if (next === 0) {
+                            stopMusic();
+                            prefs.musicTrack = 0;
+                            savePrefs(); applyPrefs();
+                            showToast('🎵 Cajita musical en pausa');
+                        } else {
+                            prefs.musicTrack = next;
+                            savePrefs(); applyPrefs();
+                            playSelectedTrack(next);
+                        }
                     } else {
                         if (!prefs.sound) { prefs.sound = true; savePrefs(); applyPrefs(); }
-                        musicPlaying = true;
-                        musicIdx = 0;
-                        if (musicBtn) musicBtn.classList.add('active');
-                        playNextMusicNote();
-                        showToast('🎵 Sonando villancico suave...');
+                        playSelectedTrack(prefs.musicTrack || 0);
                     }
                 });
+
+                // 14b) Celebración automática al llegar al 100% de la meta diaria (solo lectura)
+                const goalFillEl = document.getElementById('dash-daily-bar-fill');
+                if (goalFillEl && typeof MutationObserver !== 'undefined') {
+                    const checkGoal100 = () => {
+                        if (!prefs.enabled || !prefs.goalParty) return;
+                        const wStr = goalFillEl.style.width || '';
+                        const pct = parseFloat(wStr);
+                        if (isNaN(pct) || pct < 100) return;
+                        const n = new Date();
+                        const todayKey = `${n.getFullYear()}-${n.getMonth() + 1}-${n.getDate()}`;
+                        if (prefs.lastGoalPartyKey === todayKey) return;
+                        prefs.lastGoalPartyKey = todayKey;
+                        savePrefs();
+                        launchFireworksShow();
+                        setTimeout(launchFireworksShow, 1800);
+                        showToast('🏆 ¡Meta diaria al 100%! ¡Felicidades, gran día! 🎆');
+                    };
+                    const goalObs = new MutationObserver(checkGoal100);
+                    goalObs.observe(goalFillEl, { attributes: true, attributeFilter: ['style'] });
+                }
 
                 // 15) Celebración visual automática cuando sube el efectivo (solo lectura)
                 const cashPill = document.getElementById('pill-caja-efectivo');
@@ -35440,6 +36166,42 @@
                 if (b) b.textContent = g ? `${getBest(id)} ${g.unit}` : '0';
             }
 
+            function renderBadges() {
+                const grid = $id('ptx-play-badges-grid');
+                const cnt = $id('ptx-play-badges-count');
+                if (!grid) return;
+                let played = 0, total = 0;
+                GAMES.forEach((g) => {
+                    const v = getBest(g.id);
+                    if (v > 0) played++;
+                    total += v;
+                });
+                let gifts = 0;
+                try {
+                    const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+                    gifts = Number(p.giftsCaught || 0);
+                } catch (_) {}
+                const list = [
+                    { ico: '🎮', name: 'Primer Paso', desc: 'Prueba 1 juego', ok: played >= 1 },
+                    { ico: '⭐', name: 'Jugador Frecuente', desc: '5 juegos probados', ok: played >= 5 },
+                    { ico: '👑', name: 'Estrella Arcade', desc: 'Los 10 juegos jugados', ok: played >= 10 },
+                    { ico: '🎁', name: 'Caza-Regalos', desc: '5 regalos atrapados', ok: gifts >= 5 },
+                    { ico: '🛷', name: 'Maestro del Trineo', desc: '100+ en Regalos o 10+ Vuelo', ok: getBest('gifts') >= 100 || getBest('flappy') >= 10 },
+                    { ico: '🧠', name: 'Memoria Brillante', desc: 'Completa Memoria', ok: getBest('memory') > 0 },
+                    { ico: '❓', name: 'Sabio Navideño', desc: '60+ pts en Trivia', ok: getBest('trivia') >= 60 },
+                    { ico: '💚', name: 'Grinch Vencido', desc: '500+ pts totales', ok: total >= 500 }
+                ];
+                const unlocked = list.filter((x) => x.ok).length;
+                if (cnt) cnt.textContent = `${unlocked} / ${list.length}`;
+                grid.innerHTML = list.map((b) => `<div class="ptx-badge-item${b.ok ? ' is-unlocked' : ''}">
+                    <span class="ptx-badge-ico">${b.ico}</span>
+                    <div class="ptx-badge-meta">
+                        <strong>${b.name}</strong>
+                        <span>${b.ok ? '¡Desbloqueada!' : b.desc}</span>
+                    </div>
+                </div>`).join('');
+            }
+
             function renderStats() {
                 let played = 0, total = 0, topGame = null, topVal = 0;
                 GAMES.forEach((g) => {
@@ -35454,6 +36216,7 @@
                 if (pEl) pEl.textContent = `${played} / ${GAMES.length}`;
                 if (tEl) tEl.textContent = String(total);
                 if (kEl) kEl.textContent = topGame ? `${topGame.icon} ${topGame.name}` : '—';
+                renderBadges();
             }
 
             function renderGrid() {
@@ -36483,14 +37246,31 @@
                     const pick = GAMES[Math.floor(Math.random() * GAMES.length)];
                     if (pick) openGame(pick.id);
                 });
-                if (resetScoresBtn) resetScoresBtn.addEventListener('click', () => {
-                    scores = {};
-                    saveScores();
-                    renderStats();
-                    renderGrid();
-                    if (activeGameId) refreshHudBest(activeGameId);
-                    sfx('tap');
-                });
+                if (resetScoresBtn) {
+                    let confirmTimer = null;
+                    const defaultHtml = resetScoresBtn.innerHTML;
+                    resetScoresBtn.addEventListener('click', () => {
+                        if (!resetScoresBtn.classList.contains('is-confirming')) {
+                            resetScoresBtn.classList.add('is-confirming');
+                            resetScoresBtn.textContent = '¿Confirmar reinicio?';
+                            clearTimeout(confirmTimer);
+                            confirmTimer = setTimeout(() => {
+                                resetScoresBtn.classList.remove('is-confirming');
+                                resetScoresBtn.innerHTML = defaultHtml;
+                            }, 3500);
+                            return;
+                        }
+                        clearTimeout(confirmTimer);
+                        resetScoresBtn.classList.remove('is-confirming');
+                        resetScoresBtn.innerHTML = defaultHtml;
+                        scores = {};
+                        saveScores();
+                        renderStats();
+                        renderGrid();
+                        if (activeGameId) refreshHudBest(activeGameId);
+                        sfx('tap');
+                    });
+                }
                 document.querySelectorAll('#printix-play .ptx-play-filter[data-filter]').forEach((btn) => {
                     btn.addEventListener('click', () => {
                         activeFilter = btn.dataset.filter || 'all';
